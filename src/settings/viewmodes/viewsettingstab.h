@@ -25,7 +25,10 @@ class ViewSettingsTab : public SettingsPageBase
     Q_OBJECT
 
 public:
-    enum Mode { IconsMode, CompactMode, DetailsMode };
+    enum Mode { IconsMode,
+        CompactMode,
+        DetailsMode,
+        ColumnsViewMode };
 
     explicit ViewSettingsTab(Mode mode, QWidget *parent = nullptr);
     ~ViewSettingsTab() override;
@@ -52,6 +55,7 @@ private:
     QComboBox *m_widthBox;
     QComboBox *m_maxLinesBox;
     QCheckBox *m_compactSpacing = nullptr;
+    QComboBox* m_columnWidthBox;
     QRadioButton *m_entireRow;
     QRadioButton *m_iconAndNameOnly;
     QCheckBox *m_expandableFolders;
