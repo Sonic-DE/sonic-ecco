@@ -29,7 +29,10 @@
 #include "views/tooltips/tooltipmanager.h"
 #include "zoomlevelinfo.h"
 
+#include <kio_version.h>
+
 #include <KColorScheme>
+#include <KConfigGroup>
 #include <KDesktopFile>
 #include <KDirModel>
 #include <KFileItemListProperties>
@@ -42,13 +45,19 @@
 #include <KIO/Paste>
 #include <KIO/PasteJob>
 #include <KIO/RenameFileDialog>
-#include <KIconUtils>
+#if KIO_VERSION >= QT_VERSION_CHECK(6, 30, 0)
+#include <KIO/RenameFileWarningDialog>
+#endif
 #include <KJob>
 #include <KJobWidgets>
 #include <KLocalizedString>
 #include <KMessageBox>
+#if KIO_VERSION < QT_VERSION_CHECK(6, 30, 0)
+#include <KIconUtils>
 #include <KMessageDialog>
+#endif
 #include <KProtocolManager>
+#include <KSharedConfig>
 #include <KUrlMimeData>
 
 #include <kwidgetsaddons_version.h>
@@ -61,6 +70,9 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QDropEvent>
+#if KIO_VERSION < QT_VERSION_CHECK(6, 30, 0)
+#include <QFile>
+#endif
 #include <QGraphicsOpacityEffect>
 #include <QGraphicsSceneDragDropEvent>
 #include <QLabel>
@@ -2313,6 +2325,54 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
             QUrl newUrl = oldUrl.adjusted(QUrl::RemoveFilename);
             newUrl.setPath(newUrl.path() + KIO::encodeFileName(newName));
 
+#if KIO_VERSION >= QT_VERSION_CHECK(6, 30, 0)
+#ifdef Q_OS_WIN
+            const bool hiddenFilesVisible = true;
+#else
+            const bool hiddenFilesVisible = hiddenFilesShown();
+#endif
+            // KIO reads this setting from kiorc. Someone who turned the warning off while it was still in our own
+            // settings doesn't get it back. The settings page moves the setting too, but not before it is opened.
+            KConfigGroup confirmations(KSharedConfig::openConfig(QStringLiteral("kiorc"), KConfig::NoGlobals), QStringLiteral("Confirmations"));
+            if (!GeneralSettings::confirmRenameFileType() && !confirmations.hasKey("ConfirmRenameFileType")) {
+                confirmations.writeEntry("ConfirmRenameFileType", false);
+                confirmations.sync();
+            }
+
+            auto* renameWarning = new KIO::RenameFileWarningDialog(oldItem, newName, this, hiddenFilesVisible);
+            connect(renameWarning, &KIO::RenameFileWarningDialog::result, this, [=, this](bool proceed) {
+                if (!proceed) {
+                    return;
+                }
+                KIO::Job* job = KIO::moveAs(oldUrl, newUrl);
+                KJobWidgets::setWindow(job, this);
+                KIO::FileUndoManager::self()->recordJob(KIO::FileUndoManager::Rename, {oldUrl}, newUrl, job);
+                job->uiDelegate()->setAutoErrorHandlingEnabled(true);
+
+                // The renamed item is re-sorted to a new position but stays selected, so scroll to keep it in view.
+                // When the user goes on to the next or previous name, that one has to stay in view instead.
+                if (retVal.direction == EditDone) {
+                    scrollToItemOnceResorted(newUrl);
+                }
+
+                if (m_model->index(newUrl) < 0) {
+                    forceUrlsSelection(newUrl, {newUrl});
+                    updateSelectionState();
+
+                    // Only connect the result signal if there is no item with the new name
+                    // in the model yet, see bug 328262.
+                    connect(job, &KJob::result, this, &DolphinView::slotRenamingResult);
+                }
+                if (retVal.direction != EditDone) {
+                    const short indexShift = retVal.direction == EditNext ? 1 : -1;
+                    m_container->controller()->selectionManager()->setSelected(index, 1, KItemListSelectionManager::Deselect);
+                    m_container->controller()->selectionManager()->setSelected(index + indexShift, 1, KItemListSelectionManager::Select);
+                    renameSelectedItems();
+                }
+            });
+            renameWarning->exec();
+            return;
+#else
 #ifndef Q_OS_WIN
             // Confirm hiding file/directory by renaming inline
             if (!hiddenFilesShown() && newName.startsWith(QLatin1Char('.')) && !oldItem.name().startsWith(QLatin1Char('.'))) {
@@ -2400,6 +2460,7 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
                 // in the model yet, see bug 328262.
                 connect(job, &KJob::result, this, &DolphinView::slotRenamingResult);
             }
+#endif
         }
         if (retVal.direction != EditDone) {
             const short indexShift = retVal.direction == EditNext ? 1 : -1;
