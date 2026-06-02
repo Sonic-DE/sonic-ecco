@@ -9,6 +9,7 @@
 #include "dolphin_generalsettings.h"
 #include "dolphincontextmenu.h"
 #include "dolphinnewfilemenu.h"
+#include "dolphintabbar.h"
 #include "dolphintabpage.h"
 #include "dolphintabwidget.h"
 #include "dolphinviewcontainer.h"
@@ -40,6 +41,7 @@
 #include <QDomDocument>
 #include <QFileSystemWatcher>
 #include <QKeySequence>
+#include <QMenu>
 #include <QPixmap>
 #include <QQuickItem>
 #include <QQuickWidget>
@@ -82,6 +84,10 @@ private Q_SLOTS:
     void testOpenInNewTabTitle();
     void testNewTabButtonCoversNoTab_data();
     void testNewTabButtonCoversNoTab();
+    void testPinnedTabsStayFirstAndOpen();
+    void testPinnedTabStaysPinnedWhenDragged_data();
+    void testPinnedTabStaysPinnedWhenDragged();
+    void testCloseButtonAfterUnpinning();
     void testHandleUrlOpensAFolderInTheView();
     void testNewFileMenuEnabled_data();
     void testNewFileMenuEnabled();
@@ -662,6 +668,171 @@ void DolphinMainWindowTest::testNewTabButtonCoversNoTab()
         tabWidget->closeTab(tabWidget->count() - 1);
     }
     QTRY_VERIFY(newTabButton->isVisible());
+}
+
+void DolphinMainWindowTest::testPinnedTabsStayFirstAndOpen()
+{
+    const QUrl homePathUrl{QUrl::fromLocalFile(QDir::homePath())};
+    m_mainWindow->openDirectories(QList<QUrl>{homePathUrl}, false);
+    m_mainWindow->resize(900, 400);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+
+    auto tabWidget = m_mainWindow->m_tabWidget;
+    auto tabBar = static_cast<DolphinTabBar*>(tabWidget->tabBar());
+    tabWidget->openNewTab(homePathUrl);
+    tabWidget->openNewTab(homePathUrl);
+    QCOMPARE(tabWidget->count(), 3);
+    tabBar->setPinned(0, true);
+    tabBar->setPinned(1, true);
+    const QList<QWidget*> pinnedPages{tabWidget->widget(0), tabWidget->widget(1)};
+
+    // A tab opened from the first pinned tab comes after all pinned ones, and it is the one that is activated.
+    tabWidget->setCurrentIndex(0);
+    tabWidget->openNewActivatedTab(homePathUrl);
+    QCOMPARE(tabWidget->count(), 4);
+    QCOMPARE(tabWidget->currentIndex(), 2);
+    QCOMPARE(tabBar->pinnedCount(), 2);
+    QCOMPARE((QList<QWidget*>{tabWidget->widget(0), tabWidget->widget(1)}), pinnedPages);
+
+    const auto triggerTabMenuAction = [tabBar](int index, const QString& text) {
+        bool wasTriggered = false;
+        QTimer::singleShot(0, tabBar, [&wasTriggered, text]() {
+            auto menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if (!menu) {
+                return;
+            }
+            const auto actions = menu->actions();
+            for (QAction* action : actions) {
+                if (action->text().remove(QLatin1Char('&')) == text && action->isEnabled()) {
+                    wasTriggered = true;
+                    menu->setActiveAction(action);
+                    QTest::keyClick(menu, Qt::Key_Return);
+                    return;
+                }
+            }
+            menu->close();
+        });
+        const QPoint pos = tabBar->tabRect(index).center();
+        QContextMenuEvent event(QContextMenuEvent::Mouse, pos, tabBar->mapToGlobal(pos));
+        QApplication::sendEvent(tabBar, &event);
+        return wasTriggered;
+    };
+
+    // Closing the tabs on one side closes the regular ones and keeps the pinned ones.
+    QWidget* lastPage = tabWidget->widget(3);
+    QVERIFY(triggerTabMenuAction(3, QStringLiteral("Close Tabs to the Left")));
+    QCOMPARE(tabWidget->count(), 3);
+    QCOMPARE(tabWidget->widget(2), lastPage);
+    QCOMPARE((QList<QWidget*>{tabWidget->widget(0), tabWidget->widget(1)}), pinnedPages);
+
+    // Only pinned tabs are left of this one now, so there is nothing to close.
+    QVERIFY(!triggerTabMenuAction(2, QStringLiteral("Close Tabs to the Left")));
+
+    QVERIFY(triggerTabMenuAction(0, QStringLiteral("Close Tabs to the Right")));
+    QCOMPARE(tabWidget->count(), 2);
+    QCOMPARE((QList<QWidget*>{tabWidget->widget(0), tabWidget->widget(1)}), pinnedPages);
+}
+
+void DolphinMainWindowTest::testPinnedTabStaysPinnedWhenDragged_data()
+{
+    QTest::addColumn<Qt::LayoutDirection>("layoutDirection");
+
+    QTest::newRow("left to right") << Qt::LeftToRight;
+    QTest::newRow("right to left") << Qt::RightToLeft;
+}
+
+void DolphinMainWindowTest::testPinnedTabStaysPinnedWhenDragged()
+{
+    QFETCH(Qt::LayoutDirection, layoutDirection);
+    m_mainWindow->setLayoutDirection(layoutDirection);
+    m_mainWindow->resize(1200, 400);
+
+    // The tabs have different widths, because the names have.
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    const QStringList names{QStringLiteral("a folder with a long name"), QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")};
+    QList<QUrl> urls;
+    for (const QString& name : names) {
+        testDir->createDir(name);
+        urls.append(QUrl::fromLocalFile(QDir::cleanPath(testDir->path()) + QLatin1Char('/') + name));
+    }
+    m_mainWindow->openDirectories(QList<QUrl>{urls.first()}, false);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+
+    auto tabWidget = m_mainWindow->m_tabWidget;
+    auto tabBar = static_cast<DolphinTabBar*>(tabWidget->tabBar());
+    for (int i = 1; i < urls.size(); ++i) {
+        tabWidget->openNewTab(urls.at(i), QUrl(), DolphinTabWidget::NewTabPosition::AtEnd);
+    }
+    QCOMPARE(tabWidget->count(), 4);
+    tabBar->setPinned(0, true);
+    tabBar->setPinned(1, true);
+    QTRY_VERIFY(tabBar->tabRect(0).width() > tabBar->tabRect(1).width());
+
+    const auto dragTab = [tabBar](int from, int to) {
+        const QPoint start = tabBar->tabRect(from).center();
+        const QPoint end = tabBar->tabRect(to).center();
+        const int steps = 40;
+        QTest::mousePress(tabBar, Qt::LeftButton, Qt::NoModifier, start);
+        for (int i = 1; i <= steps; ++i) {
+            QTest::mouseMove(tabBar, start + (end - start) * i / steps);
+        }
+        QTest::mouseRelease(tabBar, Qt::LeftButton, Qt::NoModifier, end);
+    };
+    const auto pinnedStates = [tabBar]() {
+        QList<bool> states;
+        for (int i = 0; i < tabBar->count(); ++i) {
+            states.append(tabBar->isPinned(i));
+        }
+        return states;
+    };
+    const QList<bool> expectedStates{true, true, false, false};
+    QCOMPARE(pinnedStates(), expectedStates);
+
+    // A pinned tab can be moved among the pinned ones, but not behind a regular one.
+    QWidget* longPage = tabWidget->widget(0);
+    dragTab(0, 3);
+    QCOMPARE(pinnedStates(), expectedStates);
+    QCOMPARE(tabWidget->indexOf(longPage), 1);
+
+    // A regular tab can be moved among the regular ones, but not ahead of a pinned one.
+    QWidget* lastPage = tabWidget->widget(3);
+    dragTab(3, 0);
+    QCOMPARE(pinnedStates(), expectedStates);
+    QCOMPARE(tabWidget->indexOf(lastPage), 2);
+}
+
+void DolphinMainWindowTest::testCloseButtonAfterUnpinning()
+{
+    const QUrl homePathUrl{QUrl::fromLocalFile(QDir::homePath())};
+    m_mainWindow->openDirectories(QList<QUrl>{homePathUrl}, false);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+
+    auto tabWidget = m_mainWindow->m_tabWidget;
+    auto tabBar = static_cast<DolphinTabBar*>(tabWidget->tabBar());
+    tabWidget->openNewTab(homePathUrl);
+    const auto side = static_cast<QTabBar::ButtonPosition>(tabBar->style()->styleHint(QStyle::SH_TabBar_CloseButtonPosition, nullptr, tabBar));
+
+    // Close buttons that are switched on while a tab is pinned are there once it is unpinned.
+    tabBar->setTabsClosable(false);
+    tabBar->setPinned(0, true);
+    QVERIFY(tabBar->tabButton(0, side));
+    tabBar->setTabsClosable(true);
+    tabBar->setPinned(0, false);
+    QVERIFY(tabBar->tabButton(0, side));
+    QVERIFY(tabBar->tabButton(1, side));
+
+    // Close buttons that are switched off while a tab is pinned don't come back with unpinning.
+    tabBar->setPinned(0, true);
+    tabBar->setTabsClosable(false);
+    Q_EMIT GeneralSettings::self()->tabBarChanged();
+    tabBar->setTabsClosable(false);
+    QTRY_VERIFY(tabBar->tabButton(0, side));
+    tabBar->setPinned(0, false);
+    QVERIFY(!tabBar->tabButton(0, side));
+    QVERIFY(!tabBar->tabButton(1, side));
 }
 
 // A URL handed to handleUrl, which is what a link in a tooltip or in the information panel does, ends up in

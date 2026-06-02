@@ -13,10 +13,12 @@
 #include <QDragEnterEvent>
 #include <QInputDialog>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QMenu>
 #include <QMimeData>
 #include <QPainter>
 #include <QPixmap>
+#include <QPointingDevice>
 #include <QResizeEvent>
 #include <QStyleOptionTab>
 #include <QTimer>
@@ -166,16 +168,31 @@ void DolphinTabBar::dropEvent(QDropEvent *event)
 
 void DolphinTabBar::mousePressEvent(QMouseEvent *event)
 {
-    const int index = tabAt(event->pos());
+    if (event->button() == Qt::LeftButton) {
+        m_pressedTab = tabAt(event->pos());
+        m_dragBoundaryX.reset();
+        m_clickOffsetInTab = 0;
 
+        if (m_pressedTab >= 0) {
+            const int n = pinnedCount();
+            if (n > 0 && n < count()) {
+                // The edge between the pinned tabs and the others, which are left of them in right-to-left layouts.
+                m_dragBoundaryX = layoutDirection() == Qt::RightToLeft ? tabRect(n).right() + 1 : tabRect(n).left();
+                m_clickOffsetInTab = static_cast<int>(event->position().x()) - tabRect(m_pressedTab).left();
+                m_pressedTabWidth = tabRect(m_pressedTab).width();
+            }
+        }
+    }
+
+    const int index = tabAt(event->pos());
     if (index >= 0 && event->button() == Qt::MiddleButton) {
         m_tabToBeClosedOnMiddleMouseButtonRelease = index;
         return;
     }
 
-    if (index >= 0 && event->button() == Qt::LeftButton) {
-        const QRect rect = tabRect(index);
-        m_drag.tabIndex = index;
+    if (m_pressedTab >= 0 && event->button() == Qt::LeftButton && !isPinned(m_pressedTab)) {
+        const QRect rect = tabRect(m_pressedTab);
+        m_drag.tabIndex = m_pressedTab;
         m_drag.startPosition = event->pos();
         m_drag.offsetInTabX = event->pos().x() - rect.x();
         m_drag.offsetInTabY = event->pos().y() - rect.y();
@@ -189,8 +206,37 @@ void DolphinTabBar::mousePressEvent(QMouseEvent *event)
 
 void DolphinTabBar::mouseMoveEvent(QMouseEvent *event)
 {
-    QTabBar::mouseMoveEvent(event);
+    if (!(event->buttons() & Qt::LeftButton) || m_pressedTab < 0 || !m_dragBoundaryX) {
+        QTabBar::mouseMoveEvent(event);
+        updateTabDetachDrag(event);
+        return;
+    }
 
+    QPointF pos = event->position();
+
+    // The dragged tab stays on its side of the boundary.
+    const bool staysLeftOfBoundary = isPinned(m_pressedTab) != (layoutDirection() == Qt::RightToLeft);
+    if (staysLeftOfBoundary) {
+        const double maxX = *m_dragBoundaryX - m_pressedTabWidth + m_clickOffsetInTab;
+        pos.setX(std::min(pos.x(), maxX));
+    } else {
+        const double minX = *m_dragBoundaryX + m_clickOffsetInTab;
+        pos.setX(std::max(pos.x(), minX));
+    }
+
+    QMouseEvent clamped(event->type(),
+        pos,
+        event->globalPosition(),
+        event->button(),
+        event->buttons(),
+        event->modifiers(),
+        static_cast<const QPointingDevice*>(event->device()));
+    QTabBar::mouseMoveEvent(&clamped);
+    updateTabDetachDrag(event);
+}
+
+void DolphinTabBar::updateTabDetachDrag(QMouseEvent* event)
+{
     if (!((event->buttons() & Qt::LeftButton) && m_drag.tabIndex >= 0 && count() > 1)) {
         return;
     }
@@ -287,11 +333,15 @@ void DolphinTabBar::startTabDrag(QMouseEvent *event)
 
 void DolphinTabBar::mouseReleaseEvent(QMouseEvent *event)
 {
-    const int index = tabAt(event->pos());
+    m_pressedTab = -1;
+    m_dragBoundaryX.reset();
+    m_clickOffsetInTab = 0;
 
+    const int index = tabAt(event->pos());
     if (index >= 0 && index == m_tabToBeClosedOnMiddleMouseButtonRelease && event->button() == Qt::MiddleButton) {
-        // Mouse middle click on a tab closes this tab.
-        Q_EMIT tabCloseRequested(index);
+        if (!isPinned(index)) {
+            Q_EMIT tabCloseRequested(index);
+        }
         return;
     }
 
@@ -343,39 +393,50 @@ void DolphinTabBar::contextMenuEvent(QContextMenuEvent *event)
         // Tab context menu
         QMenu menu(this);
 
+        const bool pinned = isPinned(index);
         QAction *newTabAction = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-new")), i18nc("@action:inmenu", "New Tab"));
         QAction *detachTabAction = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-detach")), i18nc("@action:inmenu", "Detach Tab"));
+        detachTabAction->setEnabled(!pinned);
+        QAction* pinTabAction;
+        if (pinned) {
+            pinTabAction = menu.addAction(QIcon::fromTheme(QStringLiteral("window-unpin")), i18nc("@action:inmenu", "Unpin Tab"));
+        } else {
+            pinTabAction = menu.addAction(QIcon::fromTheme(QStringLiteral("window-pin")), i18nc("@action:inmenu", "Pin Tab"));
+        }
         menu.addSeparator();
         QAction *renameTabAction = menu.addAction(QIcon::fromTheme(QStringLiteral("edit-rename")), i18nc("@action:inmenu", "Rename Tab"));
         menu.addSeparator();
         QAction *closeOtherTabsAction = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-close-other")), i18nc("@action:inmenu", "Close Other Tabs"));
         QAction *closeTabsToLeftAction = menu.addAction(QIcon::fromTheme(QStringLiteral("go-previous")), i18nc("@action:inmenu", "Close Tabs to the Left"));
-        closeTabsToLeftAction->setEnabled(index > 0);
+        closeTabsToLeftAction->setEnabled(index > pinnedCount());
         QAction *closeTabsToRightAction = menu.addAction(QIcon::fromTheme(QStringLiteral("go-next")), i18nc("@action:inmenu", "Close Tabs to the Right"));
-        closeTabsToRightAction->setEnabled(index < count() - 1);
+        closeTabsToRightAction->setEnabled(qMax(index + 1, pinnedCount()) < count());
         QAction *closeTabAction = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-close")), i18nc("@action:inmenu", "Close Tab"));
+        closeTabAction->setEnabled(!pinned);
 
         QAction *selectedAction = menu.exec(event->globalPos());
         if (selectedAction == newTabAction) {
             Q_EMIT openNewActivatedTab(index);
         } else if (selectedAction == detachTabAction) {
             Q_EMIT tabDetachRequested(index);
+        } else if (selectedAction == pinTabAction) {
+            setPinned(index, !pinned);
         } else if (selectedAction == closeOtherTabsAction) {
-            const int tabCount = count();
-            for (int i = 0; i < index; i++) {
-                Q_EMIT tabCloseRequested(0);
-            }
-            for (int i = index + 1; i < tabCount; i++) {
-                Q_EMIT tabCloseRequested(1);
+            for (int i = count() - 1; i >= 0; --i) {
+                if (i != index && !isPinned(i))
+                    Q_EMIT tabCloseRequested(i);
             }
         } else if (selectedAction == closeTabsToLeftAction) {
-            for (int i = 0; i < index; i++) {
-                Q_EMIT tabCloseRequested(0);
+            for (int i = index - 1; i >= 0; --i) {
+                if (!isPinned(i)) {
+                    Q_EMIT tabCloseRequested(i);
+                }
             }
         } else if (selectedAction == closeTabsToRightAction) {
-            const int tabCount = count();
-            for (int i = index + 1; i < tabCount; i++) {
-                Q_EMIT tabCloseRequested(index + 1);
+            for (int i = count() - 1; i > index; --i) {
+                if (!isPinned(i)) {
+                    Q_EMIT tabCloseRequested(i);
+                }
             }
         } else if (selectedAction == closeTabAction) {
             Q_EMIT tabCloseRequested(index);
@@ -407,6 +468,9 @@ void DolphinTabBar::slotTabBarChanged()
         setExpanding(false);
         setUsesScrollButtons(true);
     }
+
+    // Switching the close buttons off also removes the pin badges, which take their place.
+    QTimer::singleShot(0, this, &DolphinTabBar::updatePinnedTabButtons);
 
     updateGeometry();
 }
@@ -464,10 +528,59 @@ void DolphinTabBar::resizeEvent(QResizeEvent *event)
     updateNewTabButtonGeometry();
 }
 
-void DolphinTabBar::tabLayoutChange()
+namespace {
+const QLatin1String PinnedKey("dolphinPinned");
+const QLatin1String CloseButtonKey("dolphinCloseButton");
+constexpr char PinBadgeProperty[] = "dolphinPinBadge";
+}
+
+bool DolphinTabBar::isPinned(int index) const
 {
-    QTabBar::tabLayoutChange();
-    updateNewTabButtonGeometry();
+    if (index < 0 || index >= count()) {
+        return false;
+    }
+    return tabData(index).toMap().value(PinnedKey, false).toBool();
+}
+
+int DolphinTabBar::pinnedCount() const
+{
+    int n = 0;
+    for (int i = 0; i < count(); ++i) {
+        if (isPinned(i)) {
+            ++n;
+        }
+    }
+    return n;
+}
+
+void DolphinTabBar::setPinned(int index, bool pinned)
+{
+    if (index < 0 || index >= count() || isPinned(index) == pinned)
+        return;
+
+    const int n = pinnedCount();
+
+    QVariantMap data = tabData(index).toMap();
+    data[PinnedKey] = pinned;
+    setTabData(index, data);
+
+    int newIndex = index;
+    if (pinned) {
+        if (index != n) {
+            moveTab(index, n);
+            newIndex = n;
+        }
+    } else {
+        const int firstNonPinned = n - 1;
+        if (index != firstNonPinned) {
+            moveTab(index, firstNonPinned);
+            newIndex = firstNonPinned;
+        }
+    }
+
+    updatePinnedTabButtons();
+    update();
+    Q_EMIT tabPinStateChanged(newIndex, pinned);
 }
 
 void DolphinTabBar::tabInserted(int index)
@@ -475,6 +588,7 @@ void DolphinTabBar::tabInserted(int index)
     QTabBar::tabInserted(index);
     QTimer::singleShot(0, this, [this]() {
         updateNewTabButtonGeometry();
+        updatePinnedTabButtons();
     });
 }
 
@@ -483,7 +597,15 @@ void DolphinTabBar::tabRemoved(int index)
     QTabBar::tabRemoved(index);
     QTimer::singleShot(0, this, [this]() {
         updateNewTabButtonGeometry();
+        updatePinnedTabButtons();
     });
+}
+
+void DolphinTabBar::tabLayoutChange()
+{
+    QTabBar::tabLayoutChange();
+    updateNewTabButtonGeometry();
+    updatePinnedTabButtons();
 }
 
 void DolphinTabBar::updateNewTabButtonGeometry()
@@ -503,6 +625,51 @@ void DolphinTabBar::updateNewTabButtonGeometry()
     const bool tabsAreScrolled = scrollLeftButton && !scrollLeftButton->isHidden();
     m_newTabButton->setVisible(!tabsAreScrolled && x >= 0 && x + btnSize <= width());
     m_newTabButton->raise();
+}
+
+void DolphinTabBar::updatePinnedTabButtons()
+{
+    const auto side = static_cast<QTabBar::ButtonPosition>(style()->styleHint(QStyle::SH_TabBar_CloseButtonPosition, nullptr, this));
+    bool closeButtonMissing = false;
+
+    for (int i = 0; i < count(); ++i) {
+        const bool pinned = isPinned(i);
+        QWidget* button = tabButton(i, side);
+        const bool showsPinBadge = button && button->property(PinBadgeProperty).toBool();
+
+        if (pinned && !showsPinBadge) {
+            QVariantMap data = tabData(i).toMap();
+            if (button) {
+                data[CloseButtonKey] = QVariant::fromValue(button);
+            }
+            setTabData(i, data);
+
+            auto* pinBadge = new QLabel(this);
+            pinBadge->setProperty(PinBadgeProperty, true);
+            pinBadge->setPixmap(QIcon::fromTheme(QStringLiteral("window-pin")).pixmap(iconSize()));
+            pinBadge->setAlignment(Qt::AlignCenter);
+            setTabButton(i, side, pinBadge);
+        } else if (!pinned && showsPinBadge) {
+            QVariantMap data = tabData(i).toMap();
+            QWidget* original = data.value(CloseButtonKey).value<QWidget*>();
+            data.remove(CloseButtonKey);
+            setTabData(i, data);
+            // The setting for close buttons can have changed while the tab was pinned.
+            if (original && !tabsClosable()) {
+                original->deleteLater();
+                original = nullptr;
+            }
+            closeButtonMissing = closeButtonMissing || (!original && tabsClosable());
+            setTabButton(i, side, original);
+            button->deleteLater();
+        }
+    }
+
+    if (closeButtonMissing) {
+        // Only QTabBar can create its close buttons, and it does so when they are switched on.
+        setTabsClosable(false);
+        setTabsClosable(true);
+    }
 }
 
 #include "moc_dolphintabbar.cpp"
