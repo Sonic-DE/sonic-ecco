@@ -67,6 +67,12 @@ public:
      */
     KActionCollection *actionCollection();
 
+    /**
+     * Takes the Columns view mode out of the view mode button, the menus and the view properties
+     * dialog, for a view that cannot show columns.
+     */
+    void removeColumnsMode();
+
 public Q_SLOTS:
     /**
      * Update all actions in the 'View' menu, i.e. those that depend on the
@@ -309,6 +315,7 @@ private:
     QMultiHash<QByteArray, KToggleAction*> m_sortByActions;
     QMultiHash<QByteArray, KToggleAction*> m_visibleRoles;
     QMultiHash<QByteArray, KToggleAction*> m_groupByActions;
+    bool m_offersColumnsMode = true;
 };
 
 #endif /* DOLPHINVIEWACTIONHANDLER_H */

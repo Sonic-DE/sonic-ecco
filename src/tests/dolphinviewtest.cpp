@@ -10,6 +10,7 @@
 #include "dolphin_generalsettings.h"
 #include "dolphin_iconsmodesettings.h"
 #include "kitemviews/kitemlistcontainer.h"
+#include "settings/viewpropertiesdialog.h"
 #include "testdir.h"
 #include "views/viewproperties.h"
 #include "views/zoomlevelinfo.h"
@@ -17,6 +18,7 @@
 #include <KIconLoader>
 
 #include <QApplication>
+#include <QComboBox>
 #include <QContextMenuEvent>
 #include <QDir>
 #include <QScopeGuard>
@@ -48,6 +50,7 @@ private Q_SLOTS:
     void aRefreshedFolderStaysWritable();
     void aNewFolderIsWritableOnceListed();
     void reloadingKeepsALargeSelection();
+    void propertiesDialogWithoutColumnsKeepsTheStoredMode();
 
 private:
     void requestBackgroundContextMenu();
@@ -493,6 +496,48 @@ void DolphinViewTest::reloadingKeepsALargeSelection()
     m_view->reload();
     QTRY_COMPARE_WITH_TIMEOUT(loadingCompletedSpy.count(), 1, 30000);
     QTRY_COMPARE(m_view->selectedItemsCount(), files.count());
+}
+
+// The embedded file view can't show columns, so its dialog doesn't offer them. A folder that the
+// application shows in columns stays that way when the dialog is used for something else.
+void DolphinViewTest::propertiesDialogWithoutColumnsKeepsTheStoredMode()
+{
+    const bool previousGlobalViewProps = GeneralSettings::globalViewProps();
+    const auto restoreGlobalViewProps = qScopeGuard([previousGlobalViewProps]() {
+        GeneralSettings::setGlobalViewProps(previousGlobalViewProps);
+    });
+    GeneralSettings::setGlobalViewProps(false);
+    writeViewProperties(m_testDir->url(), DolphinView::ColumnsView, false);
+
+    const auto viewModeBox = [](const ViewPropertiesDialog& dialog) -> QComboBox* {
+        const auto boxes = dialog.findChildren<QComboBox*>();
+        for (QComboBox* box : boxes) {
+            if (box->itemData(0) == QVariant(int(DolphinView::IconsView)) && box->findData(DolphinView::DetailsView) >= 0) {
+                return box;
+            }
+        }
+        return nullptr;
+    };
+
+    {
+        ViewPropertiesDialog dialog(m_view);
+        QVERIFY(viewModeBox(dialog));
+        QVERIFY(viewModeBox(dialog)->findData(DolphinView::ColumnsView) >= 0);
+
+        dialog.removeColumnsMode();
+        QCOMPARE(viewModeBox(dialog)->findData(DolphinView::ColumnsView), -1);
+        QCOMPARE(viewModeBox(dialog)->currentData().toInt(), int(DolphinView::IconsView));
+        dialog.accept();
+    }
+    QCOMPARE(ViewProperties(m_testDir->url()).viewMode(), DolphinView::ColumnsView);
+
+    {
+        ViewPropertiesDialog dialog(m_view);
+        dialog.removeColumnsMode();
+        viewModeBox(dialog)->setCurrentIndex(viewModeBox(dialog)->findData(DolphinView::DetailsView));
+        dialog.accept();
+    }
+    QCOMPARE(ViewProperties(m_testDir->url()).viewMode(), DolphinView::DetailsView);
 }
 
 QTEST_MAIN(DolphinViewTest)
