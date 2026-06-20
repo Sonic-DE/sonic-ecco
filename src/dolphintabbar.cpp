@@ -68,7 +68,8 @@ QSize DolphinTabBar::tabSizeHint(int index) const
         return defaultSize;
     } else if (GeneralSettings::tabStyle() == GeneralSettings::EnumTabStyle::FullWidth && count() > 0) {
         QSize defaultSize = QTabBar::tabSizeHint(index);
-        const int buttonSpace = (m_newTabButton && m_newTabButton->isVisible()) ? m_newTabButton->width() : 0;
+        // The button is as wide as the tabs are high, see updateNewTabButtonGeometry().
+        const int buttonSpace = m_newTabButton ? defaultSize.height() : 0;
         defaultSize.setWidth(qMax(25, (width() - buttonSpace) / count()));
         return defaultSize;
     }
@@ -241,7 +242,8 @@ void DolphinTabBar::slotTabBarChanged()
         setExpanding(false);
         setUsesScrollButtons(true);
     } else if (GeneralSettings::tabStyle() == GeneralSettings::EnumTabStyle::FullWidth) {
-        setExpanding(true);
+        // tabSizeHint() shares the width between the tabs. Expanding ones would take the room of the New Tab button.
+        setExpanding(false);
         setUsesScrollButtons(false);
     } else {
         setExpanding(false);
@@ -306,7 +308,6 @@ void DolphinTabBar::resizeEvent(QResizeEvent *event)
 void DolphinTabBar::tabLayoutChange()
 {
     QTabBar::tabLayoutChange();
-    installScrollButtonFilters();
     updateNewTabButtonGeometry();
 }
 
@@ -328,53 +329,21 @@ void DolphinTabBar::tabRemoved(int index)
 
 void DolphinTabBar::updateNewTabButtonGeometry()
 {
-    if (!m_newTabButton || !m_newTabButton->isVisible() || count() == 0) {
+    if (!m_newTabButton || !isVisible() || count() == 0) {
         return;
     }
 
+    // tabRect() is mirrored in right-to-left layouts, where the last tab is the leftmost one.
     const QRect lastTabRect = tabRect(count() - 1);
     const int btnSize = lastTabRect.height();
-    const int proposedX = lastTabRect.right() + 1;
+    const int x = layoutDirection() == Qt::RightToLeft ? lastTabRect.left() - btnSize : lastTabRect.right() + 1;
+    m_newTabButton->setGeometry(x, lastTabRect.top(), btnSize, btnSize);
 
-    if (proposedX + btnSize <= width()) {
-        m_newTabButton->setGeometry(proposedX, lastTabRect.top(), btnSize, btnSize);
-    } else {
-        int scrollLeftEdge = width();
-        for (QObject *child : children()) {
-            QToolButton *btn = qobject_cast<QToolButton *>(child);
-            if (btn && btn != m_newTabButton && btn->isVisible()) {
-                if (btn->x() + btn->width() / 2 > width() / 2) {
-                    scrollLeftEdge = qMin(scrollLeftEdge, btn->x());
-                }
-            }
-        }
-        m_newTabButton->setGeometry(qMax(0, scrollLeftEdge - btnSize), 0, btnSize, btnSize);
-    }
+    // Without free room after the last tab, the button would cover the close button of a tab.
+    const auto* scrollLeftButton = findChild<QToolButton*>(QStringLiteral("ScrollLeftButton"));
+    const bool tabsAreScrolled = scrollLeftButton && !scrollLeftButton->isHidden();
+    m_newTabButton->setVisible(!tabsAreScrolled && x >= 0 && x + btnSize <= width());
     m_newTabButton->raise();
-}
-
-void DolphinTabBar::installScrollButtonFilters()
-{
-    for (QObject *child : children()) {
-        QAbstractButton *btn = qobject_cast<QAbstractButton *>(child);
-        if (btn && btn != m_newTabButton) {
-            btn->removeEventFilter(this);
-            btn->installEventFilter(this);
-        }
-    }
-}
-
-bool DolphinTabBar::eventFilter(QObject *obj, QEvent *event)
-{
-    if (obj == this) {
-        return QTabBar::eventFilter(obj, event);
-    }
-
-    const auto type = event->type();
-    if ((type == QEvent::Show || type == QEvent::Hide) && qobject_cast<QToolButton *>(obj)) {
-        updateNewTabButtonGeometry();
-    }
-    return QTabBar::eventFilter(obj, event);
 }
 
 #include "moc_dolphintabbar.cpp"

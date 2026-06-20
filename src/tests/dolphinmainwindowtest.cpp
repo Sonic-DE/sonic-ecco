@@ -47,8 +47,10 @@
 #include <QScopedPointer>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTabBar>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QToolButton>
 #include <QUrlQuery>
 
 #include "testhelpers.h"
@@ -75,6 +77,8 @@ private Q_SLOTS:
     void testUpdateWindowTitleAfterClosingSplitView();
     void testUpdateWindowTitleAfterChangingSplitView();
     void testOpenInNewTabTitle();
+    void testNewTabButtonCoversNoTab_data();
+    void testNewTabButtonCoversNoTab();
     void testHandleUrlOpensAFolderInTheView();
     void testNewFileMenuEnabled_data();
     void testNewFileMenuEnabled();
@@ -531,6 +535,66 @@ void DolphinMainWindowTest::testOpenInNewTabTitle()
     QVERIFY2(!tabWidget->tabIcon(0).isNull() && !tabWidget->tabIcon(1).isNull(), "Tabs are supposed to have icons.");
     QCOMPARE(KIO::iconNameForUrl(homePathUrl), tabWidget->tabIcon(0).name());
     QCOMPARE(KIO::iconNameForUrl(tempPathUrl), tabWidget->tabIcon(1).name());
+}
+
+void DolphinMainWindowTest::testNewTabButtonCoversNoTab_data()
+{
+    QTest::addColumn<Qt::LayoutDirection>("layoutDirection");
+    QTest::addColumn<int>("tabStyle");
+    QTest::newRow("left to right") << Qt::LeftToRight << int(GeneralSettings::EnumTabStyle::AutoSize);
+    QTest::newRow("right to left") << Qt::RightToLeft << int(GeneralSettings::EnumTabStyle::AutoSize);
+    QTest::newRow("full width") << Qt::LeftToRight << int(GeneralSettings::EnumTabStyle::FullWidth);
+}
+
+// The New Tab button is next to the last tab, and hidden when the tabs leave no room for it. It never
+// covers a tab, where a click on the close button would open a tab instead.
+void DolphinMainWindowTest::testNewTabButtonCoversNoTab()
+{
+    QFETCH(Qt::LayoutDirection, layoutDirection);
+    QFETCH(int, tabStyle);
+    // The tab bar of the window reads the style once the event loop runs.
+    const int previousTabStyle = GeneralSettings::tabStyle();
+    GeneralSettings::setTabStyle(tabStyle);
+    auto restoreTabStyle = qScopeGuard([previousTabStyle]() {
+        GeneralSettings::setTabStyle(previousTabStyle);
+    });
+    m_mainWindow->setLayoutDirection(layoutDirection);
+    m_mainWindow->resize(600, 400);
+    const QUrl homePathUrl{QUrl::fromLocalFile(QDir::homePath())};
+    m_mainWindow->openDirectories({homePathUrl}, false);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+
+    auto tabWidget = m_mainWindow->findChild<DolphinTabWidget*>("tabWidget");
+    QVERIFY(tabWidget);
+    QTabBar* tabBar = tabWidget->tabBar();
+    QToolButton* newTabButton = nullptr;
+    const auto buttons = tabBar->findChildren<QToolButton*>(Qt::FindDirectChildrenOnly);
+    for (QToolButton* button : buttons) {
+        if (!button->objectName().startsWith(QLatin1String("Scroll"))) {
+            newTabButton = button;
+        }
+    }
+    QVERIFY(newTabButton);
+
+    tabWidget->openNewTab(homePathUrl);
+    QTRY_VERIFY(newTabButton->isVisible());
+    QVERIFY(tabBar->rect().contains(newTabButton->geometry()));
+    for (int i = 0; i < tabBar->count(); ++i) {
+        QVERIFY(!newTabButton->geometry().intersects(tabBar->tabRect(i)));
+    }
+
+    while (newTabButton->isVisible() && tabBar->count() < 40) {
+        tabWidget->openNewTab(homePathUrl);
+        QCoreApplication::processEvents();
+    }
+    QTRY_VERIFY(!newTabButton->isVisible());
+
+    // It comes back once there is room again.
+    while (tabWidget->count() > 2) {
+        tabWidget->closeTab(tabWidget->count() - 1);
+    }
+    QTRY_VERIFY(newTabButton->isVisible());
 }
 
 // A URL handed to handleUrl, which is what a link in a tooltip or in the information panel does, ends up in
