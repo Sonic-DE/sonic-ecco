@@ -213,7 +213,7 @@ ViewProperties::ViewProperties(const QUrl &url)
             useDownloadsView = true;
         }
     } else {
-        m_filePath = destinationDir(QStringLiteral("remote")) + m_filePath;
+        m_filePath = destinationDir(QStringLiteral("remote/")) + directoryHashForUrl(url);
     }
 
     m_hasOwnDefaultStyle = useSearchView || useTrashView || useRecentDocumentsView || useDownloadsView;
