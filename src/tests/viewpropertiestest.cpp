@@ -41,6 +41,8 @@ private Q_SLOTS:
     void testDownloadsKeepsTheOrdinaryStyleWhenChosen();
     void testRestoreViewProps();
     void testRemotePropsPerFolder();
+    void testLocalFallbackMigration();
+    void testLocalFallbackMigrationKeepsSubfolders();
 
 private:
     bool m_globalViewProps;
@@ -111,11 +113,7 @@ void ViewPropertiesTest::testReadOnlyDirectory()
     QVERIFY(QFile(localFolder).setPermissions(QFileDevice::ReadOwner));
 
     QScopedPointer<ViewProperties> props(new ViewProperties(testDirUrl));
-#ifdef Q_OS_WIN
-    const QString destinationDir = props->destinationDir(QStringLiteral("local")) + QDir::separator() + QString(localFolder).remove(QLatin1Char(':'));
-#else
-    const QString destinationDir = props->destinationDir(QStringLiteral("local")) + localFolder;
-#endif
+    const QString destinationDir = props->destinationDir(QStringLiteral("local/")) + ViewProperties::directoryHashForUrl(testDirUrl);
 
     QVERIFY(props->isAutoSaveEnabled());
     props->setSortRole("someNewSortRole");
@@ -701,6 +699,101 @@ void ViewPropertiesTest::testRemotePropsPerFolder()
     {
         ViewProperties props(folderB);
         QCOMPARE(props.viewMode(), defaultMode);
+    }
+}
+
+/**
+ * The local fallback store (used when a folder's own properties cannot be
+ * written) used to key entries by the full local path. They are now keyed by a
+ * hash; check that an entry written the old way is migrated to the new location
+ * on first access and its properties are preserved.
+ */
+void ViewPropertiesTest::testLocalFallbackMigration()
+{
+    const QUrl testDirUrl = m_testDir->url();
+    const QString localFolder = testDirUrl.toLocalFile();
+
+    // Make the folder read-only so the fallback store is used rather than the
+    // folder itself.
+    QVERIFY(QFile(localFolder).setPermissions(QFileDevice::ReadOwner));
+    auto restorePermissions = qScopeGuard([&localFolder] {
+        QFile(localFolder).setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    });
+
+    const QString localBase = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/view_properties/local");
+#ifdef Q_OS_WIN
+    // On Windows a colon is only allowed right after the drive letter, so the stored
+    // path drops the drive colon and sits after a separator.
+    const QString oldPath = localBase + QDir::separator() + QString(localFolder).remove(QLatin1Char(':'));
+#else
+    const QString oldPath = localBase + localFolder;
+#endif
+    const QString newPath = localBase + QStringLiteral("/") + ViewProperties::directoryHashForUrl(testDirUrl);
+
+    // Write an entry the way an older Dolphin would have, under the full path.
+    QVERIFY(QDir().mkpath(oldPath));
+    {
+        KConfig oldConfig(oldPath + QStringLiteral("/.directory"), KConfig::SimpleConfig);
+        oldConfig.group(QStringLiteral("Dolphin")).writeEntry("ViewMode", int(DolphinView::DetailsView));
+        oldConfig.sync();
+    }
+    QVERIFY(!QFileInfo::exists(newPath));
+
+    // Constructing ViewProperties migrates the entry to the hashed location and
+    // reads the preserved view mode (the default would be IconsView).
+    {
+        ViewProperties props(testDirUrl);
+        QCOMPARE(props.viewMode(), DolphinView::DetailsView);
+    }
+
+    QVERIFY(QFileInfo::exists(newPath));
+    QVERIFY(!QFileInfo::exists(oldPath));
+
+    // The same folder with a trailing slash uses the same entry.
+    ViewProperties props(QUrl(testDirUrl.toString() + QLatin1Char('/')));
+    QCOMPARE(props.viewMode(), DolphinView::DetailsView);
+}
+
+/**
+ * The old entries were nested like the folders themselves, so migrating a folder
+ * must leave the entries of its subfolders where they can still be found.
+ */
+void ViewPropertiesTest::testLocalFallbackMigrationKeepsSubfolders()
+{
+    const QUrl parentUrl = m_testDir->url();
+    const QString parentFolder = parentUrl.toLocalFile();
+    const QUrl childUrl = QUrl::fromLocalFile(parentFolder + QStringLiteral("/child"));
+    const QString childFolder = childUrl.toLocalFile();
+    QVERIFY(QDir().mkpath(childFolder));
+
+    // Nothing below the folder can be written either while it is read-only.
+    QVERIFY(QFile(parentFolder).setPermissions(QFileDevice::ReadOwner));
+    auto restorePermissions = qScopeGuard([&parentFolder] {
+        QFile(parentFolder).setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+    });
+
+    const QString localBase = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/view_properties/local");
+    const auto writeOldEntry = [&localBase](const QString& folder, DolphinView::Mode mode) {
+#ifdef Q_OS_WIN
+        const QString oldPath = localBase + QDir::separator() + QString(folder).remove(QLatin1Char(':'));
+#else
+        const QString oldPath = localBase + folder;
+#endif
+        QVERIFY(QDir().mkpath(oldPath));
+        KConfig oldConfig(oldPath + QStringLiteral("/.directory"), KConfig::SimpleConfig);
+        oldConfig.group(QStringLiteral("Dolphin")).writeEntry("ViewMode", int(mode));
+        QVERIFY(oldConfig.sync());
+    };
+    writeOldEntry(parentFolder, DolphinView::CompactView);
+    writeOldEntry(childFolder, DolphinView::DetailsView);
+
+    {
+        ViewProperties props(parentUrl);
+        QCOMPARE(props.viewMode(), DolphinView::CompactView);
+    }
+    {
+        ViewProperties props(childUrl);
+        QCOMPARE(props.viewMode(), DolphinView::DetailsView);
     }
 }
 

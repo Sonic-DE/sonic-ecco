@@ -37,6 +37,37 @@ const char CustomizedDetailsString[] = "CustomizedDetails";
 
 // Filename that is used for storing the properties
 const char ViewPropertiesFileName[] = ".directory";
+
+// Moves the properties stored for one folder. The old entries are nested like the folders
+// themselves, so the directory can't be renamed: that would take the entries of all subfolders along.
+void moveStoredProperties(const QString& oldPath, const QString& newPath)
+{
+    const QString oldFile = oldPath + QDir::separator() + ViewPropertiesFileName;
+    KFileMetaData::UserMetaData oldMetaData(oldPath);
+    const QString properties = oldMetaData.attribute(MetaDataKey);
+    if (properties.isEmpty() && !QFile::exists(oldFile)) {
+        return; // only holds the entries of subfolders
+    }
+
+    if (!QDir().mkpath(newPath)) {
+        sonicWarning() << "Could not create" << newPath;
+        return;
+    }
+    if (!properties.isEmpty()) {
+        KFileMetaData::UserMetaData newMetaData(newPath);
+        if (newMetaData.setAttribute(MetaDataKey, properties) != KFileMetaData::UserMetaData::NoError) {
+            sonicWarning() << "Could not move the view properties from" << oldPath << "to" << newPath;
+            QDir().rmdir(newPath);
+            return;
+        }
+        oldMetaData.setAttribute(MetaDataKey, QString());
+    }
+    if (QFile::exists(oldFile) && !QFile::rename(oldFile, newPath + QDir::separator() + ViewPropertiesFileName)) {
+        sonicWarning() << "Could not move" << oldFile << "to" << newPath;
+        return;
+    }
+    QDir().rmdir(oldPath); // only succeeds when no subfolder has an entry in it
+}
 }
 
 ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath) const
@@ -181,6 +212,7 @@ ViewProperties::ViewProperties(const QUrl &url)
         m_filePath = destinationDir(QStringLiteral("global"));
     } else if (url.isLocalFile()) {
         m_filePath = url.toLocalFile();
+        const QString localPath = m_filePath;
 
         bool useDestinationDir = !isPartOfHome(m_filePath);
         if (!useDestinationDir) {
@@ -202,18 +234,33 @@ ViewProperties::ViewProperties(const QUrl &url)
         }
 
         if (useDestinationDir) {
+            // The same folder can be opened with and without a trailing slash
+            m_filePath = destinationDir(QStringLiteral("local/")) + directoryHashForUrl(url.adjusted(QUrl::StripTrailingSlash));
+
+            // Migration: properties for such folders used to be stored under the
+            // full local path, which could exceed path-length limits and exposed
+            // the path in the storage location. Move an existing entry to the
+            // hashed location once.
+            // TODO: remove this block after 2028-06, once Debian 14 (Forky)
+            // has shipped and users have had time to migrate.
+            if (!QFileInfo::exists(m_filePath)) {
 #ifdef Q_OS_WIN
-            // m_filePath probably begins with C:/ - the colon is not a valid character for paths though
-            m_filePath = QDir::separator() + m_filePath.remove(QLatin1Char(':'));
+                // The old path had the drive colon stripped to keep it valid.
+                const QString oldPath = destinationDir(QStringLiteral("local")) + QDir::separator() + QString(localPath).remove(QLatin1Char(':'));
+#else
+                const QString oldPath = destinationDir(QStringLiteral("local")) + localPath;
 #endif
-            m_filePath = destinationDir(QStringLiteral("local")) + m_filePath;
+                if (QFileInfo::exists(oldPath)) {
+                    moveStoredProperties(oldPath, m_filePath);
+                }
+            }
         }
 
-        if (m_filePath == QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)) {
+        if (localPath == QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)) {
             useDownloadsView = true;
         }
     } else {
-        m_filePath = destinationDir(QStringLiteral("remote/")) + directoryHashForUrl(url);
+        m_filePath = destinationDir(QStringLiteral("remote/")) + directoryHashForUrl(url.adjusted(QUrl::StripTrailingSlash));
     }
 
     m_hasOwnDefaultStyle = useSearchView || useTrashView || useRecentDocumentsView || useDownloadsView;
