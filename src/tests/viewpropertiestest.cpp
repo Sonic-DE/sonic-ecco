@@ -43,6 +43,9 @@ private Q_SLOTS:
     void testRemotePropsPerFolder();
     void testLocalFallbackMigration();
     void testLocalFallbackMigrationKeepsSubfolders();
+    void testSymlinkSharesProperties();
+    void testSymlinkKeepsStoredProperties_data();
+    void testSymlinkKeepsStoredProperties();
 
 private:
     bool m_globalViewProps;
@@ -795,6 +798,100 @@ void ViewPropertiesTest::testLocalFallbackMigrationKeepsSubfolders()
         ViewProperties props(childUrl);
         QCOMPARE(props.viewMode(), DolphinView::DetailsView);
     }
+}
+
+/**
+ * A folder and a symbolic link pointing at it reference the same content, so
+ * they should share their view properties. When the properties are kept in the
+ * local fallback store (here forced by making the folder read-only), they used
+ * to be keyed by the requested path, so the link and its target got separate
+ * entries. Check that they now resolve to the same entry. See bug 477662.
+ */
+void ViewPropertiesTest::testSymlinkSharesProperties()
+{
+#ifndef Q_OS_UNIX
+    // QFile::link creates a shortcut file on Windows rather than a symbolic link that
+    // canonicalFilePath resolves, so the shared-properties behaviour cannot be exercised.
+    QSKIP("Only unix is supported, for this test");
+#endif
+    const QUrl targetUrl = m_testDir->url();
+    const QString targetFolder = targetUrl.toLocalFile();
+
+    const QString linkPath = QDir::homePath() + QStringLiteral("/.viewPropertiesTestLink-") + QString::number(QCoreApplication::applicationPid());
+    QVERIFY(QFile::link(targetFolder, linkPath));
+    auto removeLink = qScopeGuard([&linkPath] {
+        QFile::remove(linkPath);
+    });
+
+    // Make the folder read-only so the local fallback store is used rather than
+    // the folder itself.
+    QVERIFY(QFile(targetFolder).setPermissions(QFileDevice::ReadOwner | QFileDevice::ExeOwner));
+    auto restorePermissions = qScopeGuard([&targetFolder] {
+        QFile(targetFolder).setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+    });
+
+    // Customize the view mode through the real folder.
+    {
+        ViewProperties props(targetUrl);
+        props.setViewMode(DolphinView::CompactView);
+    }
+
+    // Accessing the folder through the symlink yields the same properties; the
+    // default would be IconsView.
+    {
+        ViewProperties props(QUrl::fromLocalFile(linkPath));
+        QCOMPARE(props.viewMode(), DolphinView::CompactView);
+    }
+}
+
+void ViewPropertiesTest::testSymlinkKeepsStoredProperties_data()
+{
+    QTest::addColumn<bool>("inFolder");
+
+    // Older versions wrote into the folder when the symlink was inside the home directory ...
+    QTest::newRow("stored in the folder itself") << true;
+    // ... and into the local store when the folder was opened directly.
+    QTest::newRow("stored under the folder's path") << false;
+}
+
+/**
+ * Properties that an older version stored for a folder outside the home directory
+ * must still be found when the folder is opened through a symlink in the home directory.
+ */
+void ViewPropertiesTest::testSymlinkKeepsStoredProperties()
+{
+#ifndef Q_OS_UNIX
+    QSKIP("Only unix is supported, for this test");
+#endif
+    QFETCH(bool, inFolder);
+
+    QTemporaryDir target;
+    QVERIFY(target.isValid());
+    const QString targetFolder = QFileInfo(target.path()).canonicalFilePath();
+    if (targetFolder.startsWith(QFileInfo(QDir::homePath()).canonicalFilePath())) {
+        QSKIP("The temporary directory is inside the home directory");
+    }
+
+    const QString localBase = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/view_properties/local");
+    const QString storedPath = inFolder ? targetFolder : localBase + targetFolder;
+    const QString dotDirectoryFile = storedPath + QStringLiteral("/.directory");
+    QVERIFY(QDir().mkpath(storedPath));
+    {
+        KConfig config(dotDirectoryFile, KConfig::SimpleConfig);
+        config.group(QStringLiteral("Dolphin")).writeEntry("ViewMode", int(DolphinView::DetailsView));
+        QVERIFY(config.sync());
+    }
+
+    const QString linkPath = m_testDir->path() + QStringLiteral("/link");
+    QVERIFY(QFile::link(targetFolder, linkPath));
+
+    {
+        ViewProperties props(QUrl::fromLocalFile(linkPath));
+        QCOMPARE(props.viewMode(), DolphinView::DetailsView);
+    }
+
+    // Folders outside the home directory are never changed.
+    QCOMPARE(QFile::exists(dotDirectoryFile), inFolder);
 }
 
 QTEST_GUILESS_MAIN(ViewPropertiesTest)

@@ -38,34 +38,42 @@ const char CustomizedDetailsString[] = "CustomizedDetails";
 // Filename that is used for storing the properties
 const char ViewPropertiesFileName[] = ".directory";
 
-// Moves the properties stored for one folder. The old entries are nested like the folders
-// themselves, so the directory can't be renamed: that would take the entries of all subfolders along.
-void moveStoredProperties(const QString& oldPath, const QString& newPath)
+// Copies the properties stored in oldPath to the new directory newPath.
+// Returns false when there are none or they can't be copied.
+bool copyStoredProperties(const QString& oldPath, const QString& newPath)
 {
     const QString oldFile = oldPath + QDir::separator() + ViewPropertiesFileName;
-    KFileMetaData::UserMetaData oldMetaData(oldPath);
-    const QString properties = oldMetaData.attribute(MetaDataKey);
+    const QString properties = KFileMetaData::UserMetaData(oldPath).attribute(MetaDataKey);
     if (properties.isEmpty() && !QFile::exists(oldFile)) {
-        return; // only holds the entries of subfolders
+        return false;
     }
 
     if (!QDir().mkpath(newPath)) {
         sonicWarning() << "Could not create" << newPath;
-        return;
+        return false;
     }
-    if (!properties.isEmpty()) {
-        KFileMetaData::UserMetaData newMetaData(newPath);
-        if (newMetaData.setAttribute(MetaDataKey, properties) != KFileMetaData::UserMetaData::NoError) {
-            sonicWarning() << "Could not move the view properties from" << oldPath << "to" << newPath;
-            QDir().rmdir(newPath);
-            return;
-        }
+    const bool copied = (properties.isEmpty() || KFileMetaData::UserMetaData(newPath).setAttribute(MetaDataKey, properties) == KFileMetaData::UserMetaData::NoError)
+        && (!QFile::exists(oldFile) || QFile::copy(oldFile, newPath + QDir::separator() + ViewPropertiesFileName));
+    if (!copied) {
+        sonicWarning() << "Could not copy the view properties from" << oldPath << "to" << newPath;
+        QDir().rmdir(newPath);
+    }
+    return copied;
+}
+
+// Moves the properties stored for one folder. The old entries are nested like the folders
+// themselves, so the directory can't be renamed: that would take the entries of all subfolders along.
+void moveStoredProperties(const QString& oldPath, const QString& newPath)
+{
+    if (!copyStoredProperties(oldPath, newPath)) {
+        return; // for example because it only holds the entries of subfolders
+    }
+
+    KFileMetaData::UserMetaData oldMetaData(oldPath);
+    if (oldMetaData.hasAttribute(MetaDataKey)) {
         oldMetaData.setAttribute(MetaDataKey, QString());
     }
-    if (QFile::exists(oldFile) && !QFile::rename(oldFile, newPath + QDir::separator() + ViewPropertiesFileName)) {
-        sonicWarning() << "Could not move" << oldFile << "to" << newPath;
-        return;
-    }
+    QFile::remove(oldPath + QDir::separator() + ViewPropertiesFileName);
     QDir().rmdir(oldPath); // only succeeds when no subfolder has an entry in it
 }
 }
@@ -214,14 +222,20 @@ ViewProperties::ViewProperties(const QUrl &url)
         m_filePath = url.toLocalFile();
         const QString localPath = m_filePath;
 
+        // Resolve symlinks (bug 477662).
+        const QFileInfo dirInfo(m_filePath);
+        if (const QString canonicalPath = dirInfo.canonicalFilePath(); !canonicalPath.isEmpty()) {
+            m_filePath = canonicalPath;
+        }
+        const QUrl canonicalUrl = QUrl::fromLocalFile(m_filePath);
+
         bool useDestinationDir = !isPartOfHome(m_filePath);
         if (!useDestinationDir) {
-            const KFileItem fileItem(url);
+            const KFileItem fileItem(canonicalUrl);
             useDestinationDir = fileItem.isOnRemoteStorage();
         }
 
         if (!useDestinationDir) {
-            const QFileInfo dirInfo(m_filePath);
             const QFileInfo fileInfo(m_filePath + QDir::separator() + ViewPropertiesFileName);
             bool dirWritable = dirInfo.isWritable();
 #ifdef Q_OS_WIN
@@ -234,8 +248,9 @@ ViewProperties::ViewProperties(const QUrl &url)
         }
 
         if (useDestinationDir) {
+            const QString canonicalFolder = m_filePath;
             // The same folder can be opened with and without a trailing slash
-            m_filePath = destinationDir(QStringLiteral("local/")) + directoryHashForUrl(url.adjusted(QUrl::StripTrailingSlash));
+            m_filePath = destinationDir(QStringLiteral("local/")) + directoryHashForUrl(canonicalUrl.adjusted(QUrl::StripTrailingSlash));
 
             // Migration: properties for such folders used to be stored under the
             // full local path, which could exceed path-length limits and exposed
@@ -243,16 +258,25 @@ ViewProperties::ViewProperties(const QUrl &url)
             // hashed location once.
             // TODO: remove this block after 2028-06, once Debian 14 (Forky)
             // has shipped and users have had time to migrate.
-            if (!QFileInfo::exists(m_filePath)) {
+            // A symlink and its target had an entry each; the target's one wins.
+            for (const QString& folder : {canonicalFolder, localPath}) {
+                if (QFileInfo::exists(m_filePath)) {
+                    break;
+                }
 #ifdef Q_OS_WIN
                 // The old path had the drive colon stripped to keep it valid.
-                const QString oldPath = destinationDir(QStringLiteral("local")) + QDir::separator() + QString(localPath).remove(QLatin1Char(':'));
+                const QString oldPath = destinationDir(QStringLiteral("local")) + QDir::separator() + QString(folder).remove(QLatin1Char(':'));
 #else
-                const QString oldPath = destinationDir(QStringLiteral("local")) + localPath;
+                const QString oldPath = destinationDir(QStringLiteral("local")) + folder;
 #endif
                 if (QFileInfo::exists(oldPath)) {
                     moveStoredProperties(oldPath, m_filePath);
                 }
+            }
+            // Folders outside the home directory that were opened through a symlink inside it used to
+            // store their properties themselves. Leave the folder alone, but keep the user's settings.
+            if (!QFileInfo::exists(m_filePath) && isPartOfHome(localPath) && !isPartOfHome(canonicalFolder)) {
+                copyStoredProperties(canonicalFolder, m_filePath);
             }
         }
 
@@ -880,12 +904,18 @@ bool ViewProperties::isPartOfHome(const QString &filePath)
     // For performance reasons cache the path in a static QString
     // (see QDir::homePath() for more details)
     static QString homePath;
+    // The home directory can be a symlink itself, for example when /home is one
+    static QString canonicalHomePath;
     if (homePath.isEmpty()) {
         homePath = QDir::homePath();
         Q_ASSERT(!homePath.isEmpty());
+        canonicalHomePath = QFileInfo(homePath).canonicalFilePath();
     }
 
-    return filePath.startsWith(homePath);
+    const auto isInside = [&filePath](const QString& folder) {
+        return !folder.isEmpty() && (filePath == folder || filePath.startsWith(folder + QLatin1Char('/')));
+    };
+    return isInside(homePath) || isInside(canonicalHomePath);
 }
 
 QString ViewProperties::directoryHashForUrl(const QUrl &url)
