@@ -43,7 +43,7 @@ class TopBar;
 }
 
 /**
- * @return True if the URL protocol is a search URL (e. g. baloosearch:// or filenamesearch://).
+ * @return True if the URL protocol is a search URL (e. g. filenamesearch://).
  */
 bool isSearchUrl(const QUrl &url);
 
@@ -513,6 +513,8 @@ private:
     QAction *m_createFolderAction;
     /// An action to open the url as file instead of as directory. Lazily initialized.
     QAction *m_openAsFile = nullptr;
+    /// An action to open the url in the default archive viewer. Lazily initialized.
+    QAction *m_openInArchiveViewer = nullptr;
 
     KMessageWidget *m_messageWidget;
 
