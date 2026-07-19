@@ -167,25 +167,7 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent, std::optional<Mode> i
     controller->setAutoActivationEnabled(GeneralSettings::autoExpandFolders());
     connect(controller, &KItemListController::clickViewBackground, this, &DolphinView::clickViewBackground);
     connect(controller, &KItemListController::doubleClickViewBackground, this, &DolphinView::doubleClickViewBackground);
-    connect(controller, &KItemListController::typeAheadUsed, this, [this](const QString &typedString, std::optional<int> foundIndex) {
-        if (foundIndex.has_value()) {
-            const KFileItem item = m_model->fileItem(foundIndex.value());
-            if (item.isNull()) {
-                return;
-            }
-            const KColorScheme colorScheme = KColorScheme(QPalette::Normal, KColorScheme::Tooltip);
-            const QColor autoCompleteTextColor = colorScheme.foreground(KColorScheme::InactiveText).color();
-
-            Q_EMIT showTypeAheadFeedback(QStringLiteral("%1<font color=\"%2\">%3</font>")
-                                             .arg(typedString.toHtmlEscaped())
-                                             .arg(autoCompleteTextColor.name())
-                                             .arg(item.name().toHtmlEscaped().mid(typedString.size())));
-        } else {
-            const KColorScheme colorScheme = KColorScheme(QPalette::Normal, KColorScheme::Tooltip);
-            const QColor noMatchTextColor = colorScheme.foreground(KColorScheme::NegativeText).color();
-            Q_EMIT showTypeAheadFeedback(QStringLiteral("<font color=\"%1\">%2</font>").arg(noMatchTextColor.name()).arg(typedString.toHtmlEscaped()));
-        }
-    });
+    connect(controller, &KItemListController::typeAheadUsed, this, &DolphinView::slotTypeAheadUsed);
 
     // The EnlargeSmallPreviews setting can only be changed after the model
     // has been set in the view by KItemListController.
@@ -380,20 +362,24 @@ void DolphinView::setSelectionModeEnabled(const bool enabled)
             m_proxyStyle = std::make_unique<SelectionMode::SingleClickSelectionProxyStyle>();
         }
         setStyle(m_proxyStyle.get());
-        m_view->setStyle(m_proxyStyle.get());
         m_view->setEnabledSelectionToggles(DolphinItemListView::SelectionTogglesEnabled::False);
     } else {
         setStyle(nullptr);
-        m_view->setStyle(nullptr);
         m_view->setEnabledSelectionToggles(DolphinItemListView::SelectionTogglesEnabled::FollowSetting);
     }
-    m_container->controller()->setSelectionModeEnabled(enabled);
+    applySelectionMode(m_container->controller(), enabled);
 #ifndef QT_NO_ACCESSIBILITY
     if (QAccessible::isActive()) {
-        auto accessibleViewInterface = static_cast<KItemListViewAccessible *>(QAccessible::queryAccessibleInterface(m_view));
+        auto accessibleViewInterface = static_cast<KItemListViewAccessible*>(QAccessible::queryAccessibleInterface(activeItemListView()));
         accessibleViewInterface->announceSelectionModeEnabled(enabled);
     }
 #endif
+}
+
+void DolphinView::applySelectionMode(KItemListController* controller, bool enabled)
+{
+    controller->view()->setStyle(enabled ? m_proxyStyle.get() : nullptr);
+    controller->setSelectionModeEnabled(enabled);
 }
 
 bool DolphinView::selectionMode() const
@@ -531,10 +517,11 @@ void DolphinView::markUrlAsCurrent(const QUrl &url)
 void DolphinView::selectItems(const QRegularExpression &regexp, bool enabled)
 {
     const KItemListSelectionManager::SelectionMode mode = enabled ? KItemListSelectionManager::Select : KItemListSelectionManager::Deselect;
-    KItemListSelectionManager *selectionManager = m_container->controller()->selectionManager();
+    KItemListSelectionManager* selectionManager = activeSelectionManager();
+    const KFileItemModel* model = activeModel();
 
-    for (int index = 0; index < m_model->count(); index++) {
-        const KFileItem item = m_model->fileItem(index);
+    for (int index = 0; index < model->count(); index++) {
+        const KFileItem item = model->fileItem(index);
         if (regexp.match(item.text()).hasMatch()) {
             // An alternative approach would be to store the matching items in a KItemSet and
             // select them in one go after the loop, but we'd need a new function
@@ -769,7 +756,7 @@ void DolphinView::requestStatusBarText()
         m_statJobForStatusBarText->kill();
     }
 
-    if (m_container->controller()->selectionManager()->hasSelection()) {
+    if (activeSelectionManager()->hasSelection()) {
         int folderCount = 0;
         int fileCount = 0;
         KIO::filesize_t totalFileSize = 0;
@@ -793,11 +780,12 @@ void DolphinView::requestStatusBarText()
             emitStatusBarText(folderCount, fileCount, totalFileSize, HasSelection);
         }
     } else { // has no selection
-        if (!m_model->rootItem().url().isValid()) {
+        const KFileItem root = rootItem();
+        if (!root.url().isValid()) {
             return;
         }
 
-        m_statJobForStatusBarText = KIO::stat(m_model->rootItem().url(), KIO::StatJob::SourceSide, KIO::StatRecursiveSize, KIO::HideProgressInfo);
+        m_statJobForStatusBarText = KIO::stat(root.url(), KIO::StatJob::SourceSide, KIO::StatRecursiveSize, KIO::HideProgressInfo);
         connect(m_statJobForStatusBarText, &KJob::result, this, &DolphinView::slotStatJobResult);
         m_statJobForStatusBarText->start();
     }
@@ -836,12 +824,12 @@ QList<QAction *> DolphinView::versionControlActions(const KFileItemList &items) 
     QList<QAction *> actions;
 
     if (items.isEmpty()) {
-        const KFileItem item = m_model->rootItem();
+        const KFileItem item = activeModel()->rootItem();
         if (!item.isNull()) {
-            actions = m_versionControlObserver->actions(KFileItemList() << item);
+            actions = activeVersionControlObserver()->actions(KFileItemList() << item);
         }
     } else {
-        actions = m_versionControlObserver->actions(items);
+        actions = activeVersionControlObserver()->actions(items);
     }
 
     return actions;
@@ -902,11 +890,14 @@ void DolphinView::scrollToItemOnceResorted(const QUrl& url)
     // Bring it into view once the model finishes sorting. At that point the item is at its final
     // position if it is still shown, or absent if the rename hid it (e.g. it no longer matches the
     // filter); either way there is nothing more to wait for, so react once and disconnect.
+    // Another column can be the active one by then, so the model and its view are kept from here.
+    KFileItemModel* model = activeModel();
+    DolphinItemListView* view = activeItemListView();
     auto connection = std::make_shared<QMetaObject::Connection>();
-    *connection = connect(m_model, &KFileItemModel::sortingFinished, this, [this, url, connection]() {
-        const int index = m_model->index(url);
+    *connection = connect(model, &KFileItemModel::sortingFinished, view, [model, view, url, connection]() {
+        const int index = model->index(url);
         if (index >= 0) {
-            m_view->scrollToItem(index);
+            view->scrollToItem(index);
         }
         QObject::disconnect(*connection);
     });
@@ -920,32 +911,34 @@ void DolphinView::renameSelectedItems()
     }
 
     if (items.count() == 1 && GeneralSettings::renameInline()) {
-        const int index = m_model->index(items.first());
+        DolphinItemListView *view = activeItemListView();
+        const int index = activeModel()->index(items.first());
 
         connect(
-            m_view,
+            view,
             &KItemListView::scrollingStopped,
             this,
-            [this, index]() {
-                m_view->editRole(index, "text");
+            [this, view, index]() {
+                view->editRole(index, "text");
 
                 hideToolTip();
 
-                connect(m_view, &DolphinItemListView::roleEditingFinished, this, &DolphinView::slotRoleEditingFinished, Qt::UniqueConnection);
+                connect(view, &DolphinItemListView::roleEditingFinished, this, &DolphinView::slotRoleEditingFinished, Qt::UniqueConnection);
             },
             Qt::SingleShotConnection);
-        m_view->scrollToItem(index);
+        view->scrollToItem(index);
 
     } else {
         KIO::RenameFileDialog *dialog = new KIO::RenameFileDialog(items, this);
         connect(dialog, &KIO::RenameFileDialog::renamingFinished, this, [this, items](const QList<QUrl> &urls) {
             // The model may have already been updated, so it's possible that we don't find the old items.
+            KFileItemModel *model = activeModel();
             for (int i = 0; i < items.count(); ++i) {
-                const int index = m_model->index(items[i]);
+                const int index = model->index(items[i]);
                 if (index >= 0) {
                     SmallHash data;
                     data.insert("text", urls[i].fileName());
-                    m_model->setData(index, data);
+                    model->setData(index, data);
                 }
             }
 
@@ -1670,10 +1663,31 @@ void DolphinView::slotMouseButtonPressed(int itemIndex, Qt::MouseButtons buttons
     }
 }
 
+void DolphinView::slotTypeAheadUsed(const QString& typedString, std::optional<int> foundIndex)
+{
+    if (foundIndex.has_value()) {
+        const KFileItem item = activeModel()->fileItem(foundIndex.value());
+        if (item.isNull()) {
+            return;
+        }
+        const KColorScheme colorScheme = KColorScheme(QPalette::Normal, KColorScheme::Tooltip);
+        const QColor autoCompleteTextColor = colorScheme.foreground(KColorScheme::InactiveText).color();
+
+        Q_EMIT showTypeAheadFeedback(QStringLiteral("%1<font color=\"%2\">%3</font>")
+                .arg(typedString.toHtmlEscaped())
+                .arg(autoCompleteTextColor.name())
+                .arg(item.name().toHtmlEscaped().mid(typedString.size())));
+    } else {
+        const KColorScheme colorScheme = KColorScheme(QPalette::Normal, KColorScheme::Tooltip);
+        const QColor noMatchTextColor = colorScheme.foreground(KColorScheme::NegativeText).color();
+        Q_EMIT showTypeAheadFeedback(QStringLiteral("<font color=\"%1\">%2</font>").arg(noMatchTextColor.name()).arg(typedString.toHtmlEscaped()));
+    }
+}
+
 void DolphinView::slotSelectedItemTextPressed(int index)
 {
-    if (GeneralSettings::renameInline() && !m_view->style()->styleHint(QStyle::SH_ItemView_ActivateItemOnSingleClick)) {
-        const KFileItem item = m_model->fileItem(index);
+    if (GeneralSettings::renameInline() && !activeItemListView()->style()->styleHint(QStyle::SH_ItemView_ActivateItemOnSingleClick)) {
+        const KFileItem item = activeModel()->fileItem(index);
         const KFileItemListProperties capabilities(KFileItemList() << item);
         if (capabilities.supportsMoving()) {
             m_twoClicksRenamingItemUrl = item.url();
@@ -2096,7 +2110,7 @@ void DolphinView::slotDirectoryRedirection(const QUrl &oldUrl, const QUrl &newUr
 void DolphinView::updateSelectionState()
 {
     if (!m_selectedUrls.isEmpty()) {
-        KItemListSelectionManager *selectionManager = m_container->controller()->selectionManager();
+        KItemListSelectionManager *selectionManager = activeSelectionManager();
 
         const bool shouldScrollToCurrentItem = m_clearSelectionBeforeSelectingNewItems;
         // if there is a selection already, leave it that way
@@ -2111,7 +2125,7 @@ void DolphinView::updateSelectionState()
 
             QList<QUrl>::iterator it = m_selectedUrls.begin();
             while (it != m_selectedUrls.end()) {
-                const int index = m_model->index(*it);
+                const int index = activeModel()->index(*it);
                 if (index >= 0) {
                     selectedItems.insert(index);
                     it = m_selectedUrls.erase(it);
@@ -2124,7 +2138,7 @@ void DolphinView::updateSelectionState()
                 selectionManager->beginAnchoredSelection(selectionManager->currentItem());
                 selectionManager->setSelectedItems(selectedItems);
                 if (shouldScrollToCurrentItem) {
-                    m_view->scrollToItem(selectedItems.first());
+                    activeItemListView()->scrollToItem(selectedItems.first());
                 }
             }
         }
@@ -2189,6 +2203,11 @@ void DolphinView::hideToolTip(const ToolTipManager::HideBehavior behavior)
     } else if (m_mode == DolphinView::IconsView) {
         QToolTip::hideText();
     }
+}
+
+bool DolphinView::urlChangeLeavesTheSelectionBehind() const
+{
+    return true;
 }
 
 bool DolphinView::handleSpaceAsNormalKey() const
@@ -2264,11 +2283,12 @@ void DolphinView::slotRenamingResult(KJob *job)
         Q_ASSERT(copyJob);
         const QUrl newUrl = copyJob->destUrl();
         const QUrl oldUrl = copyJob->srcUrls().at(0);
-        const int index = m_model->index(newUrl);
-        if (m_model->index(oldUrl) == index) {
+        KFileItemModel* model = activeModel();
+        const int index = model->index(newUrl);
+        if (model->index(oldUrl) == index) {
             SmallHash data;
             data.insert("text", newUrl.fileName());
-            m_model->setData(index, data);
+            model->setData(index, data);
         }
     }
 }
@@ -2370,7 +2390,7 @@ void DolphinView::slotRoleEditingCanceled()
 
 void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, const QVariant &value)
 {
-    disconnect(m_view, &DolphinItemListView::roleEditingFinished, this, &DolphinView::slotRoleEditingFinished);
+    disconnect(activeItemListView(), &DolphinItemListView::roleEditingFinished, this, &DolphinView::slotRoleEditingFinished);
 
     const KFileItemList items = selectedItems();
     if (items.count() != 1) {
@@ -2417,7 +2437,7 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
                     scrollToItemOnceResorted(newUrl);
                 }
 
-                if (m_model->index(newUrl) < 0) {
+                if (activeModel()->index(newUrl) < 0) {
                     forceUrlsSelection(newUrl, {newUrl});
                     updateSelectionState();
 
@@ -2427,8 +2447,9 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
                 }
                 if (retVal.direction != EditDone) {
                     const short indexShift = retVal.direction == EditNext ? 1 : -1;
-                    m_container->controller()->selectionManager()->setSelected(index, 1, KItemListSelectionManager::Deselect);
-                    m_container->controller()->selectionManager()->setSelected(index + indexShift, 1, KItemListSelectionManager::Select);
+                    KItemListSelectionManager* selectionManager = activeSelectionManager();
+                    selectionManager->setSelected(index, 1, KItemListSelectionManager::Deselect);
+                    selectionManager->setSelected(index + indexShift, 1, KItemListSelectionManager::Select);
                     renameSelectedItems();
                 }
             });
@@ -2514,7 +2535,7 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
                 scrollToItemOnceResorted(newUrl);
             }
 
-            if (m_model->index(newUrl) < 0) {
+            if (activeModel()->index(newUrl) < 0) {
                 forceUrlsSelection(newUrl, {newUrl});
                 updateSelectionState();
 
@@ -2526,8 +2547,9 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
         }
         if (retVal.direction != EditDone) {
             const short indexShift = retVal.direction == EditNext ? 1 : -1;
-            m_container->controller()->selectionManager()->setSelected(index, 1, KItemListSelectionManager::Deselect);
-            m_container->controller()->selectionManager()->setSelected(index + indexShift, 1, KItemListSelectionManager::Select);
+            KItemListSelectionManager *selectionManager = activeSelectionManager();
+            selectionManager->setSelected(index, 1, KItemListSelectionManager::Deselect);
+            selectionManager->setSelected(index + indexShift, 1, KItemListSelectionManager::Select);
             renameSelectedItems();
         }
     }
@@ -2856,12 +2878,22 @@ KFileItemModel *DolphinView::activeModel() const
     return m_model;
 }
 
+DolphinItemListView *DolphinView::activeItemListView() const
+{
+    return m_view;
+}
+
+VersionControlObserver* DolphinView::activeVersionControlObserver() const
+{
+    return m_versionControlObserver;
+}
+
 void DolphinView::updateWritableState()
 {
     const bool wasFolderWritable = m_isFolderWritable;
     m_isFolderWritable = false;
 
-    KFileItem item = m_model->rootItem();
+    KFileItem item = activeModel()->rootItem();
     if (item.isNull()) {
         // Try to find out if the URL is writable even if the "root item" is
         // null, see https://bugs.kde.org/show_bug.cgi?id=330001

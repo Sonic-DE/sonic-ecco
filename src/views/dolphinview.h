@@ -33,6 +33,7 @@ class QVBoxLayout;
 class DolphinItemListView;
 class KFileItemModel;
 class KItemListContainer;
+class KItemListController;
 class KItemModelBase;
 class KItemSet;
 class ToolTipManager;
@@ -122,7 +123,7 @@ public:
     /**
      * Enables or disables a mode for quick and easy selection of items.
      */
-    void setSelectionModeEnabled(bool enabled);
+    virtual void setSelectionModeEnabled(bool enabled);
     bool selectionMode() const;
 
     /**
@@ -277,7 +278,7 @@ public:
      * Filters the currently shown items by \a nameFilter. All items
      * which contain the given filter string will be shown.
      */
-    void setNameFilter(const QString &nameFilter);
+    virtual void setNameFilter(const QString &nameFilter);
     QString nameFilter() const;
 
     /**
@@ -291,13 +292,13 @@ public:
     /**
      * Sets the filtering mode of the currently used nameFilter.
      */
-    void setFilterMode(KFileItemModelFilter::FilterMode mode);
+    virtual void setFilterMode(KFileItemModelFilter::FilterMode mode);
     KFileItemModelFilter::FilterMode filterMode() const;
 
     /**
      * Enables or disable the caseSensitive matching of the currently used nameFilter.
      */
-    void setFilterCaseSensitive(bool caseSensitive);
+    virtual void setFilterCaseSensitive(bool caseSensitive);
     bool isFilterCaseSensitive() const;
 
     /**
@@ -395,7 +396,11 @@ public:
      *
      * See BUG 465489
      */
-    bool handleSpaceAsNormalKey() const;
+    virtual bool handleSpaceAsNormalKey() const;
+
+    /// Whether a change of url takes the view away from what the user was working on. Leaving
+    /// selection mode follows from that.
+    virtual bool urlChangeLeavesTheSelectionBehind() const;
 
     /** Activates the view if the item list container gets focus. */
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -845,6 +850,44 @@ protected:
      */
     virtual KFileItemModel *activeModel() const;
 
+    /**
+     * Returns the item list view of the currently active view. Subclasses that
+     * manage several item list views (e.g. ColumnsView) return the active one,
+     * so shared operations such as inline renaming act on the right widget.
+     */
+    virtual DolphinItemListView *activeItemListView() const;
+
+    /**
+     * Returns the observer that knows the version control state of the currently active view.
+     */
+    virtual VersionControlObserver* activeVersionControlObserver() const;
+
+    /**
+     * Switches selection mode for the items of @p controller. Every item list view needs this.
+     */
+    void applySelectionMode(KItemListController* controller, bool enabled);
+
+    /** Stops waiting for whether a click on the name of a selected item is meant to rename it. */
+    void abortTwoClicksRenaming();
+
+    /**
+     * Updates m_isFolderWritable dependent on whether the folder of the active
+     * view is writable, emitting writeStateChanged() if it changed. Subclasses
+     * that manage several views (e.g. ColumnsView) call this when the active
+     * folder changes so the state tracks the active view.
+     */
+    void updateWritableState();
+
+protected Q_SLOTS:
+    /** Shows what was typed to find an item, and the rest of the name that it found. */
+    void slotTypeAheadUsed(const QString& typedString, std::optional<int> foundIndex);
+    void slotSelectedItemTextPressed(int index);
+
+    /**
+     * Is invoked when items of KFileItemModel have been changed.
+     */
+    void slotItemsChanged();
+
 private Q_SLOTS:
     /**
      * Marks the view as active (DolphinView:isActive() will return true)
@@ -865,7 +908,6 @@ private Q_SLOTS:
     void slotItemDropEvent(int index, QGraphicsSceneDragDropEvent *event);
     void slotModelChanged(KItemModelBase *current, KItemModelBase *previous);
     void slotMouseButtonPressed(int itemIndex, Qt::MouseButtons buttons);
-    void slotSelectedItemTextPressed(int index);
     void slotItemCreatedFromJob(KIO::Job *, const QUrl &, const QUrl &to);
     void slotItemLinkCreatedFromJob(KIO::Job *, const QUrl &, const QString &, const QUrl &to);
     void slotIncreaseZoom();
@@ -958,11 +1000,6 @@ private Q_SLOTS:
     void slotDirectoryLoadingCanceled();
 
     /**
-     * Is invoked when items of KFileItemModel have been changed.
-     */
-    void slotItemsChanged();
-
-    /**
      * Is invoked when the sort order has been changed by the user by clicking
      * on a header item. The view properties of the directory will get updated.
      */
@@ -1047,13 +1084,6 @@ private:
     QList<QUrl> simplifiedSelectedUrls() const;
 
     /**
-     * Updates m_isFolderWritable dependent on whether the folder represented by
-     * the current URL is writable. If the state has changed, the signal
-     * writeStateChanged() will be emitted.
-     */
-    void updateWritableState();
-
-    /**
      * @return The current URL if no viewproperties-context is given (see
      *         DolphinView::viewPropertiesContext(), otherwise the context
      *         is returned.
@@ -1073,8 +1103,6 @@ private:
      * jumped to a new sort position stays visible. Single-shot.
      */
     void scrollToItemOnceResorted(const QUrl &url);
-
-    void abortTwoClicksRenaming();
 
     void updatePlaceholderLabel();
 

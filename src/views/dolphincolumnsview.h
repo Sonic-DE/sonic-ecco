@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2026 Sebastian Englbrecht
+ * SPDX-FileCopyrightText: 2026 Méven Car <meven@kde.org>
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -41,15 +42,27 @@ public:
     // --- DolphinView overrides ---
     void setUrl(const QUrl &url) override;
     void setActive(bool active) override;
+    /// Applies to every column, new ones included.
+    void setSelectionModeEnabled(bool enabled) override;
     void reload() override;
     void stopLoading() override;
     void readSettings() override;
+
+    /// The filter belongs to the whole view, so every column gets it, new ones included.
+    void setNameFilter(const QString &nameFilter) override;
+    void setFilterMode(KFileItemModelFilter::FilterMode mode) override;
+    void setFilterCaseSensitive(bool caseSensitive) override;
     KFileItem rootItem() const override;
 
     /// The columns scroll horizontally in their own scroll area, not in the base container.
     int horizontalScrollBarHeight() const override;
     /// Each column has to leave room for the small status bar, not the hidden base view.
     void setStatusBarOffset(int offset) override;
+    /// Answers for the column that holds the focus, which the base container never does.
+    bool handleSpaceAsNormalKey() const override;
+    /// Moving to another column stays on what the user was working on, so the selection mode
+    /// they turned on stays with them.
+    bool urlChangeLeavesTheSelectionBehind() const override;
 
     // --- Columns-specific API ---
     int columnCount() const;
@@ -68,6 +81,8 @@ protected:
 
     KItemListSelectionManager *activeSelectionManager() const override;
     KFileItemModel *activeModel() const override;
+    DolphinItemListView *activeItemListView() const override;
+    VersionControlObserver* activeVersionControlObserver() const override;
 
 private Q_SLOTS:
     void slotFileActivated(const KFileItem &item);
@@ -138,6 +153,11 @@ private:
 
     int m_statusBarOffset = 0;
 
+    bool m_switchingColumns = false;
+    QString m_nameFilter;
+    KFileItemModelFilter::FilterMode m_filterMode;
+    bool m_filterCaseSensitive = false;
+
     QList<DolphinColumnPane *> m_columns;
     int m_activeColumn = -1;
 
@@ -157,10 +177,16 @@ private:
     // turns into a drag.
     QPointer<DolphinColumnPane> m_pressedPane;
     int m_pressedItemIndex = -1;
+    // Whether the mouse button that is down made its column the active one. Such a click on the
+    // marked folder of a parent column goes back to that column and doesn't rename the folder.
+    bool m_pressActivatedColumn = false;
 
     // Per-column custom width set by user dragging splitter handles.
     // Key = column index, value = width in pixels. Session-only, not persisted.
     QHash<int, int> m_customColumnWidths;
+
+    // Connections that only the active column has, besides those that reconnectActivePane() finds by signal.
+    QList<QMetaObject::Connection> m_activePaneConnections;
 
     KFileItemModel *m_baseModel = nullptr;
     QTimer *m_columnsSelectionTimer = nullptr;

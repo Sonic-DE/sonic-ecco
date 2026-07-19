@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2026 Sebastian Englbrecht
+ * SPDX-FileCopyrightText: 2026 Méven Car <meven@kde.org>
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -76,6 +77,12 @@ void DolphinColumnsView::initColumnsUi()
 {
     m_baseModel = DolphinView::activeModel(); // save original base model
 
+    // Every column is filtered the same way, so hold what the base model was set up with and
+    // hand it to each pane as it is created.
+    m_nameFilter = m_baseModel->nameFilter();
+    m_filterMode = m_baseModel->filterMode();
+    m_filterCaseSensitive = m_baseModel->isFilterCaseSensitive();
+
     m_columnsSelectionTimer = new QTimer(this);
     m_columnsSelectionTimer->setSingleShot(true);
     connect(m_columnsSelectionTimer, &QTimer::timeout, this, [this] {
@@ -124,6 +131,10 @@ void DolphinColumnsView::initColumnsUi()
         for (auto c : std::as_const(m_columns)) {
             c->setZoomLevel(zoomLevel());
         }
+        // Larger icons need wider columns; recompute so the rows (and their
+        // full-row selection highlight) still fit instead of spilling under the
+        // scrollbar.
+        recalculateColumnWidths();
     });
 }
 
@@ -150,6 +161,14 @@ void DolphinColumnsView::setActive(bool active)
     }
 }
 
+void DolphinColumnsView::setSelectionModeEnabled(bool enabled)
+{
+    DolphinView::setSelectionModeEnabled(enabled);
+    for (DolphinColumnPane* pane : std::as_const(m_columns)) {
+        applySelectionMode(pane->controller(), enabled);
+    }
+}
+
 int DolphinColumnsView::horizontalScrollBarHeight() const
 {
     if (m_scrollArea && m_scrollArea->horizontalScrollBar() && m_scrollArea->horizontalScrollBar()->isVisible()) {
@@ -168,6 +187,22 @@ void DolphinColumnsView::setStatusBarOffset(int offset)
     }
 }
 
+bool DolphinColumnsView::urlChangeLeavesTheSelectionBehind() const
+{
+    return !m_switchingColumns;
+}
+
+bool DolphinColumnsView::handleSpaceAsNormalKey() const
+{
+    // The base view asks its own container, which never holds the focus here: every column has a
+    // container of its own. Without this Space always reached the view as a normal key and never
+    // reached the shortcut that turns selection mode on.
+    if (auto *pane = activePane()) {
+        return !pane->container()->hasFocus() || pane->controller()->isSearchAsYouTypeActive();
+    }
+    return DolphinView::handleSpaceAsNormalKey();
+}
+
 void DolphinColumnsView::reload()
 {
     rebuildColumnsForUrl(url());
@@ -178,6 +213,33 @@ void DolphinColumnsView::stopLoading()
     for (auto* pane : std::as_const(m_columns)) {
         pane->model()->cancelDirectoryLoading();
     }
+}
+
+void DolphinColumnsView::setNameFilter(const QString &nameFilter)
+{
+    m_nameFilter = nameFilter;
+    for (DolphinColumnPane *pane : std::as_const(m_columns)) {
+        pane->model()->setNameFilter(nameFilter);
+    }
+    DolphinView::setNameFilter(nameFilter);
+}
+
+void DolphinColumnsView::setFilterMode(KFileItemModelFilter::FilterMode mode)
+{
+    m_filterMode = mode;
+    for (DolphinColumnPane *pane : std::as_const(m_columns)) {
+        pane->model()->setFilterMode(mode);
+    }
+    DolphinView::setFilterMode(mode);
+}
+
+void DolphinColumnsView::setFilterCaseSensitive(bool caseSensitive)
+{
+    m_filterCaseSensitive = caseSensitive;
+    for (DolphinColumnPane *pane : std::as_const(m_columns)) {
+        pane->model()->setFilterCaseSensitive(caseSensitive);
+    }
+    DolphinView::setFilterCaseSensitive(caseSensitive);
 }
 
 void DolphinColumnsView::readSettings()
@@ -225,6 +287,22 @@ KFileItemModel* DolphinColumnsView::activeModel() const
     return DolphinView::activeModel();
 }
 
+DolphinItemListView *DolphinColumnsView::activeItemListView() const
+{
+    if (auto *pane = activePane()) {
+        return pane->itemListView();
+    }
+    return DolphinView::activeItemListView();
+}
+
+VersionControlObserver* DolphinColumnsView::activeVersionControlObserver() const
+{
+    if (auto* pane = activePane()) {
+        return pane->versionControlObserver();
+    }
+    return DolphinView::activeVersionControlObserver();
+}
+
 int DolphinColumnsView::columnCount() const
 {
     return m_columns.size();
@@ -251,6 +329,9 @@ void DolphinColumnsView::setActiveColumn(int index)
 
     DolphinColumnPane* oldPane = activePane();
 
+    if (index != m_activeColumn && QGuiApplication::mouseButtons() != Qt::NoButton) {
+        m_pressActivatedColumn = true;
+    }
     m_activeColumn = index;
 
     DolphinColumnPane* newPane = m_columns.at(m_activeColumn);
@@ -263,7 +344,14 @@ void DolphinColumnsView::setActiveColumn(int index)
     ensureActiveColumnVisible();
 
     updateUrl(newPane->dirUrl());
-    Q_EMIT urlChanged(newPane->dirUrl());
+    {
+        QScopedValueRollback<bool> switching(m_switchingColumns, true);
+        Q_EMIT urlChanged(newPane->dirUrl());
+    }
+
+    // Track the writable state of the newly active pane's folder so the
+    // write-dependent actions (Create New, paste, ...) reflect it.
+    updateWritableState();
 }
 
 void DolphinColumnsView::applyModeToView()
@@ -295,12 +383,14 @@ void DolphinColumnsView::syncColumnsFromViewProperties()
 
 void DolphinColumnsView::slotFileActivated(const KFileItem& item)
 {
+    abortTwoClicksRenaming();
     Q_EMIT itemActivated(item);
 }
 
 void DolphinColumnsView::slotColumnsCurrentItemChanged(const KFileItem& item)
 {
-    if (m_blockNavigation) {
+    // In selection mode the arrow keys only move to the item that Enter selects.
+    if (m_blockNavigation || selectionMode()) {
         return;
     }
 
@@ -378,6 +468,11 @@ void DolphinColumnsView::slotPaneLoadingCompleted()
             autoSelectFirstItem(colIndex);
         }
     }
+
+    // The base write-state tracking is driven by the (unused) base model, so
+    // recompute it from the active pane now that a folder has finished loading.
+    // Otherwise "Create New"/paste stay disabled as if the folder were read-only.
+    updateWritableState();
 
     Q_EMIT directoryLoadingCompleted();
 }
@@ -580,6 +675,9 @@ DolphinColumnPane* DolphinColumnsView::createPane(const QUrl& dirUrl)
     model->setShowHiddenFiles(hiddenFilesShown());
     model->setSortRole(sortRole());
     model->setSortOrder(sortOrder());
+    model->setFilterMode(m_filterMode);
+    model->setFilterCaseSensitive(m_filterCaseSensitive);
+    model->setNameFilter(m_nameFilter);
 
     auto* pane = new DolphinColumnPane(model, nullptr);
     if (KItemListView* paneView = pane->controller()->view()) {
@@ -587,12 +685,16 @@ DolphinColumnPane* DolphinColumnsView::createPane(const QUrl& dirUrl)
         // status bar does not cover the last item of a freshly opened column either.
         paneView->setStatusBarOffset(m_statusBarOffset);
     }
+    if (selectionMode()) {
+        applySelectionMode(pane->controller(), true);
+    }
     pane->setPreviewsShown(previewsShown());
     pane->setZoomLevel(zoomLevel());
     model->loadDirectory(dirUrl);
 
     connect(pane, &DolphinColumnPane::fileActivated, this, &DolphinColumnsView::slotFileActivated);
     connect(pane, &DolphinColumnPane::directoryActivated, this, [this, pane](const QUrl& childUrl) {
+        abortTwoClicksRenaming();
         const int colIndex = m_columns.indexOf(pane);
         if (colIndex < 0) {
             return;
@@ -646,10 +748,13 @@ DolphinColumnPane* DolphinColumnsView::createPane(const QUrl& dirUrl)
 
     connect(controller, &KItemListController::mouseButtonReleased, this, [this, pane](int itemIndex, Qt::MouseButtons buttons) {
         Q_UNUSED(buttons) // a release reports what is still held, which is nothing after a click
+        m_pressActivatedColumn = false;
         handleMouseButtonReleased(pane, itemIndex);
     });
     connect(controller, &KItemListController::draggingStarted, this, [this]() {
         // The press became a drag, so it is not a click on the item any more.
+        abortTwoClicksRenaming();
+        m_pressActivatedColumn = false;
         m_pressedPane = nullptr;
         m_pressedItemIndex = -1;
     });
@@ -827,6 +932,11 @@ void DolphinColumnsView::handleKeyRight(int sourceColumn)
 
 bool DolphinColumnsView::handleKeyReturn(int sourceColumn)
 {
+    if (selectionMode()) {
+        // The controller of the column selects or deselects the current item.
+        return false;
+    }
+
     auto* pane = m_columns.at(sourceColumn);
     const int current = pane->controller()->selectionManager()->currentItem();
     if (current < 0 || current >= pane->model()->count()) {
@@ -892,9 +1002,11 @@ void DolphinColumnsView::handleMouseButtonPressed(DolphinColumnPane* pane, int i
     // on an inactive column activates it before the context menu.
     if (colIndex != m_activeColumn) {
         setActiveColumn(colIndex);
+        m_pressActivatedColumn = true;
     }
 
-    if (!(buttons & Qt::LeftButton)) {
+    // In selection mode a click selects or deselects the item and opens nothing.
+    if (!(buttons & Qt::LeftButton) || selectionMode()) {
         return;
     }
 
@@ -929,6 +1041,12 @@ void DolphinColumnsView::handleMouseButtonReleased(DolphinColumnPane* pane, int 
     }
     m_pressedPane = nullptr;
     m_pressedItemIndex = -1;
+
+    // A rubber band that started on the empty part of a row selected several items. Opening the
+    // folder of that row would leave only that one selected.
+    if (pane->controller()->selectionManager()->selectedItems().count() > 1) {
+        return;
+    }
 
     const int colIndex = m_columns.indexOf(pane);
     if (colIndex < 0 || itemIndex < 0 || itemIndex >= pane->model()->count()) {
@@ -1230,6 +1348,10 @@ void DolphinColumnsView::reconnectActivePane(DolphinColumnPane* oldPane, Dolphin
         disconnect(controller, &KItemListController::doubleClickViewBackground, this, nullptr);
         disconnect(controller, &KItemListController::selectionModeChangeRequested, this, nullptr);
     }
+    for (const QMetaObject::Connection& connection : std::as_const(m_activePaneConnections)) {
+        disconnect(connection);
+    }
+    m_activePaneConnections.clear();
 
     if (!newPane) {
         setBaseModel(m_baseModel);
@@ -1256,7 +1378,8 @@ void DolphinColumnsView::reconnectActivePane(DolphinColumnPane* oldPane, Dolphin
         m_columnsSelectionTimer->setInterval(stateChanged ? 0 : 300);
         m_columnsSelectionTimer->start();
 
-        if (current.count() != 1) {
+        // Selecting a folder in selection mode doesn't open it.
+        if (current.count() != 1 || selectionMode()) {
             return;
         }
 
@@ -1294,6 +1417,7 @@ void DolphinColumnsView::reconnectActivePane(DolphinColumnPane* oldPane, Dolphin
             m_columnsSelectionTimer->stop();
             Q_EMIT selectionChanged(selectedItems());
         }
+        abortTwoClicksRenaming();
         const KFileItem item = newPane->model()->fileItem(index);
         Q_EMIT requestContextMenu(pos.toPoint(), item, selectedItems(), newPane->dirUrl());
     });
@@ -1339,4 +1463,16 @@ void DolphinColumnsView::reconnectActivePane(DolphinColumnPane* oldPane, Dolphin
     connect(controller, &KItemListController::doubleClickViewBackground, this, &DolphinView::doubleClickViewBackground);
 
     connect(controller, &KItemListController::selectionModeChangeRequested, this, &DolphinView::selectionModeChangeRequested);
+
+    m_activePaneConnections = {
+        connect(controller, &KItemListController::clickViewBackground, this, &DolphinView::clickViewBackground),
+        connect(controller, &KItemListController::typeAheadUsed, this, &DolphinColumnsView::slotTypeAheadUsed),
+        connect(controller, &KItemListController::selectedItemTextPressed, this, [this](int index) {
+            if (!m_pressActivatedColumn) {
+                slotSelectedItemTextPressed(index);
+            }
+        }),
+        connect(newPane->model(), &KFileItemModel::itemsChanged, this, &DolphinColumnsView::slotItemsChanged),
+        connect(newPane->model(), &KFileItemModel::fileItemsChanged, this, &DolphinView::fileItemsChanged),
+    };
 }

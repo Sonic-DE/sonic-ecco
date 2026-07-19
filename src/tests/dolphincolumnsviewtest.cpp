@@ -24,6 +24,7 @@
 #include <QDir>
 #include <QFile>
 #include <QKeyEvent>
+#include <QRegularExpression>
 #include <QScopeGuard>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -119,6 +120,11 @@ private Q_SLOTS:
 
     void testBackButton_emitsGoBack();
     void testForwardButton_emitsGoForward();
+
+    void testSelectionModeReachesEveryColumn();
+    void testRubberBandSelectionOpensNoColumn();
+    void testActiveColumnForwardsItsSignals();
+    void testSelectingByPatternSelectsInTheActiveColumn();
 
 private:
     void waitForStableState();
@@ -952,6 +958,108 @@ void DolphinColumnsViewTest::testForwardButton_emitsGoForward()
     auto* pane = m_view->columnAt(m_view->activeColumnIndex());
     Q_EMIT pane->controller()->mouseButtonPressed(0, Qt::ForwardButton);
     QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 5000);
+}
+
+void DolphinColumnsViewTest::testSelectionModeReachesEveryColumn()
+{
+    activateColumn(0);
+    selectItemInColumn(0, QStringLiteral("alpha"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+    const QUrl openFolder = m_view->columnAt(1)->dirUrl();
+
+    m_view->setSelectionModeEnabled(true);
+    QVERIFY(m_view->selectionMode());
+    QVERIFY(m_view->columnAt(0)->controller()->selectionMode());
+    QVERIFY(m_view->columnAt(1)->controller()->selectionMode());
+
+    // A click on another folder and Return leave the columns as they are.
+    auto* pane = m_view->columnAt(0);
+    const int betaIndex = pane->model()->index(QUrl::fromLocalFile(QDir(m_testDir->path()).filePath(QStringLiteral("beta"))));
+    QVERIFY(betaIndex >= 0);
+    QSignalSpy activatedSpy(m_view, &DolphinView::itemActivated);
+    Q_EMIT pane->controller()->mouseButtonPressed(betaIndex, Qt::LeftButton);
+    pane->controller()->selectionManager()->setSelected(betaIndex, 1, KItemListSelectionManager::Toggle);
+    Q_EMIT pane->controller()->mouseButtonReleased(betaIndex, Qt::NoButton);
+    sendKeyToActivePane(Qt::Key_Return);
+    QCOMPARE(m_view->columnCount(), 2);
+    QCOMPARE(m_view->columnAt(1)->dirUrl(), openFolder);
+    QCOMPARE(m_view->activeColumnIndex(), 0);
+    QCOMPARE(activatedSpy.count(), 0);
+
+    // A column that opens later is in selection mode too.
+    m_view->openChild(1, QUrl::fromLocalFile(QDir(m_testDir->path()).filePath(QStringLiteral("alpha/alpha-child"))));
+    QCOMPARE(m_view->columnCount(), 3);
+    QVERIFY(m_view->columnAt(2)->controller()->selectionMode());
+
+    m_view->setSelectionModeEnabled(false);
+    for (int i = 0; i < m_view->columnCount(); ++i) {
+        QVERIFY(!m_view->columnAt(i)->controller()->selectionMode());
+    }
+}
+
+void DolphinColumnsViewTest::testRubberBandSelectionOpensNoColumn()
+{
+    // A rubber band can start on the empty part of a row, so the press and the release both name
+    // that row. Only a click on it opens its folder.
+    activateColumn(0);
+    auto* pane = m_view->columnAt(0);
+    auto* selectionManager = pane->controller()->selectionManager();
+    selectionManager->clearSelection();
+    const int columnCount = m_view->columnCount();
+    const int betaIndex = pane->model()->index(QUrl::fromLocalFile(QDir(m_testDir->path()).filePath(QStringLiteral("beta"))));
+    QVERIFY(betaIndex >= 0);
+
+    Q_EMIT pane->controller()->mouseButtonPressed(betaIndex, Qt::LeftButton);
+    selectionManager->setSelected(0, 3);
+    Q_EMIT pane->controller()->mouseButtonReleased(betaIndex, Qt::NoButton);
+
+    QCOMPARE(selectionManager->selectedItems().count(), 3);
+    QCOMPARE(m_view->columnCount(), columnCount);
+}
+
+void DolphinColumnsViewTest::testActiveColumnForwardsItsSignals()
+{
+    activateColumn(0);
+    selectItemInColumn(0, QStringLiteral("alpha"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+
+    QSignalSpy backgroundSpy(m_view, &DolphinView::clickViewBackground);
+    QSignalSpy typeAheadSpy(m_view, &DolphinView::showTypeAheadFeedback);
+    QSignalSpy fileItemsSpy(m_view, &DolphinView::fileItemsChanged);
+    const auto emitFrom = [this](int columnIndex) {
+        auto* pane = m_view->columnAt(columnIndex);
+        Q_EMIT pane->controller()->clickViewBackground(Qt::LeftButton);
+        Q_EMIT pane->controller()->typeAheadUsed(QStringLiteral("al"), 0);
+        Q_EMIT pane->model()->fileItemsChanged({pane->model()->fileItem(0)});
+    };
+
+    emitFrom(0);
+    QCOMPARE(backgroundSpy.count(), 1);
+    QCOMPARE(typeAheadSpy.count(), 1);
+    QCOMPARE(fileItemsSpy.count(), 1);
+
+    // Another column becomes the active one, and only that one counts from then on.
+    QTRY_VERIFY(m_view->columnAt(1)->model()->count() > 0);
+    activateColumn(1);
+    emitFrom(0);
+    QCOMPARE(backgroundSpy.count(), 1);
+    emitFrom(1);
+    QCOMPARE(backgroundSpy.count(), 2);
+    QCOMPARE(typeAheadSpy.count(), 2);
+    QCOMPARE(fileItemsSpy.count(), 2);
+}
+
+void DolphinColumnsViewTest::testSelectingByPatternSelectsInTheActiveColumn()
+{
+    activateColumn(0);
+    auto* selectionManager = m_view->columnAt(0)->controller()->selectionManager();
+    selectionManager->clearSelection();
+
+    m_view->setSelectionModeEnabled(true); // so that the first match doesn't open its folder
+    m_view->selectItems(QRegularExpression(QStringLiteral("^(alpha|beta)$")), true);
+    QCOMPARE(selectionManager->selectedItems().count(), 2);
+    m_view->selectItems(QRegularExpression(QStringLiteral("^beta$")), false);
+    QCOMPARE(selectionManager->selectedItems().count(), 1);
 }
 
 void DolphinColumnsViewTest::testReadingSettingsKeepsTheColumnsMode()
