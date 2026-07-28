@@ -1087,17 +1087,19 @@ bool KItemListView::event(QEvent *event)
     // The second click of a fast double click arrives as a double click, and toggles the group as well.
     if (m_grouped && (event->type() == QEvent::GraphicsSceneMousePress || event->type() == QEvent::GraphicsSceneMouseDoubleClick)) {
         auto* mouseEvent = static_cast<QGraphicsSceneMouseEvent*>(event);
-        const QPointF pos = transform().map(mouseEvent->pos());
+        if (mouseEvent->button() == Qt::LeftButton) {
+            const QPointF pos = transform().map(mouseEvent->pos());
 
-        QHashIterator<int, KItemListGroupHeader*> it(m_visibleGroups);
-        while (it.hasNext()) {
-            it.next();
-            KItemListGroupHeader* header = it.value();
-            const QPointF mappedToGroup = header->mapFromItem(this, pos);
-            if (header->contains(mappedToGroup)) {
-                toggleGroupCollapse(header->data());
-                event->accept();
-                return true;
+            QHashIterator<int, KItemListGroupHeader*> it(m_visibleGroups);
+            while (it.hasNext()) {
+                it.next();
+                KItemListGroupHeader* header = it.value();
+                const QPointF mappedToGroup = header->mapFromItem(this, pos);
+                if (header->contains(mappedToGroup)) {
+                    toggleGroupCollapse(header->data());
+                    event->accept();
+                    return true;
+                }
             }
         }
     }
