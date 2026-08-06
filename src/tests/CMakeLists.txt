@@ -128,6 +128,12 @@ ecm_add_test(placespaneltest.cpp
     TEST_NAME placespaneltest
     LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
+# PixmapViewerTest
+ecm_add_test(pixmapviewertest.cpp LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+
+# InformationPanelContentTest
+ecm_add_test(informationpanelcontenttest.cpp LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+
 find_gem(test-unit)
 set_package_properties(Gem_test-unit PROPERTIES
     TYPE RECOMMENDED
