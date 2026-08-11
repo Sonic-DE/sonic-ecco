@@ -1317,6 +1317,13 @@ void DolphinView::slotItemContextMenuRequested(int index, const QPointF &pos)
 
 void DolphinView::slotViewContextMenuRequested(const QPointF &pos)
 {
+    // Clicking the background clears the selection, and that change goes out on a timer.
+    // Announcing it here means the selection is up to date by the time the menu is built
+    // from it. (See Bug 522372)
+    if (m_selectionChangedTimer->isActive()) {
+        emitSelectionChangedSignal();
+    }
+
     Q_EMIT requestContextMenu(pos.toPoint(), KFileItem(), selectedItems(), url());
 }
 
@@ -2807,18 +2814,10 @@ void DolphinView::updatePlaceholderLabel()
         m_placeholderLabel->setText(i18n("Loading canceled"));
     } else if (!nameFilter().isEmpty()) {
         m_placeholderLabel->setText(i18n("No items matching the filter"));
-    } else if (m_url.scheme() == QLatin1String("baloosearch") || m_url.scheme() == QLatin1String("filenamesearch")) {
+    } else if (m_url.scheme() == QLatin1String("filenamesearch")) {
         m_placeholderLabel->setText(i18n("No items matching the search"));
     } else if (m_url.scheme() == QLatin1String("trash") && m_url.path() == QLatin1String("/")) {
         m_placeholderLabel->setText(i18n("Trash is empty"));
-    } else if (m_url.scheme() == QLatin1String("tags")) {
-        if (m_url.path() == QLatin1Char('/')) {
-            m_placeholderLabel->setText(i18n("No tags"));
-        } else {
-            const QString tagName = m_url.path().mid(1); // Remove leading /
-            m_placeholderLabel->setText(i18n("No files tagged with \"%1\"", tagName));
-        }
-
     } else if (m_url.scheme() == QLatin1String("recentlyused")) {
         m_placeholderLabel->setText(i18n("No recently used items"));
     } else if (m_url.scheme() == QLatin1String("smb") && (m_url.host().isEmpty() || m_url.path().isEmpty() || m_url.path() == QLatin1String("/"))) {
