@@ -327,6 +327,10 @@ void KItemListContainer::updateScrollOffsetScrollBar()
         scrollOffsetScrollBar->setSingleStep(singleStep);
         scrollOffsetScrollBar->setPageStep(pageStep);
         scrollOffsetScrollBar->setMinimum(0);
+        // A maximum below the old value would change that value, and the view would scroll along.
+        if (value < scrollOffsetScrollBar->value()) {
+            scrollOffsetScrollBar->setValue(value);
+        }
         scrollOffsetScrollBar->setMaximum(maximum);
         scrollOffsetScrollBar->setValue(value);
 
