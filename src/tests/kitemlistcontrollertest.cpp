@@ -1567,6 +1567,18 @@ void KItemListControllerTest::testCollapsibleGroups()
     m_view->scrollToItem(1);
     QVERIFY(m_view->m_collapsedGroups.isEmpty());
     QVERIFY(!m_view->m_layouter->itemRect(1).isEmpty());
+
+    // The compact layout shows every group expanded and doesn't collapse them.
+    simulateMouseClickOnGroupHeader(0);
+    QVERIFY(m_view->m_layouter->isCollapsedGroupItem(1));
+    m_view->setItemLayout(KFileItemListView::CompactLayout);
+    QVERIFY(!m_view->supportsGroupCollapsing());
+    QVERIFY(m_view->m_collapsedGroups.isEmpty());
+    QVERIFY(!m_view->m_layouter->isCollapsedGroupItem(1));
+
+    // Back to the layout the view had before.
+    m_view->setItemLayout(KFileItemListView::IconsLayout);
+    QVERIFY(m_view->supportsGroupCollapsing());
 }
 
 QTEST_MAIN(KItemListControllerTest)
