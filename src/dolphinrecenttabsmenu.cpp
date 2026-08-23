@@ -29,7 +29,7 @@ DolphinRecentTabsMenu::DolphinRecentTabsMenu(QObject *parent)
     connect(menu(), &QMenu::triggered, this, &DolphinRecentTabsMenu::handleAction);
 }
 
-void DolphinRecentTabsMenu::rememberClosedTab(const QUrl &url, const QByteArray &state)
+void DolphinRecentTabsMenu::rememberClosedTab(const QUrl& url, const QList<QUrl>& urls, const QByteArray& state)
 {
     QAction *action = new QAction(menu());
     if (Search::isSupportedSearchScheme(url.scheme())) {
@@ -37,7 +37,7 @@ void DolphinRecentTabsMenu::rememberClosedTab(const QUrl &url, const QByteArray 
     } else {
         action->setText(url.path());
     }
-    action->setData(state);
+    action->setData(QVariantList{QVariant::fromValue(urls), state});
     const QString iconName = KIO::iconNameForUrl(url);
     action->setIcon(QIcon::fromTheme(iconName));
 
@@ -76,10 +76,12 @@ void DolphinRecentTabsMenu::handleAction(QAction *action)
         }
         Q_EMIT closedTabsCountChanged(0);
     } else {
-        const QByteArray state = action->data().toByteArray();
+        const QVariantList data = action->data().toList();
+        const auto urls = data.value(0).value<QList<QUrl>>();
+        const QByteArray state = data.value(1).toByteArray();
         removeAction(action);
         delete action;
-        Q_EMIT restoreClosedTab(state);
+        Q_EMIT restoreClosedTab(urls, state);
         Q_EMIT closedTabsCountChanged(menu()->actions().size() - 2);
     }
 

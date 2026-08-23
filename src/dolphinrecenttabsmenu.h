@@ -21,11 +21,11 @@ public:
     explicit DolphinRecentTabsMenu(QObject *parent);
 
 public Q_SLOTS:
-    void rememberClosedTab(const QUrl &url, const QByteArray &state);
+    void rememberClosedTab(const QUrl& url, const QList<QUrl>& urls, const QByteArray& state);
     void undoCloseTab();
 
 Q_SIGNALS:
-    void restoreClosedTab(const QByteArray &state);
+    void restoreClosedTab(const QList<QUrl>& urls, const QByteArray& state);
     void closedTabsCountChanged(unsigned int count);
 
 private Q_SLOTS:

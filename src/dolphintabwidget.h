@@ -102,8 +102,11 @@ Q_SIGNALS:
 
     /**
      * Is emitted when a tab has been closed.
+     * @param url   The url of the active view, which names the tab in the recent tabs menu.
+     * @param urls  The url of each view, one or two.
+     * @param state Everything else that restoreClosedTab() needs.
      */
-    void rememberClosedTab(const QUrl &url, const QByteArray &state);
+    void rememberClosedTab(const QUrl& url, const QList<QUrl>& urls, const QByteArray& state);
 
     /**
      * Is emitted when the url of the current tab has been changed. This signal
@@ -188,7 +191,7 @@ public Q_SLOTS:
      * Is called when the user wants to reopen a previously closed tab from
      * the recent tabs menu.
      */
-    void restoreClosedTab(const QByteArray &state);
+    void restoreClosedTab(const QList<QUrl>& urls, const QByteArray& state);
 
     /** Copies all selected items to the inactive view. */
     void copyToInactiveSplitView();
