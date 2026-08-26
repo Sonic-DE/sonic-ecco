@@ -112,9 +112,9 @@ private:
         NoContext = 0,
         ItemContext = 1,
         TrashContext = 2,
-        TimelineContext = 4,
         SearchContext = 8,
         RecentlyUsedContext = 16,
+        FileSnapshotsContext = 32,
     };
 
     DolphinMainWindow *m_mainWindow;

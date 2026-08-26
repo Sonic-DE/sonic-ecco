@@ -9,6 +9,7 @@
 
 #include "dolphin_directoryviewpropertysettings.h"
 #include "dolphin_generalsettings.h"
+#include "views/dolphinview.h"
 #include <Sonic/Logging/Log>
 
 #include <QBuffer>
@@ -200,6 +201,8 @@ ViewProperties::ViewProperties(const QUrl &url)
     bool useTrashView = false;
     bool useRecentDocumentsView = false;
     bool useDownloadsView = false;
+    bool useSnapshotsView = false;
+    bool useFileSnapshotsView = false;
 
     // We try and save it to the file .directory in the directory being viewed.
     // If the directory is not writable by the user or the directory is not local,
@@ -213,9 +216,14 @@ ViewProperties::ViewProperties(const QUrl &url)
     } else if (url.scheme() == QLatin1String("recentlyused")) {
         m_filePath = destinationDir(QStringLiteral("recentlyused"));
         useRecentDocumentsView = true;
-    } else if (url.scheme() == QLatin1String("timeline")) {
-        m_filePath = destinationDir(QStringLiteral("timeline"));
-        useRecentDocumentsView = true;
+    } else if (url.scheme() == QLatin1String("snapshot")
+        && url.path().section(QLatin1Char('/'), 0, 0, QString::SectionSkipEmpty) == QLatin1String("file")) {
+        m_filePath = destinationDir(QStringLiteral("snapshot_file"));
+        useFileSnapshotsView = true;
+    } else if (url.scheme() == QLatin1String("snapshot") && url.adjusted(QUrl::StripTrailingSlash).path().count(QLatin1Char('/')) == 2) {
+        // snapshot:// /subvolume/{subvolumeId}; the folders above and below it are ordinary ones
+        m_filePath = destinationDir(QStringLiteral("snapshot_subvolume"));
+        useSnapshotsView = true;
     } else if (useGlobalViewProps) {
         m_filePath = destinationDir(QStringLiteral("global"));
     } else if (url.isLocalFile()) {
@@ -287,7 +295,7 @@ ViewProperties::ViewProperties(const QUrl &url)
         m_filePath = destinationDir(QStringLiteral("remote/")) + directoryHashForUrl(url.adjusted(QUrl::StripTrailingSlash));
     }
 
-    m_hasOwnDefaultStyle = useSearchView || useTrashView || useRecentDocumentsView || useDownloadsView;
+    m_hasOwnDefaultStyle = useSearchView || useTrashView || useRecentDocumentsView || useDownloadsView || useSnapshotsView || useFileSnapshotsView;
 
     auto propsOpt = loadProperties(m_filePath);
 
@@ -296,7 +304,7 @@ ViewProperties::ViewProperties(const QUrl &url)
         // use default values instead.
         (propsOpt && (!useGlobalViewProps || m_hasOwnDefaultStyle) && propsOpt->timestamp() < settings->viewPropsTimestamp())
         // When global view props is on and this is a special folder (search, trash,
-        // recents/timeline, downloads), only apply defaults on the first visit.
+        // recents, downloads, snapshots), only apply defaults on the first visit.
         // On subsequent visits the user's saved properties should be preserved.
         || (useGlobalViewProps && !m_hasOwnDefaultStyle);
 
@@ -311,26 +319,25 @@ ViewProperties::ViewProperties(const QUrl &url)
     // default values for special directories
     if (useDefaultSettings) {
         if (useSearchView) {
-            const QString path = url.path();
-
-            if (path == QLatin1String("/images")) {
-                setViewMode(DolphinView::IconsView);
-                setPreviewsShown(true);
-                setVisibleRoles({"text", "dimensions", "imageDateTime"});
-            } else if (path == QLatin1String("/audio")) {
-                setViewMode(DolphinView::DetailsView);
-                setVisibleRoles({"text", "artist", "album", "duration"});
-            } else if (path == QLatin1String("/videos")) {
-                setViewMode(DolphinView::IconsView);
-                setPreviewsShown(true);
-                setVisibleRoles({"text"});
-            } else {
-                setViewMode(DolphinView::DetailsView);
-                setVisibleRoles({"text", "path", "modificationtime"});
-            }
+            setViewMode(DolphinView::DetailsView);
+            setVisibleRoles({"text", "path", "modificationtime"});
         } else if (useTrashView) {
             setViewMode(DolphinView::DetailsView);
             setVisibleRoles({"text", "path", "deletiontime"});
+        } else if (useSnapshotsView) {
+            setViewMode(DolphinView::DetailsView);
+            setSortRole(QByteArrayLiteral("creationtime"));
+            setSortOrder(Qt::DescendingOrder);
+            setGroupedSorting(true);
+            setVisibleRoles({"text", "creationtime", "size"});
+        } else if (useFileSnapshotsView) {
+            setViewMode(DolphinView::DetailsView);
+            setSortRole(QByteArrayLiteral("creationtime"));
+            setSortOrder(Qt::DescendingOrder);
+            setGroupedSorting(true);
+            setVisibleRoles({"text", "modificationtime", "size"});
+            setPreviewsShown(true);
+            setHiddenFilesShown(true);
         } else if (useRecentDocumentsView || useDownloadsView) {
             setSortOrder(Qt::DescendingOrder);
             setSortFoldersFirst(false);
