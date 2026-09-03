@@ -295,6 +295,42 @@ void DolphinTabWidget::openDirectories(const QList<QUrl> &dirs, bool splitView)
             }
         }
     }
+
+    // Now select any files based on the #select= URL hash.
+    QList<QUrl> urlsToSelect;
+    constexpr QLatin1String selectPrefix{"select="};
+    for (const QUrl &dir : dirs) {
+        // Fully decoded, because file names can contain a percent sign.
+        const QString fragment = dir.fragment(QUrl::FullyDecoded);
+        if (!fragment.startsWith(selectPrefix)) {
+            continue;
+        }
+
+        QString dirPath = dir.path();
+        if (!dirPath.endsWith(QLatin1Char('/'))) {
+            dirPath += QLatin1Char('/');
+        }
+
+        const auto filesToSelect = QStringView(fragment).mid(selectPrefix.size()).split(QLatin1Char('/'));
+        for (const auto &fileName : filesToSelect) {
+            QUrl urlToSelect = dir;
+            urlToSelect.setPath(dirPath + fileName);
+            urlsToSelect.append(urlToSelect);
+        }
+    }
+
+    if (!urlsToSelect.isEmpty()) {
+        // Select the files. Although the files can be split between several
+        // tabs, there is no need to split 'files' accordingly, as
+        // the DolphinView will just ignore invalid selections.
+        for (int i = 0; i < count(); ++i) {
+            DolphinTabPage *tabPage = tabPageAt(i);
+            tabPage->markUrlsAsSelected(urlsToSelect);
+            tabPage->markUrlAsCurrent(urlsToSelect.first());
+            // Force selection of file if directory was already open, BUG: 417230
+            tabPage->activeViewContainer()->view()->updateViewState();
+        }
+    }
 }
 
 void DolphinTabWidget::openFiles(const QList<QUrl> &files, bool splitView)

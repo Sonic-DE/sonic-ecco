@@ -97,6 +97,8 @@ private Q_SLOTS:
     void testWindowGoesWithTerminalPanelOpen();
     void testGoActions();
     void testOpenFiles();
+    void testOpenDirectorySelectsFilesFromUrl_data();
+    void testOpenDirectorySelectsFilesFromUrl();
     void testAccessibilityTree();
     void testAutoSaveSession();
     void testSavingFewerTabsDropsTheOldEntries();
@@ -1342,6 +1344,38 @@ void DolphinMainWindowTest::testGoActions()
     QVERIFY(!m_mainWindow->actionCollection()->action(KStandardAction::name(KStandardAction::Back))->isEnabled());
     QVERIFY(!m_mainWindow->actionCollection()->action(KStandardAction::name(KStandardAction::Forward))->isEnabled());
     QVERIFY(m_mainWindow->actionCollection()->action(QStringLiteral("undo_close_tab"))->isEnabled());
+}
+
+void DolphinMainWindowTest::testOpenDirectorySelectsFilesFromUrl_data()
+{
+    QTest::addColumn<QString>("pathEnd");
+
+    QTest::newRow("without a slash at the end") << QString();
+    QTest::newRow("with a slash at the end") << QStringLiteral("/");
+}
+
+void DolphinMainWindowTest::testOpenDirectorySelectsFilesFromUrl()
+{
+    QFETCH(QString, pathEnd);
+
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    testDir->createFiles({"a", "b", "100%25"});
+
+    QUrl url = QUrl::fromLocalFile(QDir::cleanPath(testDir->path()) + pathEnd);
+    url.setFragment(QStringLiteral("select=a/100%25"), QUrl::DecodedMode);
+    m_mainWindow->openDirectories(QList<QUrl>{url}, false);
+    m_mainWindow->show();
+
+    const auto selectedNames = [this]() {
+        QStringList names;
+        const KFileItemList items = m_mainWindow->m_activeViewContainer->view()->selectedItems();
+        for (const KFileItem& item : items) {
+            names.append(item.name());
+        }
+        names.sort();
+        return names;
+    };
+    QTRY_COMPARE(selectedNames(), QStringList({"100%25", "a"}));
 }
 
 void DolphinMainWindowTest::testOpenFiles()
