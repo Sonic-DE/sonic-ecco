@@ -90,6 +90,7 @@ private Q_SLOTS:
 
     void testEmptyDirectory();
     void testReload();
+    void testReloadKeepsTheSelection();
 
     void testKeyReturn_fileEmitsItemActivated();
     void testKeyReturn_directoryOpensChild();
@@ -802,6 +803,44 @@ void DolphinColumnsViewTest::testReload()
 
     QCOMPARE(m_view->url().adjusted(QUrl::StripTrailingSlash), urlBefore.adjusted(QUrl::StripTrailingSlash));
     QVERIFY(m_view->columnAt(0)->model()->count() > 0);
+}
+
+void DolphinColumnsViewTest::testReloadKeepsTheSelection()
+{
+    // Several items, which no column belongs to.
+    activateColumn(0);
+    selectItemInColumn(0, QStringLiteral("beta"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+    selectItemInColumn(0, QStringLiteral("single-file.txt"));
+    const auto selectedNames = [this]() {
+        QStringList names;
+        const KFileItemList items = m_view->selectedItems();
+        for (const KFileItem& item : items) {
+            names.append(item.name());
+        }
+        names.sort();
+        return names;
+    };
+    const QStringList namesBefore = selectedNames();
+    QVERIFY(namesBefore.contains(QStringLiteral("single-file.txt")));
+
+    QSignalSpy removedSpy(m_view->columnAt(0)->model(), &KFileItemModel::itemsRemoved);
+    m_view->reload();
+    QTRY_VERIFY(!removedSpy.isEmpty());
+    QTRY_COMPARE(selectedNames(), namesBefore);
+    QCOMPARE(m_view->activeColumnIndex(), 0);
+
+    // The folder of an open column.
+    m_view->clearSelection();
+    selectItemInColumn(0, QStringLiteral("beta"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+    const QUrl openFolder = m_view->columnAt(1)->dirUrl();
+    removedSpy.clear();
+    m_view->reload();
+    QTRY_VERIFY(!removedSpy.isEmpty());
+    QTRY_COMPARE(selectedNames(), QStringList{QStringLiteral("beta")});
+    QCOMPARE(m_view->columnCount(), 2);
+    QCOMPARE(m_view->columnAt(1)->dirUrl(), openFolder);
 }
 
 void DolphinColumnsViewTest::testKeyReturn_fileEmitsItemActivated()
