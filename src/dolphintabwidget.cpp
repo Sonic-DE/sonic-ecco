@@ -418,7 +418,7 @@ void DolphinTabWidget::closeTab(const int index)
     if (tabPage->splitViewEnabled()) {
         urls.append(tabPage->secondaryViewContainer()->url());
     }
-    Q_EMIT rememberClosedTab(tabPage->activeViewContainer()->url(), urls, tabPage->saveState());
+    Q_EMIT rememberClosedTab(tabPage->activeViewContainer()->url(), urls, tabPage->saveState(SavedUrls::All));
 
     removeTab(index);
     tabPage->deleteLater();

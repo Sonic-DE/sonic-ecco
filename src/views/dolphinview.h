@@ -10,6 +10,7 @@
 
 #include "dolphin_export.h"
 #include "dolphintabwidget.h"
+#include "global.h"
 #include "kitemviews/private/kfileitemmodelfilter.h"
 #include "tooltips/tooltipmanager.h"
 
@@ -345,7 +346,7 @@ public:
     /**
      * Saves the view state (current item, contents position, details view expansion state)
      */
-    void saveState(QDataStream &stream);
+    void saveState(QDataStream& stream, SavedUrls savedUrls = SavedUrls::All);
 
     /**
      * Returns the root item which represents the current URL.

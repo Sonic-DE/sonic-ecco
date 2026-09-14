@@ -47,6 +47,7 @@ private Q_SLOTS:
     void scrollBarReachesTheEdgeOfTheView();
     void aRefreshedFolderStaysWritable();
     void aNewFolderIsWritableOnceListed();
+    void reloadingKeepsALargeSelection();
 
 private:
     void requestBackgroundContextMenu();
@@ -464,6 +465,34 @@ void DolphinViewTest::aNewFolderIsWritableOnceListed()
     QCOMPARE(writeStateSpy.at(0).at(0).toBool(), false);
     QCOMPARE(writeStateSpy.at(1).at(0).toBool(), true);
     QVERIFY(m_view->isFolderWritable());
+}
+
+// The limit for the state in a session file doesn't apply to a reload, which keeps the state in memory.
+void DolphinViewTest::reloadingKeepsALargeSelection()
+{
+    QStringList files;
+    const QString longName(200, QLatin1Char('n'));
+    for (int i = 0; i < 2000; ++i) {
+        files.append(QStringLiteral("sub/%1-%2.txt").arg(i).arg(longName));
+    }
+    m_testDir->createFiles(files);
+    m_view->setUrl(QUrl::fromLocalFile(QDir(m_testDir->path()).filePath(QStringLiteral("sub"))));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->itemsCount(), files.count(), 30000);
+    m_view->selectAll();
+    QCOMPARE(m_view->selectedItemsCount(), files.count());
+
+    QByteArray sessionState;
+    QDataStream sessionStream(&sessionState, QIODevice::WriteOnly);
+    m_view->saveState(sessionStream, SavedUrls::WithinSessionLimit);
+    QByteArray fullState;
+    QDataStream fullStream(&fullState, QIODevice::WriteOnly);
+    m_view->saveState(fullStream);
+    QVERIFY(sessionState.size() < fullState.size());
+
+    QSignalSpy loadingCompletedSpy(m_view, &DolphinView::directoryLoadingCompleted);
+    m_view->reload();
+    QTRY_COMPARE_WITH_TIMEOUT(loadingCompletedSpy.count(), 1, 30000);
+    QTRY_COMPARE(m_view->selectedItemsCount(), files.count());
 }
 
 QTEST_MAIN(DolphinViewTest)

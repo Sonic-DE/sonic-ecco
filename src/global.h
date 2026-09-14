@@ -55,6 +55,12 @@ constexpr int LAYOUT_SPACING_SMALL = 4;
 
 enum Animated { WithAnimation, WithoutAnimation };
 
+/** Which selected items and expanded folders the saved state of a view holds. */
+enum class SavedUrls {
+    All,
+    WithinSessionLimit, ///< Leaves out lists that are too long for a session file.
+};
+
 class GlobalConfig : public QObject
 {
     Q_OBJECT

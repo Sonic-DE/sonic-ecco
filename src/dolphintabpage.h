@@ -122,9 +122,10 @@ public:
     /**
      * Saves all tab related properties (urls, splitter layout, ...).
      *
+     * @param savedUrls Whether long selections are left out, so that a session file can hold the state.
      * @return A byte-array which contains all properties.
      */
-    QByteArray saveState() const;
+    QByteArray saveState(SavedUrls savedUrls = SavedUrls::WithinSessionLimit) const;
 
     /**
      * Restores all tab related properties (urls, splitter layout, ...) from
