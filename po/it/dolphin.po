@@ -3117,6 +3117,17 @@ msgctxt "@info:credit"
 msgid "© 2006–2025 The Dolphin Developers"
 msgstr "© 2006-2025, gli sviluppatori di Dolphin"
 
+#: main.cpp:103
+#, kde-format
+msgctxt "@info:credit"
+msgid "© 2006–%1 SonicDE Development Team"
+msgstr "© 2006–%1 La squadra di sviluppo di SonicDE"
+
+#: main.cpp:99
+#, kde-format
+msgid "Ecco"
+msgstr "Ecco"
+
 #: main.cpp:101
 #, kde-format
 msgctxt "@info:credit"

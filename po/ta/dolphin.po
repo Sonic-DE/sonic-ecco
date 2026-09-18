@@ -2985,6 +2985,17 @@ msgctxt "@info:credit"
 msgid "© 2006–2025 The Dolphin Developers"
 msgstr "© 2006–2025, டால்பின் நிரலாளர்கள்"
 
+#: main.cpp:103
+#, kde-format
+msgctxt "@info:credit"
+msgid "© 2006–%1 SonicDE Development Team"
+msgstr "© 2006–%1 SonicDE நிரலாக்க குழு"
+
+#: main.cpp:99
+#, kde-format
+msgid "Ecco"
+msgstr "எக்கோ"
+
 #: main.cpp:101
 #, kde-format
 msgctxt "@info:credit"
