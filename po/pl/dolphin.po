@@ -6858,6 +6858,18 @@ msgctxt "@item:intable, Heading of a list of fields"
 msgid "Sort by Field"
 msgstr "Uszereguj według pola"
 
+#: views/dolphinviewactionhandler.cpp:341
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and grouping options"
+msgid "Grouping"
+msgstr "Grupowanie"
+
+#: views/dolphinviewactionhandler.cpp:281
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and sorting options"
+msgid "Sorting"
+msgstr "Szeregowanie"
+
 #: views/dolphinviewactionhandler.cpp:397
 #, kde-format
 msgctxt "@item:intable, Heading of a list of fields"

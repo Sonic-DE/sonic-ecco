@@ -6859,6 +6859,18 @@ msgctxt "@item:intable, Heading of a list of fields"
 msgid "Sort by Field"
 msgstr "Sorteren op veld"
 
+#: views/dolphinviewactionhandler.cpp:341
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and grouping options"
+msgid "Grouping"
+msgstr "Groeperen"
+
+#: views/dolphinviewactionhandler.cpp:281
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and sorting options"
+msgid "Sorting"
+msgstr "Sorteren"
+
 #: views/dolphinviewactionhandler.cpp:397
 #, kde-format
 msgctxt "@item:intable, Heading of a list of fields"

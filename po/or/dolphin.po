@@ -6998,6 +6998,18 @@ msgctxt "@item:intable, Heading of a list of fields"
 msgid "Sort by Field"
 msgstr "ଛାଣକ ପଟିକୁ ଲୁଚାନ୍ତୁ"
 
+#: views/dolphinviewactionhandler.cpp:341
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and grouping options"
+msgid "Grouping"
+msgstr "ଶ୍ରେଣୀକରଣ"
+
+#: views/dolphinviewactionhandler.cpp:281
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and sorting options"
+msgid "Sorting"
+msgstr "ସଜାଣି"
+
 #: views/dolphinviewactionhandler.cpp:397
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"

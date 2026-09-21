@@ -6774,6 +6774,18 @@ msgctxt "@item:intable, Heading of a list of fields"
 msgid "Sort by Field"
 msgstr "次でソート"
 
+#: views/dolphinviewactionhandler.cpp:341
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and grouping options"
+msgid "Grouping"
+msgstr "グループ化"
+
+#: views/dolphinviewactionhandler.cpp:281
+#, kde-format
+msgctxt "@item:intable, Heading of a list of fields and sorting options"
+msgid "Sorting"
+msgstr "ソート"
+
 #: views/dolphinviewactionhandler.cpp:397
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"
