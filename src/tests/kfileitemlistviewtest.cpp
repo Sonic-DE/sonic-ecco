@@ -9,11 +9,14 @@
 #include "kitemviews/kitemlistcontainer.h"
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistgroupheader.h"
+#include "kitemviews/private/kitemlistviewanimation.h"
 #include "testdir.h"
 
 #include <KDirLister>
 
 #include <QGraphicsView>
+#include <QGraphicsWidget>
+#include <QProxyStyle>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -28,6 +31,7 @@ private Q_SLOTS:
     void cleanup();
     void testGroupedItemChanges();
     void testEmptiedFolderShowsNoGroupHeader();
+    void testInstantAnimationDuration();
 
 private:
     KFileItemListView *m_listView;
@@ -145,6 +149,37 @@ void KFileItemListViewTest::testEmptiedFolderShowsNoGroupHeader()
     QVERIFY(itemsRemovedSpy.wait());
     QCOMPARE(model->count(), 0);
     QTRY_COMPARE(visibleGroupHeaderCount(), 0);
+}
+
+namespace {
+class InstantAnimationStyle : public QProxyStyle {
+public:
+    using QProxyStyle::QProxyStyle;
+    int styleHint(StyleHint hint, const QStyleOption* option = nullptr, const QWidget* widget = nullptr, QStyleHintReturn* returnData = nullptr) const override
+    {
+        if (hint == SH_Widget_Animation_Duration) {
+            return 0; // Simulate Plasma "Instant" animation setting
+        }
+        return QProxyStyle::styleHint(hint, option, widget, returnData);
+    }
+};
+}
+
+void KFileItemListViewTest::testInstantAnimationDuration()
+{
+    KItemListViewAnimation anim;
+    QGraphicsWidget widget;
+    InstantAnimationStyle instantStyle;
+    widget.setStyle(&instantStyle);
+
+    QSignalSpy finishedSpy(&anim, &KItemListViewAnimation::finished);
+    anim.start(&widget, KItemListViewAnimation::DeleteAnimation);
+
+    // With instant animation (SH_Widget_Animation_Duration == 0), the animation duration is 1ms
+    // and completes in the next event loop tick. On the original buggy code (hardcoded 200ms),
+    // this wait(100) fails because the animation takes 200ms.
+    QVERIFY(finishedSpy.wait(100));
+    QVERIFY(!anim.isStarted(&widget, KItemListViewAnimation::DeleteAnimation));
 }
 
 QTEST_MAIN(KFileItemListViewTest)
