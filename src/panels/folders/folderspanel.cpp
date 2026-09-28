@@ -48,7 +48,6 @@ FoldersPanel::~FoldersPanel()
 
     if (m_controller) {
         KItemListView *view = m_controller->view();
-        view->setHighlightEntireRow(true);
         m_controller->setView(nullptr);
         delete view;
     }
@@ -134,6 +133,7 @@ void FoldersPanel::showEvent(QShowEvent *event)
         KFileItemListView *view = new KFileItemListView();
         view->setWidgetCreator(new KItemListWidgetCreator<FoldersItemListWidget>());
         view->setSupportsItemExpanding(true);
+        view->setHighlightEntireRow(true);
         // Set the opacity to 0 initially. The opacity will be increased after the loading of the initial tree
         // has been finished in slotLoadingCompleted(). This prevents an unnecessary animation-mess when
         // opening the folders panel.
@@ -296,6 +296,14 @@ void FoldersPanel::slotLoadingCompleted()
     }
 
     const int index = m_model->index(url());
+    if (index < 0) {
+        // The tree is still expanding towards the url, and a later loading will complete with it.
+        // A folder the tree doesn't show, such as a hidden one, never comes, so the previous folder
+        // doesn't stay selected meanwhile.
+        m_controller->selectionManager()->clearSelection();
+        return;
+    }
+
     updateCurrentItem(index);
     m_updateCurrentItem = false;
 }

@@ -146,6 +146,9 @@ ecm_add_test(placespaneltest.cpp
     TEST_NAME placespaneltest
     LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
+# FoldersPanelTest
+ecm_add_test(folderspaneltest.cpp testdir.cpp TEST_NAME folderspaneltest LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+
 # PixmapViewerTest
 ecm_add_test(pixmapviewertest.cpp LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
