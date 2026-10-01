@@ -223,6 +223,11 @@ void ViewPropertiesDialog::removeColumnsMode()
     m_viewMode->removeItem(columnsIndex);
 }
 
+void ViewPropertiesDialog::setView(DolphinView* dolphinView)
+{
+    m_dolphinView = dolphinView;
+}
+
 void ViewPropertiesDialog::accept()
 {
     applyViewProperties();
