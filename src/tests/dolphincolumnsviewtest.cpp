@@ -110,6 +110,7 @@ private Q_SLOTS:
     void testMouseClickOnNotCurrentDirectoryOpensChild();
     void testRightClickKeepsTheChildColumns();
     void testMouseClickOnAFileDropsTheColumnsAfterIt();
+    void testAClickedFileStaysSelectedWhenTheListingChanges();
     void testDraggingAFileLeavesTheColumnsOpen();
     void testSetUrlActivatesAnOpenColumn();
     void testSetUrlOpensTheColumnsDownToADescendant();
@@ -1322,6 +1323,47 @@ void DolphinColumnsViewTest::testMouseClickOnAFileDropsTheColumnsAfterIt()
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 1, 5000);
     QCOMPARE(m_view->url().adjusted(QUrl::StripTrailingSlash), m_testDir->url().adjusted(QUrl::StripTrailingSlash));
     QCOMPARE(urlSpy.count(), 1);
+}
+
+void DolphinColumnsViewTest::testAClickedFileStaysSelectedWhenTheListingChanges()
+{
+    selectItemInColumn(0, QStringLiteral("alpha"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+
+    // As a click does, which selects the item on the press.
+    auto* pane = m_view->columnAt(0);
+    auto* selectionManager = pane->controller()->selectionManager();
+    const int fileIndex = indexOfName(pane, QStringLiteral("single-file.txt"));
+    QVERIFY(fileIndex >= 0);
+    m_view->handleMouseButtonPressed(pane, fileIndex, Qt::LeftButton);
+    selectionManager->clearSelection();
+    selectionManager->setSelected(fileIndex);
+    selectionManager->setCurrentItem(fileIndex);
+    m_view->handleMouseButtonReleased(pane, fileIndex);
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 1, 5000);
+
+    const auto selectedNames = [this]() {
+        QStringList names;
+        const KFileItemList items = m_view->selectedItems();
+        for (const KFileItem& item : items) {
+            names.append(item.name());
+        }
+        names.sort();
+        return names;
+    };
+    QCOMPARE(selectedNames(), QStringList{QStringLiteral("single-file.txt")});
+
+    m_testDir->createFile("another-file.txt");
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(pane, QStringLiteral("another-file.txt")) >= 0, 10000);
+    QCOMPARE(selectedNames(), QStringList{QStringLiteral("single-file.txt")});
+
+    // Several selected items stay selected as well.
+    selectionManager->setSelected(indexOfName(pane, QStringLiteral("another-file.txt")), 1, KItemListSelectionManager::Select);
+    const QStringList bothNames{QStringLiteral("another-file.txt"), QStringLiteral("single-file.txt")};
+    QCOMPARE(selectedNames(), bothNames);
+    m_testDir->createFile("third-file.txt");
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(pane, QStringLiteral("third-file.txt")) >= 0, 10000);
+    QCOMPARE(selectedNames(), bothNames);
 }
 
 void DolphinColumnsViewTest::testDraggingAFileLeavesTheColumnsOpen()
