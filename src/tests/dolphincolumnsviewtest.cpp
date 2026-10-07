@@ -20,9 +20,11 @@
 #include "views/viewproperties.h"
 #include "views/zoomlevelinfo.h"
 
+#include <KJob>
 #include <KProtocolManager>
 
 #include <QApplication>
+#include <QClipboard>
 #include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDir>
@@ -180,6 +182,8 @@ private Q_SLOTS:
     void testRubberBandSelectionOpensNoColumn();
     void testActiveColumnForwardsItsSignals();
     void testSelectingByPatternSelectsInTheActiveColumn();
+    void testDeselectingTheCurrentItemSelectsNothingElse();
+    void testAColumnChangeDropsTheSelectionOfARunningJob();
 
 private:
     void waitForStableState();
@@ -943,7 +947,8 @@ void DolphinColumnsViewTest::testReloadKeepsTheSelection()
     activateColumn(0);
     selectItemInColumn(0, QStringLiteral("beta"));
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
-    selectItemInColumn(0, QStringLiteral("single-file.txt"));
+    auto* firstPane = m_view->columnAt(0);
+    firstPane->controller()->selectionManager()->setSelected(indexOfName(firstPane, QStringLiteral("single-file.txt")));
     const auto selectedNames = [this]() {
         QStringList names;
         const KFileItemList items = m_view->selectedItems();
@@ -954,7 +959,7 @@ void DolphinColumnsViewTest::testReloadKeepsTheSelection()
         return names;
     };
     const QStringList namesBefore = selectedNames();
-    QVERIFY(namesBefore.contains(QStringLiteral("single-file.txt")));
+    QCOMPARE(namesBefore, (QStringList{QStringLiteral("beta"), QStringLiteral("single-file.txt")}));
 
     QSignalSpy removedSpy(m_view->columnAt(0)->model(), &KFileItemModel::itemsRemoved);
     m_view->reload();
@@ -1235,7 +1240,8 @@ void DolphinColumnsViewTest::testSelectionModeReachesEveryColumn()
     QVERIFY(m_view->columnAt(0)->controller()->selectionMode());
     QVERIFY(m_view->columnAt(1)->controller()->selectionMode());
 
-    // A click on another folder and Return leave the columns as they are.
+    // A click on another folder selects it too. Several selected items show no folder, so the next
+    // column closes, and neither the click nor Return opens one.
     auto* pane = m_view->columnAt(0);
     const int betaIndex = pane->model()->index(QUrl::fromLocalFile(QDir(m_testDir->path()).filePath(QStringLiteral("beta"))));
     QVERIFY(betaIndex >= 0);
@@ -1243,16 +1249,17 @@ void DolphinColumnsViewTest::testSelectionModeReachesEveryColumn()
     Q_EMIT pane->controller()->mouseButtonPressed(betaIndex, Qt::LeftButton);
     pane->controller()->selectionManager()->setSelected(betaIndex, 1, KItemListSelectionManager::Toggle);
     Q_EMIT pane->controller()->mouseButtonReleased(betaIndex, Qt::NoButton);
+    QCOMPARE(pane->controller()->selectionManager()->selectedItems().count(), 2);
+    QTRY_COMPARE(m_view->columnCount(), 1);
     sendKeyToActivePane(Qt::Key_Return);
-    QCOMPARE(m_view->columnCount(), 2);
-    QCOMPARE(m_view->columnAt(1)->dirUrl(), openFolder);
+    QCOMPARE(m_view->columnCount(), 1);
     QCOMPARE(m_view->activeColumnIndex(), 0);
     QCOMPARE(activatedSpy.count(), 0);
 
     // A column that opens later is in selection mode too.
-    m_view->openChild(1, QUrl::fromLocalFile(QDir(m_testDir->path()).filePath(QStringLiteral("alpha/alpha-child"))));
-    QCOMPARE(m_view->columnCount(), 3);
-    QVERIFY(m_view->columnAt(2)->controller()->selectionMode());
+    m_view->openChild(0, openFolder);
+    QCOMPARE(m_view->columnCount(), 2);
+    QVERIFY(m_view->columnAt(1)->controller()->selectionMode());
 
     m_view->setSelectionModeEnabled(false);
     for (int i = 0; i < m_view->columnCount(); ++i) {
@@ -1325,12 +1332,70 @@ void DolphinColumnsViewTest::testSelectingByPatternSelectsInTheActiveColumn()
     QCOMPARE(selectionManager->selectedItems().count(), 1);
 }
 
+void DolphinColumnsViewTest::testDeselectingTheCurrentItemSelectsNothingElse()
+{
+    // Ctrl+Space takes the current item out of the selection. The item that stays selected is not
+    // the current one, so the view doesn't move there, and nothing between the two gets selected.
+    activateColumn(0);
+    auto* pane = m_view->columnAt(0);
+    auto* selectionManager = pane->controller()->selectionManager();
+    const int alphaIndex = indexOfName(pane, QStringLiteral("alpha"));
+    const int fileIndex = indexOfName(pane, QStringLiteral("single-file.txt"));
+    QVERIFY(alphaIndex >= 0 && fileIndex > alphaIndex + 1);
+    selectionManager->clearSelection();
+    selectionManager->setCurrentItem(fileIndex);
+    selectionManager->setSelected(alphaIndex);
+    selectionManager->setSelected(fileIndex);
+
+    sendKeyToActivePane(Qt::Key_Space, Qt::ControlModifier);
+
+    QCOMPARE(selectionManager->currentItem(), fileIndex);
+    QCOMPARE(selectionManager->selectedItems().count(), 1);
+    QVERIFY(selectionManager->isSelected(alphaIndex));
+}
+
+void DolphinColumnsViewTest::testAColumnChangeDropsTheSelectionOfARunningJob()
+{
+    // A paste selects what it created. When another column became the active one in the meantime,
+    // the selection of that column stays as it is.
+    class FinishedJob : public KJob {
+    public:
+        void start() override
+        {
+        }
+    };
+
+    m_view->setUrl(urlOf(QStringLiteral("alpha")));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+    QCOMPARE(m_view->activeColumnIndex(), 1);
+    auto* parentPane = m_view->columnAt(0);
+    auto* childPane = m_view->columnAt(1);
+    QTRY_VERIFY(childPane->model()->count() > 0);
+    auto* selectionManager = parentPane->controller()->selectionManager();
+    const int alphaIndex = indexOfName(parentPane, QStringLiteral("alpha"));
+    QTRY_VERIFY(selectionManager->isSelected(alphaIndex));
+
+    auto* mimeData = new QMimeData();
+    mimeData->setUrls({urlOf(QStringLiteral("single-file.txt"))});
+    QApplication::clipboard()->setMimeData(mimeData);
+    m_view->paste();
+    activateColumn(0);
+
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(childPane, QStringLiteral("single-file.txt")) >= 0, 10000);
+    // The end of the job, reported here so that the test doesn't depend on when the paste reports it.
+    FinishedJob job;
+    QVERIFY(QMetaObject::invokeMethod(m_view, "slotItemCreated", Q_ARG(QUrl, urlOf(QStringLiteral("beta")))));
+    QVERIFY(QMetaObject::invokeMethod(m_view, "slotJobResult", Q_ARG(KJob*, &job)));
+
+    QCOMPARE(selectionManager->selectedItems().count(), 1);
+    QVERIFY(selectionManager->isSelected(alphaIndex));
+    QCOMPARE(m_view->columnCount(), 2);
+}
+
 void DolphinColumnsViewTest::testDirectorySelectionOpensChildOnce()
 {
     // Selecting a directory in the active, focused column changes both the
-    // current item and the selection, which drives two independent handlers
-    // (slotColumnsCurrentItemChanged and the selectionChanged lambda). Verify
-    // that the child column is opened once, shows the right folder, does not
+    // current item and the selection. Verify that the child column is opened once, shows the right folder, does not
     // reload, and is not torn down and rebuilt.
     activateColumn(0);
     auto* rootContainer = m_view->columnAt(0)->container();
@@ -1378,7 +1443,7 @@ void DolphinColumnsViewTest::testMouseClickOnDirectoryOpensChildOnce()
     QVERIFY(betaIndex >= 0);
 
     // Make "beta" the current item without opening its child yet. During a real
-    // click the mouse button is held, so slotColumnsCurrentItemChanged()'s
+    // click the mouse button is held, so slotActiveSelectionChanged()'s
     // "mouseButtons() == NoButton" guard suppresses it and only
     // handleMouseButtonPressed() opens the child. Offscreen there is no held
     // button, so block signals while seeding the current item to reproduce that
@@ -1435,7 +1500,7 @@ void DolphinColumnsViewTest::testMouseClickOnNotCurrentDirectoryOpensChild()
     // The first click on an item that is not the current one has to open its child column.
     // KItemListController::onPress() emits mouseButtonPressed before it moves the current item,
     // so handleMouseButtonPressed() sees a clicked index that differs from the current one, and
-    // slotColumnsCurrentItemChanged() is suppressed while the button is held.
+    // slotActiveSelectionChanged() is suppressed while the button is held.
     activateColumn(0);
     auto* pane = m_view->columnAt(0);
     auto* selectionManager = pane->controller()->selectionManager();

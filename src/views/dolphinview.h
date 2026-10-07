@@ -865,6 +865,15 @@ protected:
     /** Updates m_isFolderWritable from the folder of the active view, emitting writeStateChanged(). */
     void updateWritableState();
 
+    /** Emits selectionChanged() once the current event is handled, together with any selection change it makes. */
+    void scheduleSelectionChangedSignal();
+
+    /**
+     * Forgets the selection that a running job is to make. Call it before another item list becomes the
+     * active one. Items that are marked to be selected without a job stay marked.
+     */
+    void cancelJobSelection();
+
 protected Q_SLOTS:
     void slotItemUnhovered(int index);
     void slotSelectedItemTextPressed(int index);
@@ -1146,7 +1155,7 @@ private:
     bool m_clearSelectionBeforeSelectingNewItems;
     bool m_markFirstNewlySelectedItemAsCurrent;
     /// Decides whether items created by jobs should automatically be selected.
-    bool m_selectJobCreatedItems;
+    bool m_selectJobCreatedItems = false;
 
     VersionControlObserver *m_versionControlObserver;
 

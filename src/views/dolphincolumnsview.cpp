@@ -112,6 +112,12 @@ void DolphinColumnsView::initColumnsUi()
     connect(this, &DolphinView::sortHiddenLastChanged, this, [this] {
         syncColumnsFromViewProperties();
     });
+    connect(this, &DolphinView::groupedSortingChanged, this, [this] {
+        syncColumnsFromViewProperties();
+    });
+    connect(this, &DolphinView::groupRoleChanged, this, [this] {
+        syncColumnsFromViewProperties();
+    });
     connect(this, &DolphinView::zoomLevelChanged, this, [this]() {
         for (auto c : std::as_const(m_columns)) {
             c->setZoomLevel(zoomLevel());
@@ -343,9 +349,14 @@ void DolphinColumnsView::setActiveColumn(int index)
         return;
     }
 
+    const DolphinColumnPane* previousPane = activePane();
+    const bool hadSelection = previousPane && previousPane->controller()->selectionManager()->hasSelection();
     m_activeColumn = index;
 
     DolphinColumnPane* newPane = m_columns.at(m_activeColumn);
+    if (newPane != previousPane) {
+        cancelJobSelection();
+    }
     connectActivePane(newPane);
 
     // A focus given to the view goes to the active column.
@@ -359,6 +370,10 @@ void DolphinColumnsView::setActiveColumn(int index)
     {
         QScopedValueRollback<bool> switching(m_switchingColumns, true);
         Q_EMIT urlChanged(newPane->dirUrl());
+    }
+    // A column selects its first item before it is entered, and only the active column reports its selection.
+    if (hadSelection || newPane->controller()->selectionManager()->hasSelection()) {
+        scheduleSelectionChangedSignal();
     }
 
     updateWritableState();
@@ -396,47 +411,14 @@ void DolphinColumnsView::applyViewProperties(KFileItemModel* model) const
     model->setSortOrder(sortOrder());
     model->setSortDirectoriesFirst(sortFoldersFirst());
     model->setSortHiddenLast(sortHiddenLast());
+    model->setGroupedSorting(groupedSorting());
+    model->setGroupRole(rawGroupRole());
 }
 
 void DolphinColumnsView::slotFileActivated(const KFileItem& item)
 {
     abortTwoClicksRenaming();
     Q_EMIT itemActivated(item);
-}
-
-void DolphinColumnsView::slotColumnsCurrentItemChanged(const KFileItem& item)
-{
-    // In selection mode the arrow keys only move to the item that Enter selects.
-    if (m_blockNavigation || selectionMode()) {
-        return;
-    }
-
-    auto* senderPane = qobject_cast<DolphinColumnPane*>(sender());
-    // While a column is reloaded, its first item becomes the current one until the old one is back.
-    if (!senderPane || senderPane == m_reloadingPane) {
-        return;
-    }
-
-    if (!senderPane->container()->hasFocus()) {
-        return;
-    }
-
-    // A click navigates on the release, see handleMouseButtonReleased().
-    if (QGuiApplication::mouseButtons() != Qt::NoButton) {
-        return;
-    }
-
-    const int colIndex = m_columns.indexOf(senderPane);
-    if (colIndex < 0) {
-        return;
-    }
-
-    senderPane->controller()->selectionManager()->blockSignals(true);
-    if (!followItem(colIndex, item)) {
-        QScopedValueRollback<bool> navigationGuard(m_blockNavigation, true);
-        senderPane->setActiveChildUrl(item.url());
-    }
-    senderPane->controller()->selectionManager()->blockSignals(false);
 }
 
 void DolphinColumnsView::slotPaneItemsInserted()
@@ -459,16 +441,12 @@ void DolphinColumnsView::slotPaneLoadingCompleted()
 {
     auto* pane = qobject_cast<DolphinColumnPane*>(sender());
 
-    if (pane && pane == m_reloadingPane) {
-        // The reloaded column gets back what was selected, and that includes the marked child. This has
-        // to wait for the items to be in their final place, as in DolphinView::slotDirectoryLoadingCompleted().
-        QTimer::singleShot(0, this, [this]() {
-            if (m_reloadingPane && m_reloadingPane == activePane()) {
-                updateViewState();
-            }
-            m_reloadingPane = nullptr;
-        });
-    } else if (pane) {
+    // A reloaded column gets back what was selected with updateViewState() below, and that includes the marked child.
+    const bool selectionComesBack = pane && pane == m_reloadingPane && pane == activePane();
+    if (pane == m_reloadingPane) {
+        m_reloadingPane = nullptr;
+    }
+    if (pane && !selectionComesBack) {
         // Marking the child is not a selection by the user, so it must not navigate.
         QScopedValueRollback<bool> navigationGuard(m_blockNavigation, true);
         pane->reapplyActiveChildMark();
@@ -488,6 +466,11 @@ void DolphinColumnsView::slotPaneLoadingCompleted()
 
     // The base view follows the writable state of the base model, which lists nothing here.
     updateWritableState();
+
+    // As DolphinView::slotDirectoryLoadingCompleted() does, for the items marked to select, such as a created folder.
+    if (pane && pane == activePane()) {
+        QTimer::singleShot(0, this, &DolphinColumnsView::updateViewState);
+    }
 
     // As the other loading signals, see appendPane().
     if (pane && pane->dirUrl().matches(url(), QUrl::StripTrailingSlash)) {
@@ -629,7 +612,7 @@ void DolphinColumnsView::resumePaintingOnceEveryColumnHasAWidth()
 
 void DolphinColumnsView::openChild(int columnIndex, const QUrl& childUrl)
 {
-    // One interaction can reach this from both the current item and the selection.
+    // The selection can name the folder that the next column already shows.
     if (columnIndex + 1 < m_columns.size() && m_columns.at(columnIndex + 1)->dirUrl() == childUrl) {
         return;
     }
@@ -710,6 +693,7 @@ void DolphinColumnsView::popAfter(int columnIndex)
     // Disconnected first, so that no queued signal reaches a deleted column.
     const bool activeColumnCloses = activePane() && m_activeColumn > columnIndex;
     if (activeColumnCloses) {
+        cancelJobSelection();
         connectActivePane(nullptr);
     }
 
@@ -776,7 +760,6 @@ DolphinColumnPane* DolphinColumnsView::appendPane(const QUrl& dirUrl)
             openChild(colIndex, childUrl);
         }
     });
-    connect(pane, &DolphinColumnPane::currentItemChanged, this, &DolphinColumnsView::slotColumnsCurrentItemChanged);
     connect(pane, &DolphinColumnPane::activeChildRemoved, this, [this, pane]() {
         closeColumnsAfter(m_columns.indexOf(pane));
     });
@@ -1053,11 +1036,16 @@ void DolphinColumnsView::closeColumnsAfter(int column)
         return;
     }
     const bool activeColumnIsAffected = m_activeColumn >= column;
+    const bool activeColumnCloses = m_activeColumn > column;
     popAfter(column);
     recalculateColumnWidths();
     if (activeColumnIsAffected) {
         updateUrl(m_columns.at(column)->dirUrl());
         Q_EMIT urlChanged(url());
+    }
+    // The column left of the closed ones becomes active, and its selection was not reported.
+    if (activeColumnCloses) {
+        scheduleSelectionChangedSignal();
     }
 }
 
@@ -1461,10 +1449,19 @@ void DolphinColumnsView::slotActiveSelectionChanged(const KItemSet& current)
         return;
     }
     DolphinColumnPane* pane = activePane();
-    const KFileItem item = pane->model()->fileItem(current.first());
-    if (item.isDir()) {
-        pane->controller()->selectionManager()->blockSignals(true);
-        openChild(m_activeColumn, DolphinColumnPane::folderUrlFor(item));
-        pane->controller()->selectionManager()->blockSignals(false);
+    // Deselecting the current item can leave another one selected. The user is not on that one, and
+    // following it would move the current item there while the controller still handles the key.
+    if (current.first() != pane->controller()->selectionManager()->currentItem()) {
+        return;
     }
+    const KFileItem item = pane->model()->fileItem(current.first());
+    if (item.isNull()) {
+        return;
+    }
+    pane->controller()->selectionManager()->blockSignals(true);
+    if (!followItem(m_activeColumn, item)) {
+        QScopedValueRollback<bool> navigationGuard(m_blockNavigation, true);
+        pane->setActiveChildUrl(item.url());
+    }
+    pane->controller()->selectionManager()->blockSignals(false);
 }
