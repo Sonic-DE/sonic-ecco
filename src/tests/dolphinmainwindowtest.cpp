@@ -74,6 +74,8 @@ private Q_SLOTS:
     void testOpeningOnASearchUrlUsesTheSearchViewProperties();
     void testActiveViewAfterClosingSplitView_data();
     void testActiveViewAfterClosingSplitView();
+    void testMoveSplitViewToTabs_data();
+    void testMoveSplitViewToTabs();
     void testUpdateWindowTitleAfterClosingSplitView();
     void testUpdateWindowTitleAfterChangingSplitView();
     void testOpenInNewTabTitle();
@@ -431,6 +433,59 @@ void DolphinMainWindowTest::testActiveViewAfterClosingSplitView()
         QVERIFY(!rightViewContainer->isActive());
         QCOMPARE(leftViewContainer, tabWidget->currentTabPage()->activeViewContainer());
     }
+}
+
+void DolphinMainWindowTest::testMoveSplitViewToTabs_data()
+{
+    using Choice = GeneralSettings::EnumCloseSplitViewChoice;
+    QTest::addColumn<int>("closeChoice");
+    QTest::addColumn<bool>("leftViewActive");
+
+    QTest::newRow("close active, left active") << int(Choice::ActiveView) << true;
+    QTest::newRow("close active, right active") << int(Choice::ActiveView) << false;
+    QTest::newRow("close inactive, left active") << int(Choice::InactiveView) << true;
+    QTest::newRow("close inactive, right active") << int(Choice::InactiveView) << false;
+    QTest::newRow("close right, left active") << int(Choice::RightView) << true;
+    QTest::newRow("close right, right active") << int(Choice::RightView) << false;
+}
+
+void DolphinMainWindowTest::testMoveSplitViewToTabs()
+{
+    QFETCH(int, closeChoice);
+    QFETCH(bool, leftViewActive);
+
+    const int previousChoice = GeneralSettings::closeSplitViewChoice();
+    GeneralSettings::setCloseSplitViewChoice(closeChoice);
+    const auto restoreChoice = qScopeGuard([previousChoice]() {
+        GeneralSettings::setCloseSplitViewChoice(previousChoice);
+    });
+
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    testDir->createDir("left");
+    testDir->createDir("right");
+    const QString testDirPath = QDir::cleanPath(testDir->path());
+    const QUrl leftUrl = QUrl::fromLocalFile(testDirPath + QStringLiteral("/left"));
+    const QUrl rightUrl = QUrl::fromLocalFile(testDirPath + QStringLiteral("/right"));
+
+    m_mainWindow->openDirectories(QList<QUrl>{leftUrl, rightUrl}, true);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+
+    auto tabWidget = m_mainWindow->m_tabWidget;
+    QCOMPARE(tabWidget->count(), 1);
+    DolphinTabPage* tabPage = tabWidget->currentTabPage();
+    QVERIFY(tabPage->splitViewEnabled());
+    (leftViewActive ? tabPage->primaryViewContainer() : tabPage->secondaryViewContainer())->setActive(true);
+    QCOMPARE(tabPage->primaryViewActive(), leftViewActive);
+
+    m_mainWindow->actionCollection()->action(QStringLiteral("move_to_tabs_split_view"))->trigger();
+
+    // Each folder has a tab of its own, and no tab still has the name of the split view.
+    QCOMPARE(tabWidget->count(), 2);
+    QVERIFY(!tabPage->splitViewEnabled());
+    QVERIFY(m_mainWindow->isUrlOpen(leftUrl.toString()));
+    QVERIFY(m_mainWindow->isUrlOpen(rightUrl.toString()));
+    QVERIFY(!tabWidget->tabText(tabWidget->indexOf(tabPage)).contains(QLatin1Char('|')));
 }
 
 // Test case for bug #385111

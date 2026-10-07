@@ -1126,6 +1126,34 @@ void DolphinMainWindow::popoutSplitView()
     }
 
     tabPage->setSplitViewEnabled(false, WithAnimation);
+    m_tabWidget->updateTabName(m_tabWidget->indexOf(tabPage));
+    updateSplitActions();
+}
+
+void DolphinMainWindow::moveSplitViewToTabs()
+{
+    DolphinTabPage *tabPage = m_tabWidget->currentTabPage();
+    if (!tabPage->splitViewEnabled())
+        return;
+
+    // The new tab shows the pane that setSplitViewEnabled() closes.
+    using Choice = GeneralSettings::EnumCloseSplitViewChoice;
+    switch (GeneralSettings::closeSplitViewChoice()) {
+    case Choice::ActiveView:
+        openNewTab(tabPage->activeViewContainer()->url());
+        break;
+    case Choice::InactiveView:
+        openNewTab(tabPage->inactiveViewContainer()->url());
+        break;
+    case Choice::RightView:
+        openNewTab(tabPage->secondaryViewContainer()->url());
+        break;
+    default:
+        Q_UNREACHABLE();
+    }
+
+    tabPage->setSplitViewEnabled(false, WithAnimation);
+    m_tabWidget->updateTabName(m_tabWidget->indexOf(tabPage));
     updateSplitActions();
 }
 
@@ -2058,6 +2086,13 @@ void DolphinMainWindow::setupActions()
     connect(m_splitViewAction, &QAction::triggered, this, &DolphinMainWindow::toggleSplitView);
     connect(m_splitViewMenuAction, &QAction::triggered, this, &DolphinMainWindow::toggleSplitView);
 
+    QAction *moveToNewTabsSplit = actionCollection()->addAction(QStringLiteral("move_to_tabs_split_view"));
+    moveToNewTabsSplit->setText(i18nc("@action:intoolbar Splits both views into separate tabs", "Split View To Tabs"));
+    moveToNewTabsSplit->setWhatsThis(xi18nc("@info:whatsthis", "If the view has been split, this will move both views to tabs and close split view."));
+    moveToNewTabsSplit->setIcon(QIcon::fromTheme(QStringLiteral("tab-new")));
+    actionCollection()->setDefaultShortcut(moveToNewTabsSplit, Qt::CTRL | Qt::SHIFT | Qt::Key_F3);
+    connect(moveToNewTabsSplit, &QAction::triggered, this, &DolphinMainWindow::moveSplitViewToTabs);
+
     QAction *popoutSplit = actionCollection()->addAction(QStringLiteral("popout_split_view"));
     popoutSplit->setWhatsThis(xi18nc("@info:whatsthis",
                                      "If the view has been split, this will pop the view in focus "
@@ -2856,6 +2891,7 @@ void DolphinMainWindow::connectViewSignals(DolphinViewContainer *container)
 
 void DolphinMainWindow::updateSplitActions()
 {
+    QAction *moveToTabsAction = actionCollection()->action(QStringLiteral("move_to_tabs_split_view"));
     QAction *popoutSplitAction = actionCollection()->action(QStringLiteral("popout_split_view"));
 
     auto setActionPopupMode = [this](KActionMenu *action, QToolButton::ToolButtonPopupMode popupMode) {
@@ -2924,10 +2960,13 @@ void DolphinMainWindow::updateSplitActions()
         default:
             Q_UNREACHABLE();
         }
+        moveToTabsAction->setEnabled(true);
         popoutSplitAction->setEnabled(true);
+
         if (!m_splitViewAction->menu()) {
             setActionPopupMode(m_splitViewAction, QToolButton::MenuButtonPopup);
             m_splitViewAction->setMenu(new QMenu(this));
+            m_splitViewAction->addAction(moveToTabsAction);
             m_splitViewAction->addAction(popoutSplitAction);
         }
     } else {
@@ -2937,6 +2976,7 @@ void DolphinMainWindow::updateSplitActions()
         m_splitViewAction->setToolTip(i18nc("@info", "Split view"));
         m_splitViewAction->setIcon(QIcon::fromTheme(QStringLiteral("view-split-left-right")));
         popoutSplitAction->setText(i18nc("@action:intoolbar Move view in focus to a new window", "Pop out"));
+        moveToTabsAction->setEnabled(false);
         popoutSplitAction->setEnabled(false);
         if (m_splitViewAction->menu()) {
             m_splitViewAction->removeAction(popoutSplitAction);
