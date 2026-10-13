@@ -181,7 +181,8 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
     if (GeneralSettings::showStatusBar() == GeneralSettings::EnumShowStatusBar::FullWidth) {
         m_topLayout->addWidget(m_statusBar, positionFor.statusBar, 0);
     }
-    connect(m_statusBar, &DolphinStatusBar::modeUpdated, this, [this]() {
+    const bool startsDisabled = GeneralSettings::showStatusBar() == GeneralSettings::EnumShowStatusBar::Disabled;
+    connect(m_statusBar, &DolphinStatusBar::modeUpdated, this, [this, wasDisabled = startsDisabled]() mutable {
         const bool statusBarInLayout = m_topLayout->itemAtPosition(positionFor.statusBar, 0);
         if (GeneralSettings::showStatusBar() == GeneralSettings::EnumShowStatusBar::FullWidth) {
             if (!statusBarInLayout) {
@@ -194,6 +195,13 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
             }
         }
         updateStatusBarGeometry();
+
+        // delayedStatusBarUpdate() does nothing while the status bar is disabled, so its text can be outdated.
+        const bool isDisabled = GeneralSettings::showStatusBar() == GeneralSettings::EnumShowStatusBar::Disabled;
+        if (wasDisabled && !isDisabled) {
+            updateStatusBar();
+        }
+        wasDisabled = isDisabled;
     });
     m_statusBar->setHidden(false);
 
@@ -654,8 +662,12 @@ void DolphinViewContainer::setFilterBarVisible(bool visible)
 
 void DolphinViewContainer::delayedStatusBarUpdate()
 {
-    if (m_statusBarTimer->isActive() && (m_statusBarTimestamp.elapsed() > 2000)) {
-        // No update of the statusbar has been done during the last 2 seconds,
+    if (GeneralSettings::showStatusBar() == GeneralSettings::EnumShowStatusBar::Disabled) {
+        return;
+    }
+
+    if (m_statusBarTimer->isActive() && (m_statusBarTimestamp.elapsed() > 500)) {
+        // No update of the statusbar has been done during the last 500 ms,
         // although an update has been requested. Trigger an immediate update.
         m_statusBarTimer->stop();
         updateStatusBar();

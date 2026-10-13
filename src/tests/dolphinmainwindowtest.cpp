@@ -102,6 +102,7 @@ private Q_SLOTS:
     void testOpenDirectorySelectsFilesFromUrl_data();
     void testOpenDirectorySelectsFilesFromUrl();
     void testDoubleClickViewBackgroundCustomCommand();
+    void testStatusBarTextAfterEnablingTheStatusBar();
     void testAccessibilityTree();
     void testAutoSaveSession();
     void testSavingFewerTabsDropsTheOldEntries();
@@ -1562,6 +1563,37 @@ void DolphinMainWindowTest::testDoubleClickViewBackgroundCustomCommand()
 
     GeneralSettings::setDoubleClickViewAction(QStringLiteral("edit_select_all"));
     GeneralSettings::setDoubleClickViewCustomAction(QString());
+}
+
+void DolphinMainWindowTest::testStatusBarTextAfterEnablingTheStatusBar()
+{
+    const int previousMode = GeneralSettings::showStatusBar();
+    const auto restoreMode = qScopeGuard([previousMode]() {
+        GeneralSettings::setShowStatusBar(previousMode);
+    });
+
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    testDir->createFiles({"a", "b"});
+    m_mainWindow->openDirectories(QList<QUrl>{testDir->url()}, false);
+    m_mainWindow->show();
+    DolphinViewContainer* container = m_mainWindow->activeViewContainer();
+    DolphinView* view = container->view();
+    QTRY_COMPARE(view->itemsCount(), 2);
+
+    GeneralSettings::setShowStatusBar(GeneralSettings::EnumShowStatusBar::Disabled);
+    container->readSettings();
+
+    // The selection changes while the status bar is disabled.
+    QSignalSpy selectionChangedSpy(view, &DolphinView::selectionChanged);
+    view->selectAll();
+    QVERIFY(selectionChangedSpy.wait());
+    QCOMPARE(view->selectedItemsCount(), 2);
+
+    // Once the status bar is enabled again, it gets the text for the current selection.
+    QSignalSpy statusBarTextSpy(view, &DolphinView::statusBarTextChanged);
+    GeneralSettings::setShowStatusBar(GeneralSettings::EnumShowStatusBar::FullWidth);
+    container->readSettings();
+    QTRY_VERIFY(!statusBarTextSpy.isEmpty());
 }
 
 void DolphinMainWindowTest::testAccessibilityTree()
