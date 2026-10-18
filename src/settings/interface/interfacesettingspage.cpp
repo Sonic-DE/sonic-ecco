@@ -8,10 +8,9 @@
 
 #include "confirmationssettingspage.h"
 #include "folderstabssettingspage.h"
+#include "panelsettingspage.h"
 #include "previewssettingspage.h"
 #include "statusandlocationbarssettingspage.h"
-
-#include "panelsettingspage.h"
 
 #include <KLocalizedString>
 
@@ -58,9 +57,7 @@ InterfaceSettingsPage::InterfaceSettingsPage(QWidget *parent)
     m_pages.append(foldersTabsPage);
     m_pages.append(previewsPage);
     m_pages.append(confirmationsPage);
-
     m_pages.append(panelPage);
-
     m_pages.append(statusAndLocationBarsPage);
 
     topLayout->addWidget(tabWidget, 0, {});

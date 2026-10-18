@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "panelsettingspage.h"
+#include "dolphin_folderspanelsettings.h"
 #include "dolphin_informationpanelsettings.h"
 #include "global.h"
 #include "kformat.h"
@@ -17,14 +18,14 @@
 #include <QRadioButton>
 #include <QSpacerItem>
 
-PanelSettingsPage::PanelSettingsPage(QWidget *parent)
+PanelSettingsPage::PanelSettingsPage(QWidget* parent)
     : SettingsPageBase(parent)
     , m_showPreview(nullptr)
     , m_autoPlayMedia(nullptr)
     , m_showHovered(nullptr)
     , m_dateFormatLong(nullptr)
     , m_dateFormatShort(nullptr)
-
+    , m_limitFoldersPanelToHome(nullptr)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->setVerticalSizeConstraint(QLayout::SetFixedSize);
@@ -54,6 +55,11 @@ PanelSettingsPage::PanelSettingsPage(QWidget *parent)
     topLayout->addRow(QString(), m_dateFormatLong);
     topLayout->addRow(QString(), m_dateFormatShort);
 
+    topLayout->addItem(new QSpacerItem(0, Dolphin::VERTICAL_SPACER_HEIGHT, QSizePolicy::Fixed, QSizePolicy::Fixed));
+
+    m_limitFoldersPanelToHome = new QCheckBox(i18nc("@option:check", "Limit to home directory when inside it"), this);
+    topLayout->addRow(i18nc("@label:checkbox", "Folders Panel:"), m_limitFoldersPanelToHome);
+
     QLabel *contextMenuHint =
         new QLabel(i18nc("@info", "Panel settings are also available through their context menu. Open it by pressing the right mouse button on a panel."),
                    this);
@@ -69,6 +75,7 @@ PanelSettingsPage::PanelSettingsPage(QWidget *parent)
     connect(m_showHovered, &QCheckBox::toggled, this, &PanelSettingsPage::changed);
     connect(m_dateFormatLong, &QRadioButton::toggled, this, &PanelSettingsPage::changed);
     connect(m_dateFormatShort, &QRadioButton::toggled, this, &PanelSettingsPage::changed);
+    connect(m_limitFoldersPanelToHome, &QCheckBox::toggled, this, &PanelSettingsPage::changed);
 }
 
 PanelSettingsPage::~PanelSettingsPage()
@@ -83,13 +90,20 @@ void PanelSettingsPage::applySettings()
     settings->setShowHovered(m_showHovered->isChecked());
     settings->setDateFormat(m_dateFormatShort->isChecked());
     settings->save();
+
+    FoldersPanelSettings* foldersPanelSettings = FoldersPanelSettings::self();
+    foldersPanelSettings->setLimitFoldersPanelToHome(m_limitFoldersPanelToHome->isChecked());
+    foldersPanelSettings->save();
 }
 
 void PanelSettingsPage::restoreDefaults()
 {
     InformationPanelSettings *settings = InformationPanelSettings::self();
     settings->useDefaults(true);
+    FoldersPanelSettings* foldersPanelSettings = FoldersPanelSettings::self();
+    foldersPanelSettings->useDefaults(true);
     loadSettings();
+    foldersPanelSettings->useDefaults(false);
     settings->useDefaults(false);
 }
 
@@ -101,6 +115,7 @@ void PanelSettingsPage::loadSettings()
     m_showHovered->setChecked(InformationPanelSettings::showHovered());
     m_dateFormatLong->setChecked(!InformationPanelSettings::dateFormat());
     m_dateFormatShort->setChecked(InformationPanelSettings::dateFormat());
+    m_limitFoldersPanelToHome->setChecked(FoldersPanelSettings::limitFoldersPanelToHome());
 }
 
 void PanelSettingsPage::showPreviewToggled()
