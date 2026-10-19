@@ -176,10 +176,19 @@ void MediaWidget::setUrl(const QUrl &url, MediaKind kind)
 
 void MediaWidget::setAutoPlay(bool autoPlay)
 {
+    if (m_autoPlay == autoPlay) {
+        // Applying other settings must not restart media that was paused or has ended.
+        return;
+    }
     m_autoPlay = autoPlay;
     if (!m_url.isEmpty() && (m_player == nullptr || m_player->playbackState() != QMediaPlayer::PlayingState) && m_autoPlay && isVisible()) {
         play();
     }
+}
+
+bool MediaWidget::autoPlay() const
+{
+    return m_autoPlay;
 }
 
 QUrl MediaWidget::url() const
