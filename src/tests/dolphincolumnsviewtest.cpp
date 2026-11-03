@@ -101,6 +101,7 @@ private Q_SLOTS:
     void testIconSizeFollowsSettings();
     void testZoomingLeavesTheOtherViewModesAlone();
     void testRenameRefitsColumnWhenAdjustingToContent();
+    void testFilesAddedAtOnceWidenTheColumn();
     void testNoJumpWhenSiblingSelectionReplacesWideColumn();
     void testAColumnKeepsItsWidthWhenItIsEntered();
     void testAFittedColumnDoesNotTakeTheWidthOfAClosedOne();
@@ -819,6 +820,20 @@ void DolphinColumnsViewTest::testRenameRefitsColumnWhenAdjustingToContent()
     QVERIFY(QFile::rename(dir + QStringLiteral("/single-file.txt"), dir + QLatin1Char('/') + longName));
 
     QTRY_VERIFY_WITH_TIMEOUT(splitter->sizes().at(0) > widthBefore, 5000);
+}
+
+void DolphinColumnsViewTest::testFilesAddedAtOnceWidenTheColumn()
+{
+    // Files added at once can be listed in several places. The long name comes after the short ones
+    // that are inserted before it, and the column still takes its width.
+    auto* pane = m_view->columnAt(0);
+    const int widthBefore = pane->calculateOptimalWidth();
+
+    const QString longName = QStringLiteral("zz-") + QString(80, QLatin1Char('x')) + QStringLiteral(".txt");
+    m_testDir->createFiles({QStringLiteral("aa-1.txt"), QStringLiteral("aa-2.txt"), QStringLiteral("aa-3.txt"), longName});
+
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(pane, longName) >= 0, 10000);
+    QVERIFY(pane->calculateOptimalWidth() > widthBefore);
 }
 
 void DolphinColumnsViewTest::testShownHiddenFileWidensColumn()
