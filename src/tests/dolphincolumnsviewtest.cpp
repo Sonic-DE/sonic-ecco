@@ -101,6 +101,7 @@ private Q_SLOTS:
     void testRenameRefitsColumnWhenAdjustingToContent();
     void testNoJumpWhenSiblingSelectionReplacesWideColumn();
     void testAColumnKeepsItsWidthWhenItIsEntered();
+    void testAFittedColumnDoesNotTakeTheWidthOfAClosedOne();
     void testShownHiddenFileWidensColumn();
     void testTheBaseModelDoesNotListTheFolder();
     void testColumnIsNeverWiderThanTheViewport();
@@ -917,6 +918,38 @@ void DolphinColumnsViewTest::testAColumnKeepsItsWidthWhenItIsEntered()
     QCOMPARE(m_view->activeColumnIndex(), 1);
     QTest::qWait(200); // UNAVOIDABLE: see above
     QCOMPARE(m_view->m_splitter->sizes().at(1), wideWidth);
+}
+
+void DolphinColumnsViewTest::testAFittedColumnDoesNotTakeTheWidthOfAClosedOne()
+{
+    // A column that replaces a wide one starts at its width. Once the user fits the columns, the
+    // next layout keeps the narrower width and doesn't bring back the one of the closed column.
+    auto* settings = ColumnsModeSettings::self();
+    settings->setDynamicColumnWidth(true);
+    settings->setMinColumnWidth(10);
+    settings->setMaxVisibleColumns(1);
+    m_testDir->createFile(QStringLiteral("wide-names/") + QString(120, QLatin1Char('w')) + QStringLiteral(".txt"));
+    m_testDir->createFile(QStringLiteral("short-names/s.txt"));
+
+    activateColumn(0);
+    auto* rootPane = m_view->columnAt(0);
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(rootPane, QStringLiteral("wide-names")) >= 0 && indexOfName(rootPane, QStringLiteral("short-names")) >= 0, 10000);
+
+    selectItemInColumn(0, QStringLiteral("wide-names"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(1) > 200, 5000);
+    const int wideWidth = m_view->m_splitter->sizes().at(1);
+
+    selectItemInColumn(0, QStringLiteral("short-names"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnAt(1)->dirUrl(), urlOf(QStringLiteral("short-names")), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->columnAt(1)->model()->count() > 0, 5000);
+    QCOMPARE(m_view->m_splitter->sizes().at(1), wideWidth);
+
+    m_view->autoAdjustColumns();
+    const int fittedWidth = m_view->m_splitter->sizes().at(1);
+    QVERIFY(fittedWidth < wideWidth);
+    m_view->recalculateColumnWidths();
+    QCOMPARE(m_view->m_splitter->sizes().at(1), fittedWidth);
 }
 
 void DolphinColumnsViewTest::testSelectionMatchesActiveColumn()
@@ -2692,8 +2725,9 @@ void DolphinColumnsViewTest::testOpeningAColumnLeavesTheOnesBeforeItAlone()
     m_testDir->createDir("alpha/alpha-child/deep");
     m_testDir->createFile("alpha/alpha-child/deep/deep-file.txt");
 
-    // Narrow enough that the columns overflow it, so the splitter is held at the width they take.
-    m_view->resize(420, 400);
+    // Narrow enough that the columns overflow it, so the splitter is held at the width they take. The
+    // room beside two columns is wider than a scrollbar of any style, or the second one would take it.
+    m_view->resize(460, 400);
     QTRY_VERIFY_WITH_TIMEOUT(m_view->m_scrollArea->viewport()->width() > 0, 5000);
 
     m_view->openChild(0, urlOf(QStringLiteral("alpha")));
