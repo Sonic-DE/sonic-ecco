@@ -274,6 +274,11 @@ int DolphinColumnPane::calculateOptimalWidth() const
     return static_cast<int>(std::ceil(maxWidth)) + sidePadding + chrome;
 }
 
+bool DolphinColumnPane::isLoading() const
+{
+    return m_loadingState == LoadingState::Loading;
+}
+
 void DolphinColumnPane::setZoomLevel(int level)
 {
     m_view->setZoomLevel(level);
