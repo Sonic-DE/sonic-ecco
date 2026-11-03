@@ -83,6 +83,7 @@ private Q_SLOTS:
     void testNavigatingIntoAColumnsFolderSwapsTheView();
     void testBrowsingOutOfAColumnsFolderSwitchesToItsMode();
     void testAFolderOpenedAsAColumnKeepsTheColumnsView();
+    void testBackKeepsTheCommonStyleChosenSince();
     void testEachViewModeKeepsItsOwnZoomLevel();
     void testOnlyAnExternalUrlChangeClosesColumns();
     void testGoingUpInColumnsStaysUp();
@@ -746,6 +747,35 @@ void DolphinViewContainerTest::testAFolderOpenedAsAColumnKeepsTheColumnsView()
     QTRY_COMPARE(m_container->url().adjusted(QUrl::StripTrailingSlash), iconsChildUrl.adjusted(QUrl::StripTrailingSlash));
     QCOMPARE(m_container->view(), columns);
     QCOMPARE(ViewProperties(iconsChildUrl).viewMode(), DolphinView::IconsView);
+}
+
+void DolphinViewContainerTest::testBackKeepsTheCommonStyleChosenSince()
+{
+    // With one display style for all folders, the style that the user chose last applies everywhere.
+    // Back to a folder that was shown in columns before that doesn't bring the columns back.
+    GeneralSettings::setGlobalViewProps(true);
+    auto restore = qScopeGuard([]() {
+        GeneralSettings::setGlobalViewProps(false);
+    });
+    m_testDir->createDir("a/b");
+    const QUrl aUrl = QUrl::fromLocalFile(m_testDir->path() + QStringLiteral("/a"));
+    const QUrl bUrl = QUrl::fromLocalFile(m_testDir->path() + QStringLiteral("/a/b"));
+    waitForItemListed(bUrl);
+
+    m_container->setViewMode(DolphinView::ColumnsView);
+    waitForViewReady();
+    m_container->setUrl(aUrl);
+    QTRY_COMPARE_WITH_TIMEOUT(m_container->url().adjusted(QUrl::StripTrailingSlash), aUrl, 5000);
+    m_container->setUrl(bUrl);
+    QTRY_COMPARE_WITH_TIMEOUT(m_container->url().adjusted(QUrl::StripTrailingSlash), bUrl, 5000);
+
+    m_container->setViewMode(DolphinView::DetailsView);
+    QVERIFY(!qobject_cast<DolphinColumnsView*>(m_container->view()));
+
+    m_container->urlNavigatorInternalWithHistory()->goBack();
+    QTRY_COMPARE_WITH_TIMEOUT(m_container->url().adjusted(QUrl::StripTrailingSlash), aUrl, 5000);
+    QVERIFY(!qobject_cast<DolphinColumnsView*>(m_container->view()));
+    QCOMPARE(m_container->view()->viewMode(), DolphinView::DetailsView);
 }
 
 void DolphinViewContainerTest::testEachViewModeKeepsItsOwnZoomLevel()
