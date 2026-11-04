@@ -292,9 +292,10 @@ private:
     KActionCollection *m_actionCollection;
     DolphinView *m_currentView;
 
-    QHash<QByteArray, KToggleAction *> m_sortByActions;
-    QHash<QByteArray, KToggleAction *> m_visibleRoles;
-    QHash<QByteArray, KToggleAction *> m_groupByActions;
+    // A role can appear in multiple submenus
+    QMultiHash<QByteArray, KToggleAction*> m_sortByActions;
+    QMultiHash<QByteArray, KToggleAction*> m_visibleRoles;
+    QMultiHash<QByteArray, KToggleAction*> m_groupByActions;
 };
 
 #endif /* DOLPHINVIEWACTIONHANDLER_H */

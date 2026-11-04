@@ -688,11 +688,7 @@ void DolphinViewActionHandler::slotVisibleRolesChanged(const QList<QByteArray> &
     Q_UNUSED(previous)
 
     const auto checkedRoles = QSet<QByteArray>(current.constBegin(), current.constEnd());
-    QHashIterator<QByteArray, KToggleAction *> it(m_visibleRoles);
-    while (it.hasNext()) {
-        it.next();
-        const QByteArray &role = it.key();
-        KToggleAction *action = it.value();
+    for (const auto& [role, action] : m_visibleRoles.asKeyValueRange()) {
         action->setChecked(checkedRoles.contains(role));
     }
 }
@@ -799,11 +795,10 @@ KToggleAction *DolphinViewActionHandler::detailsModeAction()
 
 void DolphinViewActionHandler::slotSortRoleChanged(const QByteArray &role)
 {
-    KToggleAction *action = m_sortByActions.value(role);
-    if (action) {
-        action->setChecked(true);
+    for (const auto& [key, action] : m_sortByActions.asKeyValueRange()) {
+        action->setChecked(key == role);
 
-        if (!action->icon().isNull()) {
+        if (key == role && !action->icon().isNull()) {
             QAction *sortByMenu = m_actionCollection->action(QStringLiteral("sort"));
             sortByMenu->setIcon(action->icon());
         }
