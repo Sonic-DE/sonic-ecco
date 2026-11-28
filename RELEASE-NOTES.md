@@ -10,11 +10,11 @@ Sonic Ecco is SonicDE's file manager, letting you browse, organize and manage fi
 
 ## 26.08.2 (2026-10-20)
 
-- Behind the scenes: version update.
+No SonicDE-specific changes in this release; it brings the package up to date with upstream.
 
 ## 26.08.0 (2026-09-12)
 
-- Behind the scenes: version update.
+No SonicDE-specific changes in this release; it brings the package up to date with upstream.
 
 ## 26.04.3.2 (2026-08-04)
 
