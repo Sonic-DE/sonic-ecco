@@ -31,6 +31,7 @@
 #include <KFileItem>
 #include <KProtocolManager>
 #include <KStandardAction>
+#include <KToolBar>
 
 #include <QAccessible>
 #include <QApplication>
@@ -1315,6 +1316,9 @@ void DolphinMainWindowTest::testOpenFiles()
 void DolphinMainWindowTest::testAccessibilityTree()
 {
     m_mainWindow->openDirectories({QUrl::fromLocalFile(QDir::homePath())}, false);
+    // Buttons that don't fit move into the toolbar's overflow menu and leave the Tab chain, so give the
+    // whole main toolbar room whatever the size of the (offscreen) screen.
+    m_mainWindow->resize(qMax(m_mainWindow->width(), m_mainWindow->toolBar()->sizeHint().width()), m_mainWindow->height());
     m_mainWindow->show();
 #ifdef Q_OS_WIN
     if (!QTest::qWaitForWindowExposed(m_mainWindow.data())) {
@@ -1376,8 +1380,15 @@ void DolphinMainWindowTest::testAccessibilityTree()
             QAccessibleInterface *accessibleInterface = QAccessible::queryAccessibleInterface(currentlyFocusedObject);
             // The accessibleInterfaces of focused objects might themselves have children.
             // We go down that hierarchy as far as possible and then test the ancestor tree from there.
+            // A tool button's menu is a window of its own whose accessible parent is the application,
+            // so the walk down stops above any child that is a window.
             while (accessibleInterface->childCount() > 0) {
-                accessibleInterface = accessibleInterface->child(0);
+                QAccessibleInterface* child = accessibleInterface->child(0);
+                const auto* childWidget = qobject_cast<const QWidget*>(child->object());
+                if (childWidget && childWidget->isWindow()) {
+                    break;
+                }
+                accessibleInterface = child;
             }
             while (accessibleInterface != accessibleInterfaceOfMainWindow) {
                 QVERIFY2(accessibleInterface,
