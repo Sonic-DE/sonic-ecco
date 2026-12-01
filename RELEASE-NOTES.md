@@ -8,7 +8,7 @@ Sonic Ecco is SonicDE's file manager, letting you browse, organize and manage fi
 - The information panel and the details shown when hovering over items read each file's details directly, without file indexing. Ratings, tags and comments are still edited in the panel.
 - Columns such as image size, duration, artist or rating fill in for every folder, without file indexing.
 - The handbook describes searching without file indexing, in English and in all 15 languages it is translated into.
-- Behind the scenes: the automated builds and the Flatpak no longer pull in the file indexer, and the search bar's leftover file-indexer filters are gone.
+- Behind the scenes: the automated builds and the Flatpak no longer pull in the file indexer, the search bar's leftover file-indexer filters are gone, and the build no longer warns when the software installer integration is missing.
 
 ## 26.08.3 (2026-11-10)
 
