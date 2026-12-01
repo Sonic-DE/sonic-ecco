@@ -122,37 +122,18 @@ if(PackageKitQt6_FOUND)
     set(HAVE_PACKAGEKIT TRUE)
 endif()
 
-find_package(KF6FileMetaData ${KF6_MIN_VERSION})
+find_package(KF6FileMetaData ${KF6_MIN_VERSION} REQUIRED)
 set_package_properties(KF6FileMetaData PROPERTIES
                        URL "https://projects.kde.org/kfilemetadata"
                        TYPE REQUIRED
-                       PURPOSE "For accessing file metadata labels and filesystem metadata"
+                       PURPOSE "For file metadata in the views, the information panel and tooltips"
                       )
 
-find_package(KF6Baloo ${KF6_MIN_VERSION})
-set_package_properties(KF6Baloo PROPERTIES DESCRIPTION "Baloo Core libraries"
-                       URL "https://www.kde.org"
-                       TYPE OPTIONAL
-                       PURPOSE "For adding desktop-wide search and tagging support to dolphin"
-                      )
-
-find_package(KF6BalooWidgets ${RELEASE_SERVICE_VERSION})
-set_package_properties(KF6BalooWidgets PROPERTIES DESCRIPTION "Baloos Widgets"
-                       URL "https://www.kde.org"
-                       TYPE OPTIONAL
-                      )
-
-if (KF6Baloo_FOUND AND KF6BalooWidgets_FOUND)
-    message(STATUS "Baloo packages are found")
-    set(HAVE_BALOO TRUE)
-
-    find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
-        Multimedia
-        MultimediaWidgets
-    )
-else ()
-    message(WARNING "Baloo packages not found. They are needed for the metadata features of Dolphin (including the information panel).")
-endif()
+# The information panel plays audio and video previews.
+find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
+    Multimedia
+    MultimediaWidgets
+)
 
 # TODO: drop HAVE_TERMINAL once we are sure the terminal panel works on Windows too.
 if(WIN32)

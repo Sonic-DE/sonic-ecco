@@ -8,7 +8,7 @@
 
 #include "dolphinfilemetadatawidget.h"
 
-#include <Baloo/FileMetaDataWidget>
+#include "views/metadata/metadatawidget.h"
 #include <KColorScheme>
 #include <KSeparator>
 #include <KStringHandler>
@@ -44,9 +44,9 @@ DolphinFileMetaDataWidget::DolphinFileMetaDataWidget(QWidget *parent)
     m_name->setMaximumWidth(fontMetrics.averageCharWidth() * 40);
 
     // Create widget for the meta data
-    m_fileMetaDataWidget = new Baloo::FileMetaDataWidget(this);
-    connect(m_fileMetaDataWidget, &Baloo::FileMetaDataWidget::metaDataRequestFinished, this, &DolphinFileMetaDataWidget::metaDataRequestFinished);
-    connect(m_fileMetaDataWidget, &Baloo::FileMetaDataWidget::urlActivated, this, &DolphinFileMetaDataWidget::urlActivated);
+    m_fileMetaDataWidget = new MetaDataWidget(this);
+    connect(m_fileMetaDataWidget, &MetaDataWidget::metaDataRequestFinished, this, &DolphinFileMetaDataWidget::metaDataRequestFinished);
+    connect(m_fileMetaDataWidget, &MetaDataWidget::urlActivated, this, &DolphinFileMetaDataWidget::urlActivated);
     m_fileMetaDataWidget->setForegroundRole(QPalette::ToolTipText);
     m_fileMetaDataWidget->setReadOnly(true);
 

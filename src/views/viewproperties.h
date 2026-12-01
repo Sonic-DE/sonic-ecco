@@ -168,7 +168,7 @@ private:
 
     /**
      * @return A hash-value for an URL that can be used as directory name.
-     *         Is used to be able to remember view-properties for long baloo-URLs.
+     *         Is used to be able to remember view-properties for long search URLs.
      */
     static QString directoryHashForUrl(const QUrl &url);
 

@@ -274,21 +274,7 @@
 ><guilabel
 >Lugares</guilabel
 ></link
->, que proporciona acceso rápido a lugares etiquetados con marcadores y a discos u otros medios. </para>
-<para
->Si la búsqueda de escritorio y la indexación de archivos están activadas en el módulo <guilabel
->Búsqueda de escritorio</guilabel
-> en las &systemsettings;, el panel proporciona elementos <guilabel
->Recientes </guilabel
-> y permite buscar <guilabel
->Documentos</guilabel
->, <guilabel
->Imágenes</guilabel
->, <guilabel
->Archivos de audio</guilabel
-> y <guilabel
->Vídeo</guilabel
->. </para
+>, que proporciona acceso rápido a lugares etiquetados con marcadores y a discos u otros medios. </para
 ></listitem>
 
 <listitem
@@ -909,13 +895,12 @@ has all features from dolphin ?-->
 >Direcciones</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >El panel <guilabel
 >Lugares</guilabel
 > se encuentra de manera predeterminada a la izquierda de la ventana. El panel <guilabel
 >Lugares</guilabel
-> muestra todas las ubicaciones que haya guardado como marcador. También muestra todos los discos o medios conectados al equipo y los elementos a los que se ha accedido recientemente. Además, permite buscar un tipo de archivos en particular. El orden de dichas entradas se puede cambiar arrastrando y soltando. </para>
+> muestra todas las ubicaciones que haya guardado como marcador. También muestra todos los discos o medios conectados al equipo, así como sus archivos y ubicaciones recientes. El orden de dichas entradas se puede cambiar arrastrando y soltando. </para>
 
 <para
 >La manera más sencilla de añadir una carpeta en el panel <guilabel
@@ -1028,8 +1013,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Encontrar archivos y buscar en archivos</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin; puede buscar archivos y contenido dentro de los archivos. Si se pulsa <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1043,92 +1026,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, se abrirá la barra <guilabel
 >Buscar</guilabel
-> ya configurada para buscar archivos en la carpeta actual y en cualquier subcarpeta que contenga. Al empezar a escribir en el campo de entrada, la búsqueda empezará inmediatamente. <screenshot>
-<screeninfo
->Buscar archivos y contenido en los archivos</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Buscar archivos y contenido en los archivos</phrase>
-</textobject>
-<caption
-><para
->&dolphin; busca archivos y contenido dentro de los archivos.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> ya configurada para buscar archivos en la carpeta actual y en cualquier subcarpeta que contenga. Al empezar a escribir en el campo de entrada, la búsqueda empezará inmediatamente. </para>
 <para
->La búsqueda no es sensible a las mayúsculas y las minúsculas y no es necesario usar comodines (<userinput
->*ejemplo*</userinput
-> y <userinput
->ejemplo</userinput
-> son equivalentes), pero se pueden usar comodines dentro del término de búsqueda. <userinput
+>La búsqueda no distingue mayúsculas de minúsculas y encuentra el texto en cualquier parte del nombre. El texto se interpreta como una expresión regular: <userinput
+>.</userinput
+> corresponde a cualquier carácter, y <userinput
 >*</userinput
-> corresponderá a uno o más caracteres y <userinput
+> y <userinput
 >?</userinput
-> a un único carácter.</para>
+> repiten el carácter anterior.</para>
 <para
->Esta característica se puede usar si se están ejecutando los servicios Baloo. Sin dichos servicios, se lanza un KIOSlave para proporcionar los resultados de búsqueda.</para>
-<para
->La opción de <guilabel
->En todo</guilabel
-> con los servicios Baloo activados realiza la búsqueda en todas las carpetas indexadas, sin dichos servicios, esta opción comienza la búsqueda desde la carpeta <replaceable
->Carpeta personal</replaceable
-> del usuario.</para>
-<screenshot>
-<screeninfo
->Buscar con más opciones</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Buscar con más opciones</phrase>
-</textobject>
-<caption
-><para
->Búsqueda en &dolphin; con más opciones.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Use el botón <guilabel
->Más opciones</guilabel
-> para ampliar la barra de <guilabel
->Búsqueda</guilabel
->. Esto proporciona al usuario una forma muy cómoda de reducir el número de resultados de la búsqueda.</para>
-<para
->Para iniciar una búsqueda, seleccione uno o más tipos de archivo (<guilabel
->Documentos</guilabel
->, <guilabel
->Audio</guilabel
->, <guilabel
->Vídeo</guilabel
->, <guilabel
->Imágenes</guilabel
->), un periodo de tiempo, una puntuación y una etiqueta, si ha definido alguna usando <userinput
->tag:<replaceable
->etiqueta</replaceable
-></userinput
-> en el cuadro de entrada.</para>
- 
- <para
->Se puede borrar la selección usando el botón <guibutton
->Borrar la selección</guibutton
->.</para>
-
-<para
->De manera alternativa, se pueden usar las opciones del panel <guilabel
->Lugares</guilabel
-> junto con la barra de <guilabel
->Filtro</guilabel
-> para buscar archivos usando Baloo o limitar la búsqueda a los archivos que coincidan con la expresión del filtro.</para>
+><guilabel
+>Aquí</guilabel
+> limita la búsqueda a la carpeta actual y a sus subcarpetas, y <guilabel
+>En todas partes</guilabel
+> busca en todas las carpetas desde la raíz. El botón <guilabel
+>Filtrar</guilabel
+> elige si se buscará en los <guilabel
+>Nombres de archivos</guilabel
+> o en el <guilabel
+>Contenido de los archivos</guilabel
+>. &dolphin; busca directamente en las carpetas, por lo que no necesita ningún índice.</para>
 
 <para
 >Usar el icon «Guardar» para guardar una búsqueda en la sección <guilabel
@@ -1138,9 +1056,11 @@ context menu Icon Size? No different entries ?-->
 > para acceder a ella con facilidad en el futuro. </para>
 
 <para
->Use la lista desplegable <guilabel
->Más herramientas de búsqueda</guilabel
-> para seleccionar otras herramientas distintas a Baloo. </para>
+>Para búsquedas más avanzadas, el menú <guilabel
+>Filtrar</guilabel
+> abre <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

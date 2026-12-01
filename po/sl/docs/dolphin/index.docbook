@@ -260,21 +260,7 @@
 ><guilabel
 >K</guilabel
 ></link
->, ki omogoča hiter dostop do označenih lokacij in diskov ali drugih medijev. </para>
-<para
->Če sta iskanje po namizju in indeksiranje datotek omogočena v modulu <guilabel
->Iskanje po namizju</guilabel
-> v &systemsettings; pult ponuja <guilabel
->Nedavne</guilabel
-> elemente in omogoča iskanje <guilabel
->Dokumentov</guilabel
->, <guilabel
->Slik</guilabel
->, <guilabel
->Zvočnih datotek</guilabel
-> in <guilabel
->Videoposnetkov </guilabel
->. </para
+>, ki omogoča hiter dostop do označenih lokacij in diskov ali drugih medijev. </para
 ></listitem>
 
 <listitem
@@ -915,13 +901,12 @@ has all features from dolphin ?-->
 >Mesta</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Pult <guilabel
 >Mesta</guilabel
 > je privzeto nameščen na levi strani okna. Na plošči <guilabel
 >Mesta</guilabel
-> so prikazana vsa mesta, ki ste jih označili z zaznamki. Prikazuje tudi vse diske ali medije, ki so priključeni na računalnik, nedavno dostopane elemente in omogoča iskanje določenih vrst datotek. Vrstni red teh vnosov lahko spremenite z vlečenjem in spuščanjem. </para>
+> so prikazana vsa mesta, ki ste jih označili z zaznamki. Prikazuje tudi vse diske ali medije, ki so priključeni na računalnik, ter vaše nedavne datoteke in mesta. Vrstni red teh vnosov lahko spremenite z vlečenjem in spuščanjem. </para>
 
 <para
 >Najlažji način dodajanja mape na pult <guilabel
@@ -1038,8 +1023,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Iskanje datotek in iskanje v datotekah</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin; lahko išče datoteke in vsebino v njih. Če pritisnete <keycombo action="simul"
 > &Ctrl;<keycap
@@ -1053,92 +1036,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, se odpre vrstica <guilabel
 >Išči</guilabel
->, že nastavljena za iskanje datotek znotraj trenutne mape in vseh podmape. Začnite tipkati v vnosno polje za iskanje in iskanje se bo takoj začelo. <screenshot>
-<screeninfo
->Iskanje datotek in vsebine v datotekah</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Iskanje datotek in vsebine v datotekah</phrase>
-</textobject>
-<caption
-><para
->&dolphin; iskanje datotek in vsebine v datotekah.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+>, že nastavljena za iskanje datotek znotraj trenutne mape in vseh podmape. Začnite tipkati v vnosno polje za iskanje in iskanje se bo takoj začelo. </para>
 <para
->Iskanje ne upošteva velikih in malih črk in ne zahteva okoliških nadomestnih znakov (<userinput
->*foo*</userinput
-> in <userinput
->foo</userinput
-> sta enakovredna), lahko pa uporabite nadomestne znake znotraj iskalne besede. <userinput
+>Iskanje ne upošteva velikih in malih črk in najde besedilo kjer koli v imenu. Besedilo se bere kot regularni izraz: <userinput
+>.</userinput
+> ustreza kateremu koli znaku, <userinput
 >*</userinput
-> bo ustrezal nič ali več znakom, <userinput
+> in <userinput
 >?</userinput
-> pa samo enemu znaku.</para>
+> pa ponovita znak pred njima.</para>
 <para
->To funkcijo lahko uporabljate z delujočimi storitvami Baloo; brez teh storitev se za zagotavljanje rezultatov iskanja zažene KIOSlave.</para>
-<para
->Možnost iz <guilabel
+><guilabel
+>Tukaj</guilabel
+> omeji iskanje na trenutno mapo in njene podmape, <guilabel
 >Povsod</guilabel
-> z aktiviranimi storitvami Baloo išče v vseh indeksiranih mapah, brez storitve Baloo pa ta možnost začne iskanje v uporabnikovi mapi <replaceable
->Dom</replaceable
->.</para>
-<screenshot>
-<screeninfo
->Iskanje z več možnostmi</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Iskanje z več možnostmi</phrase>
-</textobject>
-<caption
-><para
->&dolphin; iskanje z več možnostmi.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Z gumbom <guilabel
->Več možnosti</guilabel
-> razširite vrstico <guilabel
->Išči</guilabel
->. Tako lahko uporabnik zelo udobno zmanjša število rezultatov iskanja.</para>
-<para
->Za začetek iskanja izberite eno ali več vrst datotek (<guilabel
->Dokumenti</guilabel
->, <guilabel
->Zvok</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Slike</guilabel
->), časovno obdobje, oceno in oznako, če ste jo določili prek <userinput
->oznaka:<replaceable
->foo</replaceable
-></userinput
-> v vnosnem polju.</para>
- 
- <para
->Izbris izbire je mogoče izčistiti z gumbom <guibutton
->Počisti izbrano</guibutton
->.</para>
-
-<para
->Te možnosti lahko uporabite tudi na pultu <guilabel
->Mesta</guilabel
-> skupaj z vrstico <guilabel
+> pa išče po vseh mapah od korenske naprej. Z gumbom <guilabel
 >Filter</guilabel
-> za iskanje datotek z uporabo programa Baloo ali omejitev iskanja na datoteke, ki ustrezajo izrazu filtra.</para>
+> izberete, ali naj se išče po poljih <guilabel
+>Imena datoteke</guilabel
+> ali <guilabel
+>Vsebina datoteke</guilabel
+>. &dolphin; išče neposredno po mapah, zato indeks ni potreben.</para>
 
 <para
 >Z ikono Shrani shranite iskanje v razdelek <guilabel
@@ -1148,9 +1066,11 @@ context menu Icon Size? No different entries ?-->
 >, da do njega v prihodnosti hitro dostopate. </para>
 
 <para
->S spustnim seznamom <guilabel
->Več orodij za iskanje</guilabel
-> lahko poleg orodja Baloo izberete tudi druga orodja za iskanje. </para>
+>Za naprednejše iskanje meni <guilabel
+>Filter</guilabel
+> odpre <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

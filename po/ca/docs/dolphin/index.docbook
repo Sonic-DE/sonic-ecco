@@ -246,21 +246,7 @@
 >plafó <guilabel
 >Llocs</guilabel
 ></link
->, proporciona un ràpid accés a les ubicacions preferides i discs o altres suports. </para>
-<para
->Si la cerca d'escriptori i la indexació de fitxers estan habilitades al mòdul <guilabel
->Cerca a l'escriptori</guilabel
-> en &systemsettings;, el plafó proporcionarà els elements <guilabel
->Recents</guilabel
-> i permetrà cercar per <guilabel
->Documents</guilabel
->, <guilabel
->Imatges</guilabel
->, <guilabel
->Fitxers d'àudio</guilabel
-> i <guilabel
->Vídeo</guilabel
->. </para
+>, proporciona un ràpid accés a les ubicacions preferides i discs o altres suports. </para
 ></listitem>
 
 <listitem
@@ -877,13 +863,12 @@ has all features from dolphin ?-->
 >Llocs</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >El plafó <guilabel
 >Llocs</guilabel
 > es troba a l'esquerra de la finestra predeterminada. El plafó <guilabel
 >Llocs</guilabel
-> mostra les ubicacions que heu marcat. També mostra qualsevol disc o suport connectat a l'ordinador, els elements utilitzats recentment i permet cercar certs tipus de fitxers. L'ordre d'aquestes entrades es pot canviar arrossegant i deixant anar. </para>
+> mostra les ubicacions que heu marcat. També mostra qualsevol disc o suport connectat a l'ordinador, i els fitxers i les ubicacions recents. L'ordre d'aquestes entrades es pot canviar arrossegant i deixant anar. </para>
 
 <para
 >La manera més fàcil d'afegir una carpeta al plafó <guilabel
@@ -996,8 +981,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Trobar fitxers i cercar en els fitxers</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >El &dolphin; és capaç de cercar fitxers i en el seu contingut. Si premeu <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1011,92 +994,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, s'obrirà la barra <guilabel
 >Cerca</guilabel
-> ja configurada per a cercar fitxers dintre de la carpeta i qualsevol subcarpeta actual. Comenceu a escriure al quadre d'entrada i s'iniciarà la cerca immediatament. <screenshot>
-<screeninfo
->Cerca fitxers i en els fitxers</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Cerca fitxers i en els fitxers</phrase>
-</textobject>
-<caption
-><para
->El &dolphin; cerca fitxers i en els fitxers.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> ja configurada per a cercar fitxers dintre de la carpeta i qualsevol subcarpeta actual. Comenceu a escriure al quadre d'entrada i s'iniciarà la cerca immediatament. </para>
 <para
->La cerca no distingeix majúscules i minúscules, i no requereix comodins (<userinput
->*foo*</userinput
-> i <userinput
->foo</userinput
-> són equivalents), però es poden utilitzar comodins dins el terme de cerca. «<userinput
+>La cerca no distingeix majúscules i minúscules i troba el text en qualsevol lloc del nom. El text es llegeix com una expressió regular: <userinput
+>.</userinput
+> coincideix amb qualsevol caràcter, i <userinput
 >*</userinput
->» coincidirà amb zero o més caràcters, «<userinput
+> i <userinput
 >?</userinput
->» només coincidirà amb un únic caràcter.</para>
+> repeteixen el caràcter anterior.</para>
 <para
->Aquesta característica es pot utilitzar amb el funcionament dels serveis del Baloo, sense aquests serveis, es llançarà un KIOSlave per a proporcionar els resultats de la cerca.</para>
-<para
->L'opció d'activar <guilabel
->Pertot arreu</guilabel
-> amb els serveis de cerca del Baloo en totes les carpetes indexades, sense el Baloo, aquesta opció iniciarà la cerca des de la carpeta <replaceable
->Inici</replaceable
-> de l'usuari.</para>
-<screenshot>
-<screeninfo
->Cercant amb Més opcions</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Cercant amb Més opcions</phrase>
-</textobject>
-<caption
-><para
->El &dolphin; cercant amb Més opcions.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Utilitzeu el botó <guilabel
->Més opcions</guilabel
-> per a estendre la barra de <guilabel
->Cerca</guilabel
->. Proporciona una manera molt còmoda per a l'usuari per a reduir el nombre de resultats de la cerca.</para>
-<para
->Per a iniciar una cerca, seleccioneu un o més tipus de fitxer (<guilabel
->Documents</guilabel
->, <guilabel
->Àudio</guilabel
->, <guilabel
->Vídeo</guilabel
->, <guilabel
->Imatges</guilabel
->), un període de temps, puntuació i etiqueta (si heu definit alguna <userinput
->tag:<replaceable
->foo</replaceable
-></userinput
-> al quadre d'entrada.</para>
- 
- <para
->És possible netejar la selecció mitjançant el botó <guibutton
->Neteja la selecció</guibutton
->.</para>
-
-<para
->De manera alternativa, podeu utilitzar aquestes opcions al plafó <guilabel
->Llocs</guilabel
-> juntament amb la barra de <guilabel
+><guilabel
+>Aquí</guilabel
+> limita la cerca a la carpeta actual i les seves subcarpetes, i <guilabel
+>A tot arreu</guilabel
+> cerca a totes les carpetes des de l'arrel. El botó <guilabel
 >Filtre</guilabel
-> per a cercar fitxers utilitzant el Baloo o limitar la cerca als fitxers que coincideixin amb l'expressió de filtratge.</para>
+> tria si s'ha de cercar en els <guilabel
+>Noms de fitxers</guilabel
+> o en el <guilabel
+>Contingut del fitxer</guilabel
+>. El &dolphin; cerca directament a les carpetes, de manera que no cal cap índex.</para>
 
 <para
 >Utilitzeu la icona Desa per a desar una cerca a la secció <guilabel
@@ -1106,9 +1024,11 @@ context menu Icon Size? No different entries ?-->
 > per a tornar-hi a entrar de nou ràpidament en el futur. </para>
 
 <para
->Utilitzeu la llista desplegable <guilabel
->Més eines de cerca</guilabel
-> per a seleccionar altres eines de cerca diferents de Baloo. </para>
+>Per a cerques més avançades, el menú <guilabel
+>Filtre</guilabel
+> obre el <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

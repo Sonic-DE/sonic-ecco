@@ -198,15 +198,11 @@ public:
         QString translation;
         QString group;
         QString tooltip;
-        bool requiresBaloo;
-        bool requiresIndexer;
     };
 
     /**
      * @return Provides static information for all available roles that
-     *         are supported by KFileItemModel. Some roles can only be
-     *         determined if Baloo is enabled and/or the Baloo
-     *         indexing is enabled.
+     *         are supported by KFileItemModel.
      */
     static QList<RoleInfo> rolesInformation();
 
@@ -331,7 +327,7 @@ private:
         PathRole,
         FolderRole,
         DeletionTimeRole,
-        // User visible roles available with Baloo:
+        // User visible roles read from the file's metadata:
         CommentRole,
         TagsRole,
         RatingRole,
@@ -516,8 +512,9 @@ private:
         const KLazyLocalizedString roleTranslation;
         const KLazyLocalizedString groupTranslation;
         const KLazyLocalizedString tooltipTranslation;
-        const bool requiresBaloo;
-        const bool requiresIndexer;
+        // Read from the file's metadata, and of those, the ones only extraction from the contents provides.
+        const bool fromMetaData;
+        const bool fromExtraction;
     };
 
     /**

@@ -258,21 +258,7 @@
 >painel de <guilabel
 >Locais</guilabel
 ></link
->, que fornece um acesso rápido aos locais marcados como favoritos e aos outros discos e dispositivos. </para>
-<para
->Se a pesquisa no ambiente de trabalho e a indexação de ficheiros estiverem activas no módulo de <guilabel
->Pesquisa do Ambiente de Trabalho</guilabel
-> no &systemsettings;, o painel oferece os itens <guilabel
->Gravados Recentemente</guilabel
-> e permite pesquisar por <guilabel
->Documentos</guilabel
->, <guilabel
->Imagens</guilabel
->, <guilabel
->Ficheiros de Áudio</guilabel
-> e <guilabel
->Vídeo</guilabel
->. </para
+>, que fornece um acesso rápido aos locais marcados como favoritos e aos outros discos e dispositivos. </para
 ></listitem>
 
 <listitem
@@ -906,11 +892,10 @@ has all features from dolphin ?-->
 >Locais</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, with Baloo Recently Saved and Search For -->
 <para
 >O painel de <guilabel
 >Locais</guilabel
-> aparece à esquerda da janela por omissão, sendo que este mostra todos os locais que tiver marcado como favoritos. Mostra também todos os dispositivos de armazenamento ligados ao computador, os itens acedidos recentemente e permite pesquisar por certos tipos de ficheiros. A ordem desses elementos poderá ser alterada por arrastamento. </para>
+> aparece à esquerda da janela por omissão, sendo que este mostra todos os locais que tiver marcado como favoritos. Mostra também todos os dispositivos de armazenamento ligados ao computador e os seus ficheiros e locais recentes. A ordem desses elementos poderá ser alterada por arrastamento. </para>
 
 <para
 >A forma mais simples de adicionar uma pasta ao painel de <guilabel
@@ -985,8 +970,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Procurar Ficheiros e Procurar nos Ficheiros</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >O &dolphin; é capaz de procurar por ficheiros num sistema de ficheiros e pelo seu conteúdo. Se o <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1000,88 +983,34 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, a barra de <guilabel
 >Pesquisa</guilabel
-> irá abrir já configurada com a pesquisa dentro da pasta actual e das suas sub-pastas. <screenshot>
-<screeninfo
->Pesquisar por ficheiros e pelo seu conteúdo</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="nepomuk-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Pesquisar por ficheiros e pelo seu conteúdo</phrase>
-</textobject>
-<caption
-><para
->O &dolphin; a efectuar uma pesquisa pelos ficheiros e pelo seu conteúdo.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> irá abrir já configurada com a pesquisa dentro da pasta actual e das suas sub-pastas. Comece a escrever no campo de pesquisa e a pesquisa começa de imediato. </para>
 <para
->A pesquisa não faz distinção entre maiúsculas e minúsculas, nem necessita de caracteres especiais envolventes (<userinput
->*xpto*</userinput
-> e <userinput
->xpto</userinput
-> são equivalentes), mas poderá usar caracteres especiais dentro do termo a pesquisar. O <userinput
+>A pesquisa não faz distinção entre maiúsculas e minúsculas e encontra o texto em qualquer parte do nome. O texto é lido como uma expressão regular: <userinput
+>.</userinput
+> corresponde a qualquer carácter, e <userinput
 >*</userinput
-> irá corresponder a um ou mais caracteres, enquanto o <userinput
+> e <userinput
 >?</userinput
-> só corresponde a um carácter.</para>
+> repetem o carácter anterior.</para>
 <para
->Esta funcionalidade pode ser usada com os serviços do Baloo em execução; sem esses serviços, é invocado um KIOSlave para fornecer os resultados da pesquisa.</para>
-<para
->A opção de <guilabel
->Em todo o lado</guilabel
->, com o Baloo activo, irá pesquisar em todas as pastas indexadas; sem o Baloo, esta opção inicia a pesquisa a partir da <replaceable
->Pasta Pessoal</replaceable
-> do utilizador.</para>
-<!--FIXME 16.12
-https://git.reviewboard.kde.org/r/123883/
-Add prototype of a "More search tools..." button
--->
-<screenshot>
-<screeninfo
->Pesquisa com Mais Opções</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="nepomuk-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Pesquisa com Mais Opções</phrase>
-</textobject>
-<caption
-><para
->A pesquisa com mais opções visíveis do &dolphin;.</para
-></caption>
-</mediaobject>
-</screenshot>
+><guilabel
+>Here</guilabel
+> limita a pesquisa à pasta actual e às suas sub-pastas, e <guilabel
+>Everywhere</guilabel
+> pesquisa em todas as pastas a partir da raiz. O botão <guilabel
+>Filter</guilabel
+> escolhe se a pesquisa é feita nos <guilabel
+>File names</guilabel
+> ou no <guilabel
+>File contents</guilabel
+>. O &dolphin; pesquisa directamente nas pastas, pelo que não é necessário nenhum índice.</para>
 
 <para
->Use o botão <guilabel
->Mais Opções</guilabel
-> para expandir a barra de <guilabel
->Pesquisa</guilabel
->. Isto oferece uma forma muito confortável para o utilizador expandir o número de resultados da pesquisa.</para>
-<para
->Para iniciar uma pesquisa, seleccione um ou mais tipos de ficheiros (<guilabel
->Documentos</guilabel
->, <guilabel
->Áudio</guilabel
->, <guilabel
->Vídeo</guilabel
->, <guilabel
->Imagens</guilabel
->), um período de tempo e a classificação</para>
-
-<para
->Em alternativa, poderá usar estas opções no painel de <guilabel
->Locais</guilabel
->, em conjunto com a barra de <guilabel
->Filtro</guilabel
-> para procurar ficheiros com o Baloo ou limitar a pesquisa aos ficheiros seleccionados.</para>
-
+>Para pesquisas mais avançadas, o menu <guilabel
+>Filter</guilabel
+> abre o <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

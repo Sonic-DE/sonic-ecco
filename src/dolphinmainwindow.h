@@ -19,9 +19,7 @@
 #include <kio/fileundomanager.h>
 #include <kxmlguiwindow.h>
 
-#if HAVE_BALOO
 #include "panels/information/informationpanel.h"
-#endif
 
 #include <QFutureWatcher>
 #include <QIcon>

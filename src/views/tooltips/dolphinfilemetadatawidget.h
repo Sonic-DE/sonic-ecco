@@ -15,11 +15,7 @@
 
 class KFileItemList;
 class QLabel;
-
-namespace Baloo
-{
-class FileMetaDataWidget;
-}
+class MetaDataWidget;
 
 /**
  * @brief Widget that shows the meta information and a preview of one
@@ -63,7 +59,7 @@ Q_SIGNALS:
 private:
     QLabel *m_preview;
     QLabel *m_name;
-    Baloo::FileMetaDataWidget *m_fileMetaDataWidget;
+    MetaDataWidget* m_fileMetaDataWidget;
 };
 
 #endif

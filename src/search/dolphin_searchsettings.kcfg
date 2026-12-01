@@ -14,9 +14,5 @@
             <label>What</label>
             <default>FileNames</default>
         </entry>
-        <entry name="SearchTool" type="String">
-            <label>SearchTool</label>
-            <default>Filenamesearch</default>
-        </entry>
     </group>
 </kcfg>

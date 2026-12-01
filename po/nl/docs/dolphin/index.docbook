@@ -246,21 +246,7 @@
 ><guilabel
 >Plaatsen</guilabel
 >-paneel</link
->. Dit geeft snel toegang tot favoriete locaties en schijven of andere media. </para>
-<para
->Als bureaubladzoeken en indexering van bestanden zijn ingeschakeld in de module <guilabel
->Bureabladzoeken</guilabel
-> in het paneel &systemsettings; dan levert het paneel de items in <guilabel
->Recent</guilabel
-> en stelt u in staat te zoeken naar <guilabel
->Documenten</guilabel
->, <guilabel
->Afbeeldingen</guilabel
->, <guilabel
->Audio-bestanden</guilabel
-> en <guilabel
->Video</guilabel
->. </para
+>. Dit geeft snel toegang tot favoriete locaties en schijven of andere media. </para
 ></listitem>
 
 <listitem
@@ -897,13 +883,12 @@ has all features from dolphin ?-->
 >Plaatsen</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Het <guilabel
 >Plaatsen</guilabel
 >-paneel bevindt zich standaard aan de linkerzijde van het venster. Het <guilabel
 >Plaatsen</guilabel
->-paneel toont de locaties waarvan u een bladwijzer hebt aangemaakt. Daarnaast vindt u de schijven en opslagmedia die met deze computer zijn verbonden, recent gebruikte items en stelt u in staat te zoeken naar bepaalde typen bestanden. De volgorde van deze items kan met slepen en neerzetten worden veranderd. </para>
+>-paneel toont de locaties waarvan u een bladwijzer hebt aangemaakt. Daarnaast vindt u de schijven en opslagmedia die met deze computer zijn verbonden, en uw recente bestanden en locaties. De volgorde van deze items kan met slepen en neerzetten worden veranderd. </para>
 
 <para
 >De makkelijkste manier om een map toe te voegen aan het paneel <guilabel
@@ -1020,8 +1005,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Bestanden zoeken en in bestanden zoeken</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >U kunt in &dolphin; naar bestanden zoeken en naar inhoud in bestanden. Als u op <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1035,92 +1018,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, dan opent zich de <guilabel
 >Zoeken</guilabel
->-balk, reeds ingesteld op het zoeken naar bestanden in de huidige map en elke submap. Begin met typen in het invoervak en het zoeken begint direct. <screenshot>
-<screeninfo
->Naar bestanden zoeken en naar inhoud in bestanden</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Naar bestanden zoeken en naar inhoud in bestanden</phrase>
-</textobject>
-<caption
-><para
->Naar bestanden zoeken en naar inhoud in bestanden met &dolphin;.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+>-balk, reeds ingesteld op het zoeken naar bestanden in de huidige map en elke submap. Begin met typen in het invoervak en het zoeken begint direct. </para>
 <para
->Het zoeken is niet gevoelig voor hoofd- en kleine letters en vereist geen jokertekens (<userinput
->*foo*</userinput
-> en <userinput
->foo</userinput
-> zijn equivalent), maar u kunt jokers in de zoekterm gebruiken. <userinput
+>Het zoeken is niet gevoelig voor hoofd- en kleine letters en vindt de tekst overal in een naam. De tekst wordt gelezen als een reguliere expressie: <userinput
+>.</userinput
+> komt overeen met elk teken, en <userinput
 >*</userinput
-> komt overeen met nul of meer tekens, <userinput
+> en <userinput
 >?</userinput
-> alleen met één enkel teken.</para>
+> herhalen het teken ervoor.</para>
 <para
->Deze functie kan worden gebruikt met actieve Baloo-services; zonder deze services wordt een KIOSlave gestart om de zoekresultaten te leveren.</para>
-<para
->De optie uit <guilabel
+><guilabel
+>Hier</guilabel
+> beperkt het zoeken tot de huidige map en de submappen ervan, en <guilabel
 >Overal</guilabel
-> met geactiveerde Baloo-services zoekt in alle geïndexeerde mappen, zonder Baloo start deze optie het zoeken in de <replaceable
->Persoonlijke map</replaceable
-> van de gebruiker.</para>
-<screenshot>
-<screeninfo
->Zoeken met meer opties</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Zoeken met meer opties</phrase>
-</textobject>
-<caption
-><para
->Zoeken met meer opties met &dolphin;.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Gebruik de knop <guilabel
->Meer opties</guilabel
-> om de <guilabel
->Zoek</guilabel
->balk uit te breiden. Dit biedt aan de gebruiker een erg gemakkelijke manier om het aantal zoekresultaten te verminderen.</para>
-<para
->Om zoeken te starten selecteert u een of meer bestandstypen (<guilabel
->Documenten</guilabel
->, <guilabel
->Geluid</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Afbeeldingen</guilabel
->), een tijdsperiode, waardering en tag, als u er een hebt gedefinieerd via <userinput
->tag:<replaceable
->foo</replaceable
-></userinput
-> in het invoervak..</para>
- 
- <para
->Het is mogelijk om een selectie te wissen met de knop <guibutton
->Selectie wissen</guibutton
->.</para>
-
-<para
->Als alternatief kunt u deze opties in het paneel <guilabel
->Plaatsen</guilabel
-> samen met de <guilabel
+> zoekt in alle mappen vanaf de basismap. Met de knop <guilabel
 >Filter</guilabel
->balk gebruiken om bestanden te vinden met behulp van Baloo of het zoeken te beperken tot bestanden die overeenkomen met het filter.</para>
+> kiest u of in <guilabel
+>Bestandsnamen</guilabel
+> of in <guilabel
+>Bestandsinhoud</guilabel
+> wordt gezocht. &dolphin; zoekt rechtstreeks in de mappen, dus er is geen index nodig.</para>
 
 <para
 >Gebruik het pictogram Opslaan om een zoekopdracht op te slaan in de sectie <guilabel
@@ -1130,9 +1048,11 @@ context menu Icon Size? No different entries ?-->
 > om er in de toekomst weer toegang  tot te hebben. </para>
 
 <para
->De afrollijst <guilabel
->Meer zoekhulpmiddelen</guilabel
-> om andere zoekhulpmiddelen dan Baloo te gebruiken. </para>
+>Voor geavanceerdere zoekopdrachten opent het menu <guilabel
+>Filter</guilabel
+> <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

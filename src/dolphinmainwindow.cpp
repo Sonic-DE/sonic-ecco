@@ -325,11 +325,7 @@ bool DolphinMainWindow::isFoldersPanelEnabled() const
 
 bool DolphinMainWindow::isInformationPanelEnabled() const
 {
-#if HAVE_BALOO
     return actionCollection()->action(QStringLiteral("show_information_panel"))->isChecked();
-#else
-    return false;
-#endif
 }
 
 bool DolphinMainWindow::isSplitViewEnabledInCurrentTab() const
@@ -2359,7 +2355,6 @@ void DolphinMainWindow::setupDockWidgets()
     infoDock->setObjectName(QStringLiteral("infoDock"));
     infoDock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
 
-#if HAVE_BALOO
     InformationPanel *infoPanel = new InformationPanel(infoDock);
     infoPanel->setCustomContextMenuActions({lockLayoutAction});
     connect(infoPanel, &InformationPanel::urlActivated, this, &DolphinMainWindow::handleUrl);
@@ -2373,14 +2368,12 @@ void DolphinMainWindow::setupDockWidgets()
     connect(this, &DolphinMainWindow::requestItemInfo, infoPanel, &InformationPanel::requestDelayedItemInfo);
     connect(this, &DolphinMainWindow::fileItemsChanged, infoPanel, &InformationPanel::slotFilesItemChanged);
     connect(this, &DolphinMainWindow::settingsChanged, infoPanel, &InformationPanel::readSettings);
-#endif
 
     // i18n: This is the last paragraph for the "What's This"-texts of all four panels.
     const QString panelWhatsThis = xi18nc("@info:whatsthis",
                                           "<para>To show or "
                                           "hide panels like this go to <interface>Menu|Panels</interface> "
                                           "or <interface>View|Panels</interface>.</para>");
-#if HAVE_BALOO
     actionCollection()
         ->action(QStringLiteral("show_information_panel"))
         ->setWhatsThis(xi18nc("@info:whatsthis",
@@ -2390,7 +2383,6 @@ void DolphinMainWindow::setupDockWidgets()
                               "about the items your mouse is hovering over or about the selected "
                               "items. Otherwise it informs you about the currently viewed folder.<nl/>"
                               "For single items a preview of their contents is provided.</para>"));
-#endif
     infoDock->setWhatsThis(xi18nc("@info:whatsthis",
                                   "<para>This panel "
                                   "provides in-depth information about the items your mouse is "
@@ -2583,9 +2575,7 @@ void DolphinMainWindow::setupDockWidgets()
     panelsMenu->setPopupMode(QToolButton::InstantPopup);
     const KActionCollection *ac = actionCollection();
     panelsMenu->addAction(ac->action(QStringLiteral("show_places_panel")));
-#if HAVE_BALOO
     panelsMenu->addAction(ac->action(QStringLiteral("show_information_panel")));
-#endif
     panelsMenu->addAction(ac->action(QStringLiteral("show_folders_panel")));
     panelsMenu->addAction(ac->action(QStringLiteral("show_terminal_panel")));
     panelsMenu->addSeparator();

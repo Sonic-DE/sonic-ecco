@@ -19,9 +19,6 @@
 
 #include <kwidgetsaddons_version.h>
 
-#if HAVE_BALOO
-#include <Baloo/IndexerConfig>
-#endif
 
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -107,12 +104,6 @@ ViewPropertiesDialog::ViewPropertiesDialog(DolphinView *dolphinView)
         }
 
         // Add checkboxes
-        bool indexingEnabled = false;
-#if HAVE_BALOO
-        Baloo::IndexerConfig config;
-        indexingEnabled = config.fileIndexingEnabled();
-#endif
-
         m_listWidget = new QListWidget();
         connect(m_listWidget, &QListWidget::itemChanged, this, &ViewPropertiesDialog::slotItemChanged);
         m_listWidget->setSelectionMode(QAbstractItemView::NoSelection);
@@ -121,10 +112,7 @@ ViewPropertiesDialog::ViewPropertiesDialog(DolphinView *dolphinView)
             QListWidgetItem *item = new QListWidgetItem(info.translation, m_listWidget);
             item->setCheckState(visibleRoles.contains(info.role) ? Qt::Checked : Qt::Unchecked);
 
-            const bool enable =
-                ((!info.requiresBaloo && !info.requiresIndexer) || (info.requiresBaloo) || (info.requiresIndexer && indexingEnabled)) && info.role != "text";
-
-            if (!enable) {
+            if (info.role == "text") {
                 item->setFlags(item->flags() & ~Qt::ItemIsEnabled);
             }
         }

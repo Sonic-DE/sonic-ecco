@@ -22,16 +22,6 @@ class QToolButton;
 
 namespace Search
 {
-class DateSelector;
-class FileTypeSelector;
-class MinimumRatingSelector;
-class TagsSelector;
-
-/** @returns the localized name for the Filenamesearch search tool for use in user interfaces. */
-QString filenamesearchUiName();
-
-/** @returns the localized name for the Baloo search tool for use in user interfaces. */
-QString balooUiName();
 
 /**
  * This object contains most of the UI to set the search configuration.
@@ -76,20 +66,6 @@ private Q_SLOTS:
 private:
     QRadioButton *m_searchInFileNamesRadioButton = nullptr;
     QRadioButton *m_searchInFileContentsRadioButton = nullptr;
-    QRadioButton *m_filenamesearchRadioButton = nullptr;
-    KContextualHelpButton *m_filenamesearchContextualHelpButton = nullptr;
-    QRadioButton *m_balooRadioButton = nullptr;
-    KContextualHelpButton *m_balooContextualHelpButton = nullptr;
-    /** A container widget for easy showing/hiding of all selectors. */
-    QWidget *m_selectorsLayoutWidget = nullptr;
-    /** Allows to set the file type each search result is expected to have. */
-    FileTypeSelector *m_typeSelector = nullptr;
-    /** Allows to set a date since when each search result needs to have been modified. */
-    DateSelector *m_dateSelector = nullptr;
-    /** Allows selecting the minimum rating search results are expected to have. */
-    MinimumRatingSelector *m_ratingSelector = nullptr;
-    /** Allows to set tags which each search result is required to have. */
-    TagsSelector *m_tagsSelector = nullptr;
     /** A button that allows installing or opening KFind. */
     QToolButton *m_kFindButton = nullptr;
 };

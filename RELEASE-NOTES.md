@@ -2,6 +2,14 @@
 
 Sonic Ecco is SonicDE's file manager, letting you browse, organize and manage files on your drives, USB sticks and more.
 
+## Unreleased
+
+- Searching no longer needs file indexing: it looks through file names, or contents, directly, so it finds files anywhere you search without a background indexer.
+- The information panel and the details shown when hovering over items read each file's details directly, without file indexing. Ratings, tags and comments are still edited in the panel.
+- Columns such as image size, duration, artist or rating fill in for every folder, without file indexing.
+- The handbook describes searching without file indexing, in English and in all 15 languages it is translated into.
+- Behind the scenes: the automated builds and the Flatpak no longer pull in the file indexer, and the search bar's leftover file-indexer filters are gone.
+
 ## 26.08.3 (2026-11-10)
 
 - The terminal panel now uses Sonic Terminal's QML module; it looks and works as before.

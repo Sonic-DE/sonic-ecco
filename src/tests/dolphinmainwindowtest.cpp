@@ -1062,10 +1062,8 @@ void DolphinMainWindowTest::testPlacesPanelWidthResistance()
     m_mainWindow->actionCollection()->action(KStandardAction::name(KStandardAction::Find))->trigger();
     QCOMPARE(placesPanel->width(), initialPlacesPanelWidth);
 
-#if HAVE_BALOO
     m_mainWindow->actionCollection()->action(QStringLiteral("show_information_panel"))->setChecked(true); // toggle visible
     QCOMPARE(placesPanel->width(), initialPlacesPanelWidth);
-#endif
 
 #if HAVE_TERMINAL
     m_mainWindow->actionCollection()->action(QStringLiteral("show_terminal_panel"))->setChecked(true); // toggle visible
@@ -1075,10 +1073,8 @@ void DolphinMainWindowTest::testPlacesPanelWidthResistance()
     m_mainWindow->actionCollection()->action(QStringLiteral("split_view"))->trigger(); // disable split view (starts animation)
     QCOMPARE(placesPanel->width(), initialPlacesPanelWidth);
 
-#if HAVE_BALOO
     m_mainWindow->actionCollection()->action(QStringLiteral("show_information_panel"))->trigger(); // toggle invisible
     QCOMPARE(placesPanel->width(), initialPlacesPanelWidth);
-#endif
 
 #if HAVE_TERMINAL
     m_mainWindow->actionCollection()->action(QStringLiteral("show_terminal_panel"))->trigger(); // toggle invisible
@@ -1558,13 +1554,16 @@ void DolphinMainWindowTest::testThumbnailAfterRename()
     QVERIFY(view->m_view->m_editingRole);
     QTest::keyClick(QApplication::focusWidget(), Qt::Key_B);
     QTest::keyClick(QApplication::focusWidget(), Qt::Key_Enter);
-    QVERIFY(itemsChangedSpy.wait()); // Make sure that rename worked
+    // Make sure that rename worked. Wait for the new name itself: file details load in the
+    // background and emit itemsChanged too, so the first such signal can come before the rename.
+    const QUrl renamedUrl(testDir->url().toString() + "/b.jpg");
+    QTRY_VERIFY(view->m_model->index(renamedUrl) >= 0);
     QVERIFY(!view->m_view->m_editingRole);
 
     // The renamed file must still show a thumbnail afterwards. Don't require a fresh preview
     // job to run: a rename keeps the file's content and its already-correct thumbnail, so
     // whether a new job is dispatched is timing- and platform-dependent.
-    const int renamedIndex = view->m_model->index(QUrl(testDir->url().toString() + "/b.jpg"));
+    const int renamedIndex = view->m_model->index(renamedUrl);
     QVERIFY(renamedIndex >= 0);
     QTRY_VERIFY(!view->m_model->data(renamedIndex).value("iconPixmap").value<QPixmap>().isNull());
     QCOMPARE(view->m_model->fileItem(renamedIndex).name(), "b.jpg");
@@ -1887,9 +1886,7 @@ void DolphinMainWindowTest::cleanupTestCase()
     m_mainWindow->showNormal();
     m_mainWindow->actionCollection()->action(QStringLiteral("split_view"))->setChecked(false); // disable split view (starts animation)
 
-#if HAVE_BALOO
     m_mainWindow->actionCollection()->action(QStringLiteral("show_information_panel"))->setChecked(false); // hide panel
-#endif
 
 #if HAVE_TERMINAL
     m_mainWindow->actionCollection()->action(QStringLiteral("show_terminal_panel"))->setChecked(false); // hide panel

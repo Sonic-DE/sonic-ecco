@@ -260,21 +260,7 @@
 >pannello <guilabel
 >Risorse</guilabel
 ></link
->, che fornisce un accesso rapido agli indirizzi, dischi e altri supporti salvati come segnalibri. </para>
-<para
->Se la ricerca del desktop e l'indicizzazione dei file sono abilitate nel modulo <guilabel
->Ricerca desktop</guilabel
-> in &systemsettings;, il pannello fornisce gli elementi <guilabel
->Recenti</guilabel
-> e consente la ricerca di <guilabel
->Documenti</guilabel
->, <guilabel
->Immagini</guilabel
->, <guilabel
->File audio</guilabel
-> e <guilabel
->Video</guilabel
->. </para
+>, che fornisce un accesso rapido agli indirizzi, dischi e altri supporti salvati come segnalibri. </para
 ></listitem>
 
 <listitem
@@ -910,11 +896,10 @@ has all features from dolphin ?-->
 >Risorse</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Il pannello <guilabel
 >Risorse</guilabel
-> è posizionato, in modo predefinito, alla sinistra della finestra e mostra ogni indirizzo aggiunto ai segnalibri. Mostra anche ogni disco o supporto collegato al computer, gli elementi utilizzati di recente e consente di cercare determinati tipi di file. L'ordine di queste voci può essere cambiato con la tecnica del trascinamento e rilascio. </para>
+> è posizionato, in modo predefinito, alla sinistra della finestra e mostra ogni indirizzo aggiunto ai segnalibri. Mostra anche ogni disco o supporto collegato al computer, e i file e le posizioni recenti. L'ordine di queste voci può essere cambiato con la tecnica del trascinamento e rilascio. </para>
 
 <para
 >Il modo più semplice per aggiungere una cartella al pannello <guilabel
@@ -1031,8 +1016,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Ricerca dei file e all'interno dei file</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin; è in grado di cercare file e il contenuto dei file. Premendo <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1046,92 +1029,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, comparirà la barra <guilabel
 >Cerca</guilabel
-> già configurata per cercare nella cartella attuale e in ogni sottocartella in essa contenuta. Basta iniziare a digitare nella casella di inserimento e la ricerca inizierà immediatamente. <screenshot>
-<screeninfo
->Ricerca dei file e del contenuto dei file</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Ricerca dei file e del contenuto dei file</phrase>
-</textobject>
-<caption
-><para
->&dolphin; che cerca file e il contenuto dei file.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> già configurata per cercare nella cartella attuale e in ogni sottocartella in essa contenuta. Basta iniziare a digitare nella casella di inserimento e la ricerca inizierà immediatamente. </para>
 <para
->La ricerca non tiene conto delle maiuscole, e non richiede caratteri speciali agli estremi (<userinput
->*foo*</userinput
-> e <userinput
->foo</userinput
-> sono equivalenti), ma è possibile utilizzare caratteri speciali all'interno del termine di ricerca. <userinput
+>La ricerca non tiene conto delle maiuscole e trova il testo in qualsiasi punto del nome. Il testo viene letto come un'espressione regolare: <userinput
+>.</userinput
+> corrisponde a qualsiasi carattere, mentre <userinput
 >*</userinput
-> verificherà zero o più caratteri, <userinput
+> e <userinput
 >?</userinput
-> solo un singolo carattere.</para>
+> ripetono il carattere precedente.</para>
 <para
->Questa funzionalità può essere utilizzata per eseguire i servizi di Baloo; senza questi servizi un KIOSlave viene avviato per fornire i risultati della ricerca.</para>
-<para
->L'opzione da <guilabel
+><guilabel
+>Qui</guilabel
+> limita la ricerca alla cartella attuale e alle sue sottocartelle, e <guilabel
 >Ovunque</guilabel
-> con i servizi di ricerca di Baloo attivi effettuata la ricerca in tutte le cartelle indicizzate, senza Baloo questa opzione inizia la ricerca dalla cartella <replaceable
->Home</replaceable
-> dell'utente.</para>
-<screenshot>
-<screeninfo
->Ricerca con altre opzioni</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Ricerca con altre opzioni</phrase>
-</textobject>
-<caption
-><para
->&dolphin; che cerca con altre opzioni.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Utilizzare il pulsante <guilabel
->Altre opzioni</guilabel
-> per estendere la barra <guilabel
->Cerca</guilabel
->. Fornisce un modo molto comodo per l'utente di ridurre il numero dei risultati di ricerca.</para>
-<para
->Per iniziare una ricerca, selezionare uno o più tipi di file (<guilabel
->Documenti</guilabel
->, <guilabel
->Audio</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Immagini</guilabel
->), un periodo di tempo, una valutazione e un'etichetta. Se ne hai definito una tramite <userinput
->tag:<replaceable
->foo</replaceable
-></userinput
-> nella casella di digitazione.</para>
- 
- <para
->È possibile cancellare la selezione utilizzando il pulsante <guibutton
->Cancella selezione</guibutton
->.</para>
-
-<para
->In alternativa, è possibile queste opzioni nel pannello <guilabel
->Risorse</guilabel
-> unitamente alla barra <guilabel
+> cerca in tutte le cartelle a partire dalla radice. Il pulsante <guilabel
 >Filtro</guilabel
-> per trovare i file utilizzando Baloo o limitare la ricerca ai file che corrispondono all'espressione del filtro.</para>
+> sceglie se cercare nei <guilabel
+>Nomi dei file</guilabel
+> o nei <guilabel
+>Contenuti di un file</guilabel
+>. &dolphin; cerca direttamente nelle cartelle, quindi non serve alcun indice.</para>
 
 <para
 >Utilizzare l'icona Salva per salvare una ricerca nella sezione <guilabel
@@ -1141,9 +1059,11 @@ context menu Icon Size? No different entries ?-->
 > per accedervi rapidamente in futuro. </para>
 
 <para
->Utilizza l'elenco a tendina <guilabel
->Altri strumenti di ricerca</guilabel
-> per selezionare altri strumenti di ricerca oltre a Baloo. </para>
+>Per ricerche più avanzate, il menu <guilabel
+>Filtro</guilabel
+> apre <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

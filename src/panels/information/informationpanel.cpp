@@ -16,7 +16,7 @@
 #include <KJobWidgets>
 #include <KLocalizedString>
 
-#include <Baloo/FileMetaDataWidget>
+#include "views/metadata/metadatawidget.h"
 
 #include <QApplication>
 #include <QMenu>
@@ -180,7 +180,7 @@ void InformationPanel::showContextMenu(const QPoint &pos)
     QAction *dateformatAction = popup.addAction(i18nc("@action:inmenu", "Condensed Date"));
     dateformatAction->setIcon(QIcon::fromTheme(QStringLiteral("change-date-symbolic")));
     dateformatAction->setCheckable(true);
-    dateformatAction->setChecked(InformationPanelSettings::dateFormat() == static_cast<int>(Baloo::DateFormats::ShortFormat));
+    dateformatAction->setChecked(InformationPanelSettings::dateFormat() == static_cast<int>(MetaDataWidget::DateFormat::Short));
 
     popup.addSeparator();
     const auto actions = customContextMenuActions();
@@ -212,7 +212,7 @@ void InformationPanel::showContextMenu(const QPoint &pos)
         m_inConfigurationMode = true;
         m_content->configureShownProperties();
     } else if (action == dateformatAction) {
-        int dateFormat = static_cast<int>(isChecked ? Baloo::DateFormats::ShortFormat : Baloo::DateFormats::LongFormat);
+        int dateFormat = static_cast<int>(isChecked ? MetaDataWidget::DateFormat::Short : MetaDataWidget::DateFormat::Long);
 
         InformationPanelSettings::setDateFormat(dateFormat);
         m_content->refreshMetaData();

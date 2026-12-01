@@ -699,7 +699,7 @@ void DolphinViewContainer::slotDirectoryLoadingCompleted()
     m_statusBar->showProgress(QString(), 100);
 
     if (isSearchUrl(url()) && m_view->itemsCount() == 0) {
-        // The dir lister has been completed on a Baloo-URI and no items have been found. Instead
+        // The dir lister has been completed on a search URL and no items have been found. Instead
         // of showing the default status bar information ("0 items") a more helpful information is given:
         m_statusBar->setDefaultText(i18nc("@info:status", "No items found."));
     } else {

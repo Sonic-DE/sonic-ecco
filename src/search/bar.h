@@ -25,13 +25,7 @@ class QVBoxLayout;
 namespace Search
 {
 class BarSecondRowFlowLayout;
-template<class Selector>
-class Chip;
-class DateSelector;
-class FileTypeSelector;
-class MinimumRatingSelector;
 class Popup;
-class TagsSelector;
 
 /**
  * @brief User interface for searching files and folders.
@@ -203,10 +197,6 @@ private:
     BarSecondRowFlowLayout *m_secondRowLayout = nullptr;
     QToolButton *m_fromHereButton = nullptr;
     QToolButton *m_everywhereButton = nullptr;
-    Chip<FileTypeSelector> *m_fileTypeSelectorChip = nullptr;
-    Chip<DateSelector> *m_modifiedSinceDateSelectorChip = nullptr;
-    Chip<MinimumRatingSelector> *m_minimumRatingSelectorChip = nullptr;
-    Chip<TagsSelector> *m_requiredTagsSelectorChip = nullptr;
 
     /// Starts a new search when the user has finished typing the search term.
     QTimer *m_startSearchTimer = nullptr;

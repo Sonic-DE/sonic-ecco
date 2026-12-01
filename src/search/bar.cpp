@@ -9,7 +9,6 @@
 #include "global.h"
 
 #include "barsecondrowflowlayout.h"
-#include "chip.h"
 #include "dolphin_searchsettings.h"
 #include "dolphinplacesmodelsingleton.h"
 #include "popup.h"
@@ -37,10 +36,7 @@ namespace
  */
 bool isSearchConfigured(const std::shared_ptr<const DolphinQuery> &searchConfiguration)
 {
-    return !searchConfiguration->searchTerm().isEmpty()
-        || (searchConfiguration->searchTool() != SearchTool::Filenamesearch
-            && (searchConfiguration->fileType() != KFileMetaData::Type::Empty || searchConfiguration->modifiedSinceDate().isValid()
-                || searchConfiguration->minimumRating() > 0 || !searchConfiguration->requiredTags().isEmpty()));
+    return !searchConfiguration->searchTerm().isEmpty();
 };
 }
 
@@ -227,53 +223,10 @@ void Bar::updateState(const std::shared_ptr<const DolphinQuery> &dolphinQuery)
     const QUrl cleanedUrl = dolphinQuery->searchPath().adjusted(QUrl::RemoveUserInfo | QUrl::StripTrailingSlash);
     m_fromHereButton->setToolTip(
         xi18nc("@info:tooltip", "Limit the search to <filename>%1</filename> and its subfolders.", cleanedUrl.toString(QUrl::PreferLocalFile)));
-    m_everywhereButton->setToolTip(
-        dolphinQuery->searchTool() == SearchTool::Filenamesearch
-            // clang-format off
-            // clang-format is turned off because we need to make sure the i18n call is in a single row or the i18n comment above will not be extracted.
-            // See https://commits.kde.org/kxmlgui/a31135046e1b3335b5d7bbbe6aa9a883ce3284c1
-            // i18n: The "Everywhere" button makes Dolphin search all files in "/" recursively. "From the root up" is meant to
-            // communicate this colloquially while containing the technical term "root". It is fine to drop the technicalities here
-            // and only to communicate that everything in the file system is supposed to be searched here.
-            ? i18nc("@info:tooltip", "Search all directories from the root up.")
-            // i18n: Tooltip for "Everywhere" button as opposed to searching for files in specific folders. The search tool uses
-            // file indexing and will therefore only be able to search through directories which have been put into a data base.
-            // Please make sure your translation of the path to the Search settings page is identical to translation there.
-            : xi18nc("@info:tooltip", "Search all indexed locations.<nl/><nl/>Configure which locations are indexed in <interface>System Settings|Workspace|Search</interface>."));
-    // clang-format on
-
-    auto updateChip = [this, &dolphinQuery]<typename Selector>(bool shouldExist, Chip<Selector> *chip) -> Chip<Selector> * {
-        if (shouldExist) {
-            if (!chip) {
-                chip = new Chip<Selector>{dolphinQuery, nullptr};
-                chip->hide();
-                chip->setMaximumHeight(m_fromHereButton->height());
-                connect(chip, &ChipBase::configurationChanged, this, &Bar::slotConfigurationChanged);
-                m_secondRowLayout->addWidget(chip); // Transfers ownership
-                chip->show(); // Only showing the chip after it was added to the correct layout avoids a bug which shows the chip at the top of the bar.
-            } else {
-                chip->updateStateToMatch(dolphinQuery);
-            }
-            return chip;
-        }
-        if (chip) {
-            chip->deleteLater();
-        }
-        return nullptr;
-    };
-
-    m_fileTypeSelectorChip = updateChip.template operator()<FileTypeSelector>(dolphinQuery->searchTool() != SearchTool::Filenamesearch
-                                                                                  && dolphinQuery->fileType() != KFileMetaData::Type::Empty,
-                                                                              m_fileTypeSelectorChip);
-    m_modifiedSinceDateSelectorChip =
-        updateChip.template operator()<DateSelector>(dolphinQuery->searchTool() != SearchTool::Filenamesearch && dolphinQuery->modifiedSinceDate().isValid(),
-                                                     m_modifiedSinceDateSelectorChip);
-    m_minimumRatingSelectorChip =
-        updateChip.template operator()<MinimumRatingSelector>(dolphinQuery->searchTool() != SearchTool::Filenamesearch && dolphinQuery->minimumRating() > 0,
-                                                              m_minimumRatingSelectorChip);
-    m_requiredTagsSelectorChip =
-        updateChip.template operator()<TagsSelector>(dolphinQuery->searchTool() != SearchTool::Filenamesearch && dolphinQuery->requiredTags().count(),
-                                                     m_requiredTagsSelectorChip);
+    // i18n: The "Everywhere" button makes Dolphin search all files in "/" recursively. "From the root up" is meant to
+    // communicate this colloquially while containing the technical term "root". It is fine to drop the technicalities here
+    // and only to communicate that everything in the file system is supposed to be searched here.
+    m_everywhereButton->setToolTip(i18nc("@info:tooltip", "Search all directories from the root up."));
 }
 
 void Bar::keyPressEvent(QKeyEvent *event)

@@ -274,21 +274,7 @@
 >Панель <guilabel
 >Місця</guilabel
 ></link
->, за допомогою якої можна пришвидшити доступ до позначених закладками адрес, дисків та інших носіїв даних. </para>
-<para
->Якщо за допомогою модуля <guilabel
->Стільничний пошук</guilabel
-> програми «Системні параметри» було увімкнено стільничний пошук та індексування файлів, на панелі буде показано записи списку <guilabel
->Нещодавні</guilabel
->, за допомогою яких можна буде виконати пошук <guilabel
->Документів</guilabel
->, <guilabel
->Зображень</guilabel
->, <guilabel
->Звукових файлів</guilabel
-> та <guilabel
->Відео</guilabel
->. </para
+>, за допомогою якої можна пришвидшити доступ до позначених закладками адрес, дисків та інших носіїв даних. </para
 ></listitem>
 
 <listitem
@@ -915,11 +901,10 @@ has all features from dolphin ?-->
 >Місця</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Панель <guilabel
 >Місця</guilabel
-> типово розташовано ліворуч у вікні. На цій панелі показано всі закладки, зроблені вами на певні адреси. Також на цій панелі показано всі диски і носії інформації з’єднані з вашим комп’ютером, а також список об’єктів, які було нещодавно відкрито. За допомогою цієї панелі можна здійснювати пошук файлів певного типу. Порядок записів на панелі <guilabel
+> типово розташовано ліворуч у вікні. На цій панелі показано всі закладки, зроблені вами на певні адреси. Також на цій панелі показано всі диски і носії інформації з’єднані з вашим комп’ютером, а також ваші нещодавні файли і місця. Порядок записів на панелі <guilabel
 >Місця</guilabel
 > можна змінити перетягуванням зі скиданням. </para>
 
@@ -1038,8 +1023,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Пошук файлів і пошук у файлах</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin; може виконувати пошук файлів або даних з файлів. Якщо скористатися комбінацією клавіш <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1053,90 +1036,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, буде відкрито панель <guilabel
 >Знайти</guilabel
->, вже налаштовану на пошук у поточній теці і усіх підтеках, що в ній містяться. Почніть вводити ключ пошуку до поля пошуку, — результати пошуку буде показано негайно. <screenshot>
-<screeninfo
->Пошук файлів і даних у файлах</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Пошук файлів і даних у файлах</phrase>
-</textobject>
-<caption
-><para
->Пошук у &dolphin; файлів та даних у файлах.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+>, вже налаштовану на пошук у поточній теці і усіх підтеках, що в ній містяться. Почніть вводити ключ пошуку до поля пошуку, — результати пошуку буде показано негайно. </para>
 <para
->Пошук виконуватиметься без врахування регістру і не потребуватиме додавання шаблонів заміни (результати для <userinput
->*щось*</userinput
-> та <userinput
->щось</userinput
-> будуть однаковими), але ви можете використовувати шаблони заміни у самих ключах пошуку. <userinput
+>Пошук виконуватиметься без врахування регістру і знаходитиме текст у будь-якому місці назви. Текст обробляється як формальний вираз: <userinput
+>.</userinput
+> відповідає будь-якому символу, а <userinput
 >*</userinput
-> відповідає одному або декільком довільним символам, а <userinput
+> та <userinput
 >?</userinput
-> — лише одному довільному символу.</para>
+> повторюють попередній символ.</para>
 <para
->Ця можливість поєднується з можливостями запущених служб Baloo. Якщо ці служби не буде запущено, програма використовуватиме допоміжний засів KIO для отримання результатів пошуку.</para>
-<para
->У разі позначення пункту <guilabel
+>Пункт <guilabel
+>Тут</guilabel
+> обмежує пошук поточною текою та її підтеками, а <guilabel
 >Всюди</guilabel
-> з увімкненими службами Baloo пошук буде виконано у всіх індексованих теках. Якщо Baloo не задіяно, пошук буде розпочато з теки домашньої теки користувача.</para>
-<screenshot>
-<screeninfo
->Пошук з додатковими параметрами</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Пошук з додатковими параметрами</phrase>
-</textobject>
-<caption
-><para
->Пошук у &dolphin; з додатковими параметрами.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->За допомогою кнопки <guilabel
->Додаткові параметри</guilabel
-> для розширення можливостей панелі <guilabel
->Пошук</guilabel
->. Це дуже зручний спосіб звуження результатів пошуку.</para>
-<para
->Щоб розпочати пошук виберіть один або декілька типів файлів (<guilabel
->Документи</guilabel
->, <guilabel
->Звук</guilabel
->, <guilabel
->Відео</guilabel
->, <guilabel
->Зображення</guilabel
->), діапазон часу, оцінку та мітку, якщо ви її визначили за допомогою вписування <userinput
->tag:<replaceable
->щось</replaceable
-></userinput
-> у полі для введення даних.</para>
- 
- <para
->Ви можете зняти позначення з пунктів пошуку за допомогою кнопки <guibutton
->Зняти позначення</guibutton
->.</para>
-
-<para
->Крім того, ви можете скористатися цими параметрами на панелі <guilabel
->Місця</guilabel
-> у поєднанні з панеллю <guilabel
->Фільтр</guilabel
-> для пошуку файлів за допомогою Baloo або звуження переліку знайдених файлів за допомогою виразу фільтрування.</para>
+> — шукає в усіх теках, починаючи з кореневої. За допомогою кнопки <guilabel
+>Фільтрувати</guilabel
+> можна вибрати, де шукати: у <guilabel
+>назвах файлів</guilabel
+> чи у полі <guilabel
+>Вміст файла</guilabel
+>. &dolphin; шукає безпосередньо у теках, тому індекс не потрібен.</para>
 
 <para
 >Скористайтеся піктограмою збереження, щоб зберегти критерії пошуку до розділу <guilabel
@@ -1146,9 +1066,11 @@ context menu Icon Size? No different entries ?-->
 > з метою пришвидшення доступу до них у майбутньому. </para>
 
 <para
->Скористайтеся спадним списком <guilabel
->Інші засоби для пошуку</guilabel
->, щоб вибрати інший засіб для пошук, окрім Baloo. </para>
+>Для складнішого пошуку меню <guilabel
+>Фільтрувати</guilabel
+> відкриває <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

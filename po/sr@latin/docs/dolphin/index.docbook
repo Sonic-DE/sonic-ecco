@@ -276,11 +276,7 @@
 >Panel <guilabel
 >Mesta</guilabel
 ></link
->, koji daje brzi pristup obeleženim lokacijama i diskovima ili drugim medijumima. </para>
-<para
->Ako su aktivirani pretraga površi i indeksiranje fajlova (modul <guilabel
->Pretraga</guilabel
-> u Sistemskim postavkama), ovaj panel navodi stavke koje su nedavno sačuvane i omogućava traženje dokumenata, slika, audio i video fajlova. </para
+>, koji daje brzi pristup obeleženim lokacijama i diskovima ili drugim medijumima. </para
 ></listitem>
 
 <listitem
@@ -924,11 +920,10 @@ has all features from dolphin ?-->
 >Mesta</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, with Baloo Recently Saved and Search For -->
 <para
 >Panel <guilabel
 >Mesta</guilabel
-> podrazumevano stoji na levoj strani prozora, i prikazuje sve lokacije koje ste obeležili. Takođe nabraja diskove i druge medijume prikačene na računar, stavke kojima je nedavno pristupano, a omogućava i pretragu po tipovima fajlova. Redosled ovih stavki može se izmeniti prevlačenjem. </para>
+> podrazumevano stoji na levoj strani prozora, i prikazuje sve lokacije koje ste obeležili. Takođe nabraja diskove i druge medijume prikačene na računar, kao i vaše nedavne fajlove i lokacije. Redosled ovih stavki može se izmeniti prevlačenjem. </para>
 
 <para
 >Fascikla se najlakše dodaje u panel mesta tako što je prevučete na panel. Drugačije, možete kliknuti desnim unutar panela i izabrati <menuchoice
@@ -1009,8 +1004,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Traženje fajlova i pretraga u fajlovima</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 ><application
 >Dolphinom</application
@@ -1026,76 +1019,36 @@ context menu Icon Size? No different entries ?-->
 > <guimenuitem
 >Nađi...</guimenuitem
 > </menuchoice
->, otvoriće se traka traženja sa postavkom da traži u tekućoj fascikli i svim potfasciklama. Pretraga će započeti čim počnete da kucate u polje za traženje. <screenshot>
-<screeninfo
->Traženje fajlova i sadržaja u fajlovima.</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="nepomuk-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Traženje fajlova i sadržaja u fajlovima.</phrase>
-</textobject>
-<caption
-><para
->Traženje fajlova i sadržaja u fajlovima u <application
->Dolphinu</application
->.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+>, otvoriće se traka traženja sa postavkom da traži u tekućoj fascikli i svim potfasciklama. Pretraga će započeti čim počnete da kucate u polje za traženje. </para>
 <para
->Pretraga ne razlikuje veličinu slova i ne zahteva spoljašnje džokere (<userinput
->*foo*</userinput
-> i <userinput
->foo</userinput
-> znače isto), ali možete koristiti džokere unutar izraza za pretragu. <userinput
+>Pretraga ne razlikuje veličinu slova i pronalazi tekst bilo gde u imenu. Tekst se čita kao regularni izraz: <userinput
+>.</userinput
+> poklapa bilo koji znak, a <userinput
 >*</userinput
-> poklapa nijedan, jedan ili više znakova, a <userinput
+> i <userinput
 >?</userinput
-> tačno jedan znak.</para>
+> ponavljaju znak ispred sebe.</para>
 <para
->Ova mogućnost radi u sadejstvu sa servisima Balooa; ako oni nisu u pogonu, pokreće se U/I zahvat radi dobijanja rezultata pretrage.</para>
-<para
->Opcija <guilabel
->Svuda</guilabel
->, kada su servisi Balooa aktivni, traži kroz sve indeksirane fascikle. Kada ovi servisi nisu aktivni, pretraga počinje od korisnikove domaće fascikle.</para>
-<!--FIXME 16.12
-https://git.reviewboard.kde.org/r/123883/
-Add prototype of a "More search tools..." button
--->
-<screenshot>
-<screeninfo
->Traženje sa više opcija.</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="nepomuk-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Traženje sa više opcija.</phrase>
-</textobject>
-<caption
-><para
->Traženje sa više opcija u <application
->Dolphinu</application
->.</para
-></caption>
-</mediaobject>
-</screenshot>
+><guilabel
+>Here</guilabel
+> ograničava pretragu na tekuću fasciklu i njene potfascikle, a <guilabel
+>Everywhere</guilabel
+> traži kroz sve fascikle počev od korena. Dugmetom <guilabel
+>Filter</guilabel
+> birate da li se traži po <guilabel
+>File names</guilabel
+> ili po <guilabel
+>File contents</guilabel
+>. <application
+>Dolphin</application
+> pretražuje same fascikle, pa indeks nije potreban.</para>
 
 <para
->Upotrebite dugme <guilabel
->Više opcija</guilabel
-> da proširite traku traženja. Time dobijate vrlo udoban način za sužavanje rezultata pretrage.</para>
-<para
->Pretragu započinjete tako što izaberete jedan ili više tipova fajlova (dokumenti, audio, video, slike), vremenski period i ocenu.</para>
-
-<para
->Alternativno, možete koristiti ove opcije u panelu mestâ̂ zajedno sa filterskom trakom, da potražite fajlove preko Balooa ili ograničite pretragu na fajlove poklopljene filterskim izrazom.</para>
-
+>Za naprednije pretrage, meni <guilabel
+>Filter</guilabel
+> otvara <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

@@ -54,19 +54,20 @@ target_link_libraries(kfileitemmodelbenchmark dolphinprivate Qt6::Test)
 # KItemListKeyboardSearchManagerTest
 ecm_add_test(kitemlistkeyboardsearchmanagertest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
 
+# KFileMetaDataRolesProvider
+ecm_add_test(kfilemetadatarolesprovidertest.cpp
+TEST_NAME kfilemetadatarolesprovidertest
+LINK_LIBRARIES dolphinprivate Qt6::Test KF6::FileMetaData)
+
 # DolphinSearchBar
-if (KF6Baloo_FOUND)
-    ecm_add_test(dolphinsearchbartest.cpp
-    TEST_NAME dolphinsearchbartest
-    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
-endif()
+ecm_add_test(dolphinsearchbartest.cpp
+TEST_NAME dolphinsearchbartest
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
 # DolphinQuery
-if (HAVE_BALOO)
-    ecm_add_test(dolphinquerytest.cpp
-    TEST_NAME dolphinquerytest
-    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
-endif()
+ecm_add_test(dolphinquerytest.cpp
+TEST_NAME dolphinquerytest
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
 # ViewPropertiesTest
 ecm_add_test(viewpropertiestest.cpp testdir.cpp

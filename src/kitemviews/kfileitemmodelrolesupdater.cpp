@@ -24,19 +24,18 @@
 
 #include "dolphin_contentdisplaysettings.h"
 
-#if HAVE_BALOO
-#include "private/kbaloorolesprovider.h"
-#include <Baloo/File>
-#include <Baloo/FileMonitor>
-#endif
+#include "private/kfilemetadatarolesprovider.h"
 
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <QFutureWatcher>
 #include <QPainter>
 #include <QPluginLoader>
 #include <QScopedValueRollback>
+#include <QThreadPool>
 #include <QTimer>
+#include <QtConcurrentRun>
 #include <chrono>
 
 using namespace std::chrono_literals;
@@ -56,6 +55,17 @@ const int ResolveAllItemsLimit = 500;
 // Not only the visible area, but up to ReadAheadPages before and after
 // this area will be resolved.
 const int ReadAheadPages = 5;
+
+// Metadata extraction reads the files themselves. A small shared pool keeps the disk busy
+// without competing with previews; it waits for running reads when the program exits.
+class MetaDataPool : public QThreadPool {
+public:
+    MetaDataPool()
+    {
+        setMaxThreadCount(2);
+    }
+};
+Q_GLOBAL_STATIC(MetaDataPool, s_metaDataPool)
 }
 
 KFileItemModelRolesUpdater::KFileItemModelRolesUpdater(KFileItemModel *model, QObject *parent)
@@ -89,9 +99,6 @@ KFileItemModelRolesUpdater::KFileItemModelRolesUpdater(KFileItemModel *model, QO
     , m_recentlyChangedItems()
     , m_changedItems()
     , m_directoryContentsCounter(nullptr)
-#if HAVE_BALOO
-    , m_balooFileMonitor(nullptr)
-#endif
 {
     Q_ASSERT(model);
 
@@ -114,9 +121,7 @@ KFileItemModelRolesUpdater::KFileItemModelRolesUpdater(KFileItemModel *model, QO
     m_resolvableRoles.insert("size");
     m_resolvableRoles.insert("type");
     m_resolvableRoles.insert("isExpandable");
-#if HAVE_BALOO
-    m_resolvableRoles += KBalooRolesProvider::instance().roles();
-#endif
+    m_resolvableRoles += KFileMetaDataRolesProvider::instance().roles();
 
     m_directoryContentsCounter = new KDirectoryContentsCounter(m_model, this);
     connect(m_directoryContentsCounter, &KDirectoryContentsCounter::result, this, &KFileItemModelRolesUpdater::slotDirectoryContentsCountReceived);
@@ -292,30 +297,10 @@ void KFileItemModelRolesUpdater::setRoles(const QSet<QByteArray> &roles)
 
         m_roles = roles;
 
-#if HAVE_BALOO
-        // Check whether there is at least one role that must be resolved
-        // with the help of Baloo. If this is the case, a (quite expensive)
-        // resolving will be done in KFileItemModelRolesUpdater::rolesData() and
-        // the role gets watched for changes.
-        const KBalooRolesProvider &rolesProvider = KBalooRolesProvider::instance();
-        bool hasBalooRole = false;
-        QSetIterator<QByteArray> it(roles);
-        while (it.hasNext()) {
-            const QByteArray &role = it.next();
-            if (rolesProvider.roles().contains(role)) {
-                hasBalooRole = true;
-                break;
-            }
-        }
-
-        if (hasBalooRole && m_balooConfig.fileIndexingEnabled() && !m_balooFileMonitor) {
-            m_balooFileMonitor = new Baloo::FileMonitor(this);
-            connect(m_balooFileMonitor, &Baloo::FileMonitor::fileMetaDataChanged, this, &KFileItemModelRolesUpdater::applyChangedBalooRoles);
-        } else if (!hasBalooRole && m_balooFileMonitor) {
-            delete m_balooFileMonitor;
-            m_balooFileMonitor = nullptr;
-        }
-#endif
+        // Roles read from file metadata are resolved off the GUI thread in rolesData().
+        m_hasMetaDataRole = roles.intersects(KFileMetaDataRolesProvider::instance().roles());
+        ++*m_metaDataGeneration;
+        m_pendingMetaData.clear();
 
         if (m_state == Paused) {
             m_rolesChangedDuringPausing = true;
@@ -410,23 +395,11 @@ void KFileItemModelRolesUpdater::slotItemsRemoved(const KItemRangeList &itemRang
 
     const bool allItemsRemoved = (m_model->count() == 0);
 
-#if HAVE_BALOO
-    if (m_balooFileMonitor) {
-        // Don't let the FileWatcher watch for removed items
-        if (allItemsRemoved) {
-            m_balooFileMonitor->clear();
-        } else {
-            QStringList newFileList;
-            const QStringList oldFileList = m_balooFileMonitor->files();
-            for (const QString &file : oldFileList) {
-                if (m_model->index(QUrl::fromLocalFile(file)) >= 0) {
-                    newFileList.append(file);
-                }
-            }
-            m_balooFileMonitor->setFiles(newFileList);
-        }
+    if (allItemsRemoved) {
+        // The folder changed: metadata reads queued for its items are no longer needed.
+        ++*m_metaDataGeneration;
+        m_pendingMetaData.clear();
     }
-#endif
 
     if (allItemsRemoved) {
         m_state = Idle;
@@ -814,52 +787,50 @@ void KFileItemModelRolesUpdater::resolveRecentlyChangedItems()
     updateChangedItems();
 }
 
-void KFileItemModelRolesUpdater::applyChangedBalooRoles(const QString &file)
+void KFileItemModelRolesUpdater::requestMetaDataRoles(const KFileItem& item)
 {
-#if HAVE_BALOO
-    const KFileItem item = m_model->fileItem(QUrl::fromLocalFile(file));
+    const QUrl url = item.url();
+    if (m_pendingMetaData.contains(url)) {
+        return;
+    }
+    m_pendingMetaData.insert(url);
 
-    if (item.isNull()) {
-        // itemUrl is not in the model anymore, probably because
+    const quint64 generation = *m_metaDataGeneration;
+    QFuture<QHash<QByteArray, QVariant>> future = QtConcurrent::run(static_cast<QThreadPool*>(s_metaDataPool()), [path = item.localPath(), mimeType = item.mimetype(), roles = m_roles, token = m_metaDataGeneration, generation]() {
+        if (*token != generation) {
+            return QHash<QByteArray, QVariant>();
+        }
+        return KFileMetaDataRolesProvider::instance().roleValues(path, mimeType, roles);
+    });
+    future.then(this, [this, url, generation](const QHash<QByteArray, QVariant>& values) {
+        applyMetaDataRoles(url, values, generation);
+    });
+}
+
+void KFileItemModelRolesUpdater::applyMetaDataRoles(const QUrl& url, const QHash<QByteArray, QVariant>& values, quint64 generation)
+{
+    if (generation != *m_metaDataGeneration) {
+        return;
+    }
+    m_pendingMetaData.remove(url);
+
+    const int index = m_model->index(url);
+    if (index < 0) {
+        // The item is not in the model anymore, probably because
         // the corresponding file has been deleted in the meantime.
         return;
     }
-    applyChangedBalooRolesForItem(item);
-#else
-    Q_UNUSED(file)
-#endif
-}
 
-void KFileItemModelRolesUpdater::applyChangedBalooRolesForItem(const KFileItem &item)
-{
-#if HAVE_BALOO
-    Baloo::File file(item.localPath());
-    file.load();
-
-    const KBalooRolesProvider &rolesProvider = KBalooRolesProvider::instance();
     QHash<QByteArray, QVariant> data;
-
-    const auto roles = rolesProvider.roles();
+    const auto roles = KFileMetaDataRolesProvider::instance().roles();
     for (const QByteArray &role : roles) {
         // Overwrite all the role values with an empty QVariant, because the roles
         // provider doesn't overwrite it when the property value list is empty.
         // See bug 322348
         data.insert(role, QVariant());
     }
-
-    QHashIterator<QByteArray, QVariant> it(rolesProvider.roleValues(file, m_roles));
-    while (it.hasNext()) {
-        it.next();
-        data.insert(it.key(), it.value());
-    }
-
-    const int index = m_model->index(item);
+    data.insert(values);
     setModelData(index, data);
-#else
-#ifndef Q_CC_MSVC
-    Q_UNUSED(item)
-#endif
-#endif
 }
 
 void KFileItemModelRolesUpdater::slotDirectoryContentsCountReceived(const QString &path, int count, long long size)
@@ -1201,7 +1172,7 @@ void KFileItemModelRolesUpdater::applySortRole(int index)
         startDirectorySizeCounting(item, index);
         return;
     } else {
-        // Probably the sort role is a baloo role - just determine all roles.
+        // Probably the sort role is a metadata role - just determine all roles.
         data = rolesData(item, index);
     }
 
@@ -1376,12 +1347,9 @@ QHash<QByteArray, QVariant> KFileItemModelRolesUpdater::rolesData(const KFileIte
         data.insert("iconOverlays", overlays);
     }
 
-#if HAVE_BALOO
-    if (m_balooFileMonitor) {
-        m_balooFileMonitor->addFile(item.localPath());
-        applyChangedBalooRolesForItem(item);
+    if (m_hasMetaDataRole && !item.localPath().isEmpty()) {
+        requestMetaDataRoles(item);
     }
-#endif
     return data;
 }
 

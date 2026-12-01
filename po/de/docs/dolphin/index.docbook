@@ -258,21 +258,7 @@
 >Seitenleiste <guilabel
 >Orte</guilabel
 ></link
->, die schnellen Zugriff auf Lesezeichen und Speichermedien ermöglicht. </para>
-<para
->Wenn die Desktop-Suche und die Dateiindizierung im Modul <guilabel
->Desktop-Suche</guilabel
-> in den &systemsettings; aktiviert sind, enthält die Seitenleiste <guilabel
->Zuletzt verwendet</guilabel
->-Einträge und ermöglicht die Suche nach <guilabel
->Dokumente</guilabel
->n, <guilabel
->Bilder</guilabel
->n, <guilabel
->Audio-Dateien</guilabel
-> und <guilabel
->Video</guilabel
->s. </para
+>, die schnellen Zugriff auf Lesezeichen und Speichermedien ermöglicht. </para
 ></listitem>
 
 <listitem
@@ -909,11 +895,10 @@ has all features from dolphin ?-->
 >Orte</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Die Seitenleiste <guilabel
 >Orte</guilabel
-> ist normalerweise auf der linken Seite des Arbeitsbereiches zu finden. Hier werden Orte angezeigt, die Sie als Lesezeichen verwendet haben. Außerdem werden hier Wechselmedien und -geräte, die an den Rechner angeschlossen sind, und kürzlich aufgerufene Einträge angezeigt. Hier ist zusätzlich noch eine Suche nach bestimmten Dateiarten möglich. Die Reihenfolge dieser Einträge kann durch Ziehen mit der Maus geändert werden. </para>
+> ist normalerweise auf der linken Seite des Arbeitsbereiches zu finden. Hier werden Orte angezeigt, die Sie als Lesezeichen verwendet haben. Außerdem werden hier Wechselmedien und -geräte, die an den Rechner angeschlossen sind, sowie Ihre zuletzt verwendeten Dateien und Orte angezeigt. Die Reihenfolge dieser Einträge kann durch Ziehen mit der Maus geändert werden. </para>
 
 <para
 >Die einfachste Art, einen Ordner zur Seitenleiste <guilabel
@@ -1030,8 +1015,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Suche nach Dateien und in Dateien</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >Mit &dolphin; können Sie nach Dateien und in Dateien suchen. Drücken Sie <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1045,92 +1028,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 > auf, so wird die <guilabel
 >Suchen</guilabel
->leiste angezeigt. Die Suche nach Dateien im aktuellen Order und allen Unterordnern ist bereits eingestellt. Geben Sie Text in die Suchleiste ein und die Suche startet sofort. <screenshot>
-<screeninfo
->Suche nach Dateien und nach Inhalt in Dateien</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Suche nach Dateien und nach Inhalt in Dateien</phrase>
-</textobject>
-<caption
-><para
->&dolphin; - Suche nach Dateien und nach Inhalt in Dateien</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+>leiste angezeigt. Die Suche nach Dateien im aktuellen Order und allen Unterordnern ist bereits eingestellt. Geben Sie Text in die Suchleiste ein und die Suche startet sofort. </para>
 <para
->Bei der Suche wird die Groß- oder Kleinschreibung nicht beachtet, es müssen keine Platzhalter um den Suchbegriff eingeben werden. Die Suche nach <userinput
->*foo*</userinput
-> and <userinput
->foo</userinput
-> haben das gleiche Ergebnis. Sie können jedoch Platzhalter innerhalb von Suchbegriffen verwenden. Dabei steht <userinput
+>Bei der Suche wird die Groß- oder Kleinschreibung nicht beachtet, und der Text wird an beliebiger Stelle im Namen gefunden. Der Text wird als regulärer Ausdruck gelesen: <userinput
+>.</userinput
+> steht für ein beliebiges Zeichen, und <userinput
 >*</userinput
-> für kein oder mehrere beliebige Zeichen, <userinput
+> und <userinput
 >?</userinput
-> nur für ein einzelnes Zeichen.</para>
+> wiederholen das Zeichen davor.</para>
 <para
->Diese Funktion kann mit laufenden Baloo-Diensten benutzt werden, ohne diese Dienste wird für die Suche ein zusätzliches Ein-/Ausgabemodul gestartet.</para>
-<para
->Die Einstellung von <guilabel
+><guilabel
+>Ab hier</guilabel
+> beschränkt die Suche auf den aktuellen Ordner und seine Unterordner, <guilabel
 >Überall</guilabel
-> mit aktivierten Baloo-Diensten sucht in allen indizierten Ordnern, ohne diese Dienste startet die Suche vom <replaceable
->Persönlichen Ordner</replaceable
-> des Benutzers.</para>
-<screenshot>
-<screeninfo
->Suche mit mehr Optionen</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Suche mit mehr Optionen</phrase>
-</textobject>
-<caption
-><para
->&dolphin; - Suche mit erweiterten Optionen.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Benutzen Sie den Knopf <guilabel
->Mehr Optionen</guilabel
->, um die <guilabel
->Suchen</guilabel
->leiste zu erweitern. Dies erlaubt es dem Benutzer, die Anzahl der Suchergebnisse einzuschränken.</para>
-<para
->Um eine Suche zu starten, wählen Sie einen oder mehrere Dateiarten (<guilabel
->Dokumente</guilabel
->, <guilabel
->Audio</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Bilder</guilabel
->), einen Zeitraum, eine Bewertung oder ein Stichwort aus, das Sie im Eingabefeld mit <userinput
->tag:<replaceable
->foo</replaceable
-></userinput
-> definiert haben.</para>
- 
- <para
->Um die Auswahl zurückzusetzen, verwenden Sie den Knopf <guibutton
->Auswahl aufheben</guibutton
->.</para>
-
-<para
->Alternativ können Sie diese Optionen in der Seitenleiste <guilabel
->Orte</guilabel
-> zusammen mit der <guilabel
->Filterleiste</guilabel
-> benutzen, um Dateien mit Baloo zu suchen oder die Suche auf ausgewählte Dateien einzugrenzen.</para>
+> durchsucht alle Ordner ab dem Wurzelordner. Mit dem Knopf <guilabel
+>Filtern</guilabel
+> legen Sie fest, ob <guilabel
+>Dateinamen</guilabel
+> oder <guilabel
+>Dateiinhalt</guilabel
+> durchsucht werden. &dolphin; durchsucht die Ordner selbst, daher ist kein Index nötig.</para>
 
 <para
 >Benutzen Sie das Speichersymbol, um eine Suche im Abschnitt <guilabel
@@ -1140,9 +1058,11 @@ context menu Icon Size? No different entries ?-->
 > zur späteren Verwendung zu speichern. </para>
 
 <para
->Im Auswahlfeld <guilabel
->Weitere Suchwerkzeuge</guilabel
-> finden Sie noch andere Möglichkeiten zum Suchen als Baloo. </para>
+>Für erweiterte Suchen öffnet das Menü <guilabel
+>Filtern</guilabel
+> <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

@@ -10,7 +10,9 @@
 #include "dolphin_export.h"
 #include "kitemviews/kitemmodelbase.h"
 
+#include <atomic>
 #include <list>
+#include <memory>
 
 #include "config-dolphin.h"
 #include <KFileItem>
@@ -30,14 +32,6 @@ namespace KIO
 {
 class PreviewJob;
 }
-
-#if HAVE_BALOO
-namespace Baloo
-{
-class FileMonitor;
-}
-#include <Baloo/IndexerConfig>
-#endif
 
 /**
  * @brief Resolves expensive roles asynchronously and applies them to the KFileItemModel.
@@ -252,8 +246,12 @@ private Q_SLOTS:
      */
     void resolveRecentlyChangedItems();
 
-    void applyChangedBalooRoles(const QString &file);
-    void applyChangedBalooRolesForItem(const KFileItem &file);
+    /**
+     * Reads the metadata roles of the local file @p item off the GUI thread and applies them
+     * with setModelData() once they are available.
+     */
+    void requestMetaDataRoles(const KFileItem& item);
+    void applyMetaDataRoles(const QUrl& url, const QHash<QByteArray, QVariant>& values, quint64 generation);
 
     void slotDirectoryContentsCountReceived(const QString &path, int count, long long size);
 
@@ -422,10 +420,11 @@ private:
 
     QList<KOverlayIconPlugin *> m_overlayIconsPlugin;
 
-#if HAVE_BALOO
-    Baloo::FileMonitor *m_balooFileMonitor;
-    Baloo::IndexerConfig m_balooConfig;
-#endif
+    // Whether a visible role is read from file metadata.
+    bool m_hasMetaDataRole = false;
+    // Increased whenever the folder or the roles change; queued reads for an older value are skipped.
+    std::shared_ptr<std::atomic<quint64>> m_metaDataGeneration = std::make_shared<std::atomic<quint64>>(0);
+    QSet<QUrl> m_pendingMetaData;
 };
 
 #endif

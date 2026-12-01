@@ -43,9 +43,7 @@ private:
     QUrl m_url;
     QRadioButton *m_localViewProps = nullptr;
     QRadioButton *m_globalViewProps = nullptr;
-#if HAVE_BALOO
     QCheckBox *m_showToolTips = nullptr;
-#endif
     QCheckBox *m_showSelectionToggle = nullptr;
     QCheckBox *m_renameInline = nullptr;
     QCheckBox *m_openArchivesAsFolder = nullptr;

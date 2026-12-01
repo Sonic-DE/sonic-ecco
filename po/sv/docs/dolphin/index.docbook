@@ -260,21 +260,7 @@
 ><guilabel
 >Platser</guilabel
 ></link
->, som tillhandahåller snabb åtkomst till platser med bokmärken och andra medier. </para>
-<para
->Om skrivbordssökning och filindexering är aktiverade i modulen <guilabel
->Skrivbordssökning</guilabel
-> i systeminställningarna, tillhandahåller panelen alternativet <guilabel
->Senaste</guilabel
-> och låter dig söka efter <guilabel
->Dokument</guilabel
->, <guilabel
->Bilder</guilabel
->, <guilabel
->Ljudfiler</guilabel
-> och <guilabel
->Videor</guilabel
->. </para
+>, som tillhandahåller snabb åtkomst till platser med bokmärken och andra medier. </para
 ></listitem>
 
 <listitem
@@ -911,13 +897,12 @@ has all features from dolphin ?-->
 >Platser</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Panelen <guilabel
 >Platser</guilabel
 > hittas normalt till vänster i fönstret. <guilabel
 >Platser</guilabel
-> visar alla ställen där du har lagt till ett bokmärke. Den visar också alla hårddiskar och media anslutna till datorn och senast använda objekt, samt låter dig söka efter vissa typer av filer. Ordningen av alternativen kan ändras genom att dra och släppa dem. </para>
+> visar alla ställen där du har lagt till ett bokmärke. Den visar också alla hårddiskar och media anslutna till datorn, samt dina senaste filer och platser. Ordningen av alternativen kan ändras genom att dra och släppa dem. </para>
 
 <para
 >Det enklaste sättet att lägga till en katalog i panelen <guilabel
@@ -1034,8 +1019,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Leta rätt på filer och sökning i filer</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin; klarar av att söka efter filer och efter innehåll i filer. Genom att trycka på <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1047,86 +1030,27 @@ context menu Icon Size? No different entries ?-->
 > <guimenuitem
 >Sök...</guimenuitem
 ></menuchoice
->, visas sökraden redo att söka efter filer i arbetskatalogen och eventuella underkataloger. Börja skriva i sökrutan så startar sökningen omedelbart. <screenshot>
-<screeninfo
->Sök efter filer och deras innehåll</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Sök efter filer och deras innehåll</phrase>
-</textobject>
-<caption
-><para
->Sökning i &dolphin; efter filer och deras innehåll.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+>, visas sökraden redo att söka efter filer i arbetskatalogen och eventuella underkataloger. Börja skriva i sökrutan så startar sökningen omedelbart. </para>
 <para
->Sökningen beror inte på skiftläge, och kräver inte omgivande jokertecken (<userinput
->*exempel*</userinput
-> och <userinput
->exempel</userinput
-> är likvärdiga), men det går att använda jokertecken inne i sökbegreppet. <userinput
+>Sökningen beror inte på skiftläge och hittar texten var som helst i ett namn. Texten tolkas som ett reguljärt uttryck: <userinput
+>.</userinput
+> matchar vilket tecken som helst, och <userinput
 >*</userinput
-> matchar noll eller flera tecken, <userinput
+> och <userinput
 >?</userinput
-> matchar endast ett tecken.</para>
+> upprepar tecknet före dem.</para>
 <para
->Funktionen kan användas med aktiva Baloo-tjänster. Utan dessa tjänster startas en I/O-slav för att tillhandahålla sökresultaten.</para>
-<para
->Alternativet <guilabel
+><guilabel
+>Härifrån</guilabel
+> begränsar sökningen till arbetskatalogen och dess underkataloger, och <guilabel
 >Överallt</guilabel
-> söker i alla indexerade kataloger med aktiva Baloo-tjänster. Utan Baloo startar alternativet sökningen i användarens hemkatalog.</para>
-<screenshot>
-<screeninfo
->Sökning med Fler alternativ</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Sökning med Fler alternativ</phrase>
-</textobject>
-<caption
-><para
->Sökning i &dolphin; med Fler alternativ.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Använd knappen <guilabel
->Fler alternativ</guilabel
-> för att utöka sökraden. Det erbjuder ett mycket bekvämt sätt för användaren att minska antalet sökresultat.</para>
-<para
->För att påbörja en sökning, markera en eller flera filtyper (<guilabel
->Dokument</guilabel
->, <guilabel
->Ljud</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Bilder</guilabel
->), en tidsperiod, betyg, och etikett om du har definierat någon via <userinput
->etikett:<replaceable
->exempel</replaceable
-></userinput
-> i inmatningsrutan.</para>
- 
- <para
->Det är möjligt att rensa markeringen genom att använda knappen <guibutton
->Rensa markering</guibutton
->.</para>
-
-<para
->Annars kan alternativen användas i panelen <guilabel
->Platser</guilabel
-> tillsammans med filterraden för att söka efter filer med Baloo, eller begränsa sökningen till filer som motsvarar filteruttrycket.</para>
+> söker i alla kataloger från roten och nedåt. Knappen <guilabel
+>Filter</guilabel
+> väljer om sökningen görs i <guilabel
+>Filnamn</guilabel
+> eller i <guilabel
+>Filinnehåll</guilabel
+>. &dolphin; söker direkt i katalogerna, så inget index behövs.</para>
 
 <para
 >Använd ikonen Spara för att spara en sökning i sektionen <guilabel
@@ -1136,9 +1060,11 @@ context menu Icon Size? No different entries ?-->
 > för att snabbt komma åt den i framtiden. </para>
 
 <para
->Använd kombinationslistan <guilabel
->Fler sökverktyg</guilabel
-> för att välja andra sökverktyg än Baloo. </para>
+>För mer avancerade sökningar öppnar menyn <guilabel
+>Filter</guilabel
+> <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

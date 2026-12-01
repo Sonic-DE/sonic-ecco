@@ -260,21 +260,7 @@
 >Panel  <guilabel
 >Tempat</guilabel
 ></link
->, yang menyediakan akses cepat untuk memarkahi lokasi dan disk atau media lain. </para>
-<para
->Jika pencarian desktop dan pengindeksan file telah difungsikan di dalam modul <guilabel
->Pencarian Desktop</guilabel
-> di dalam &systemsettings; si panel menyediakan item <guilabel
->Barusan</guilabel
-> dan memungkinkan kamu untuk mencari <guilabel
->Documen</guilabel
->, <guilabel
->Citra</guilabel
->, <guilabel
->File Audio</guilabel
-> dan <guilabel
->Video</guilabel
->. </para
+>, yang menyediakan akses cepat untuk memarkahi lokasi dan disk atau media lain. </para
 ></listitem>
 
 <listitem
@@ -911,13 +897,12 @@ has all features from dolphin ?-->
 >Tempat</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Panel <guilabel
 >Tempat</guilabel
 > secara bakunya adalah berlokasi di sebelah kiri window. Panel <guilabel
 >Tempat</guilabel
-> menampilkan lokasi apa pun markah yang kamu miliki. Ini juga menampilkan disk atau media apa pun yang dilampirkan ke komputer, item-item yang diakses barusan dan memungkinkanmu untuk mencari tipe file tertentu. Urutan entri-entri tersebut bisa diubah dengan cara seret dan letakkan. </para>
+> menampilkan lokasi apa pun markah yang kamu miliki. Ini juga menampilkan disk atau media apa pun yang dilampirkan ke komputer, serta file dan lokasi yang baru-baru ini kamu gunakan. Urutan entri-entri tersebut bisa diubah dengan cara seret dan letakkan. </para>
 
 <para
 >Cara termudah untuk menambahkan folder ke panel <guilabel
@@ -997,8 +982,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Menemukan File dan Pencarian di dalam File</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin; memiliki kemampuan pencarian file dan konten di dalam file. Jika <keycombo action="simul"
 > &Ctrl;<keycap
@@ -1012,83 +995,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 > digunakan, bilah <guilabel
 >Cari</guilabel
-> akan membuka pengesetan yang siap untuk mencari file terhadap folder saat ini dan sub-folder apa pun. Mulai mengetik ke dalam kotak input cari dan pencarian segera dimulai. <screenshot>
-<screeninfo
->Cari file-file dan konten di dalam file</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="nepomuk-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Cari file-file dan konten di dalam file</phrase>
-</textobject>
-<caption
-><para
->&dolphin; mencari file-file dan konten di dalam file.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> akan membuka pengesetan yang siap untuk mencari file terhadap folder saat ini dan sub-folder apa pun. Mulai mengetik ke dalam kotak input cari dan pencarian segera dimulai. </para>
 <para
->Pencarian adalah tidak sensitif huruf, dan tidak perlu seputar wildcards (<userinput
->*foo*</userinput
-> dan <userinput
->foo</userinput
-> adalah setara), tapi kamu bisa menggunakan wildcards di sisi pencarian istilah. <userinput
+>Pencarian tidak membedakan huruf besar dan kecil dan menemukan teks di bagian mana pun dari nama. Teks dibaca sebagai ekspresi reguler: <userinput
+>.</userinput
+> cocok dengan karakter apa pun, sedangkan <userinput
 >*</userinput
-> akan cocok dengan nol dan karakter selebihnya, <userinput
+> dan <userinput
 >?</userinput
-> hanyalah satu karakter tunggal.</para>
+> mengulang karakter sebelumnya.</para>
 <para
->Fitur ini bisa digunakan dengan menjalankan layanan Baloo; tanpa layanan tersebut KIOSlave diluncurkan untuk menyediakan hasil pencarian.</para>
-<para
->Opsi dari <guilabel
->Di Mana-mana</guilabel
-> dengan layanan Baloo yang diaktifkan akan mencari di semua folder yang diindeks, tanpa Baloo opsi ini memulai pencarian dari folder <replaceable
->Beranda</replaceable
-> pengguna.</para>
-<screenshot>
-<screeninfo
->Mencari dengan Opsi Selebihnya</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="nepomuk-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Mencari dengan Opsi Selebihnya</phrase>
-</textobject>
-<caption
-><para
->Mencari di &dolphin; dengan Opsi Selebihnya.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Gunakan tombol <guilabel
->Opsi Selebihnya</guilabel
-> untuk meluaskan bilah <guilabel
->Cari</guilabel
->. Ini menyediakan cara yang nyaman untuk pengguna untuk menciutkan sejumlah hasil pencarian.</para>
-<para
->Untuk memulai pencarian pilihlah satu atau lebih tipe file (<guilabel
->Dokumen</guilabel
->, <guilabel
->Audio</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Citras</guilabel
->), sebuah periode waktu dan peringkat</para>
-
-<para
->Selain itu kamu bisa menggunakan opsi tersebut di dalam panel <guilabel
->Tempat</guilabel
-> bersama dengan bilah <guilabel
+><guilabel
+>Here</guilabel
+> membatasi pencarian pada folder saat ini dan sub-foldernya, dan <guilabel
+>Di Mana Saja</guilabel
+> mencari di semua folder mulai dari akar. Tombol <guilabel
 >Filter</guilabel
-> untuk menemukan file menggunakan Baloo atau batas pencarian untuk file-file yang sesuai ekspresi flter.</para>
+> memilih apakah yang dicari adalah <guilabel
+>File names</guilabel
+> atau <guilabel
+>File contents</guilabel
+>. &dolphin; mencari langsung di folder-folder itu sendiri, jadi tidak memerlukan indeks.</para>
 
 <para
 >Gunakan ikon Simpan untuk menyimpan pencarian ke bagian <guilabel
@@ -1096,11 +1023,13 @@ context menu Icon Size? No different entries ?-->
 > di dalam panel <guilabel
 >Tempat</guilabel
 > untuk secara cepat mengaksesnya kembali di kemudian nanti. </para>
-<!--FIXME 16.12
-https://git.reviewboard.kde.org/r/123883/
-Add prototype of a "More search tools..." button
--->
 
+<para
+>Untuk pencarian yang lebih lanjut, menu <guilabel
+>Filter</guilabel
+> membuka <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

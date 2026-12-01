@@ -14,9 +14,6 @@
 #include "views/zoomlevelinfo.h"
 #include "views/zoomwidgetaction.h"
 
-#if HAVE_BALOO
-#include <Baloo/IndexerConfig>
-#endif
 #include <KActionCategory>
 #include <KActionCollection>
 #include <KActionMenu>
@@ -453,12 +450,6 @@ QActionGroup *DolphinViewActionHandler::createFileItemRolesActionGroup(const QSt
     KActionMenu *groupMenu = nullptr;
     QActionGroup *groupMenuGroup = nullptr;
 
-    bool indexingEnabled = false;
-#if HAVE_BALOO
-    Baloo::IndexerConfig config;
-    indexingEnabled = config.fileIndexingEnabled();
-#endif
-
     const QList<KFileItemModel::RoleInfo> rolesInfo = KFileItemModel::rolesInformation();
     for (const KFileItemModel::RoleInfo &info : rolesInfo) {
         if (!isSortGroup && !isGroupGroup && info.role == "text") {
@@ -495,9 +486,6 @@ QActionGroup *DolphinViewActionHandler::createFileItemRolesActionGroup(const QSt
         }
         action->setText(info.translation);
         action->setData(info.role);
-
-        const bool enable = (!info.requiresBaloo && !info.requiresIndexer) || (info.requiresBaloo) || (info.requiresIndexer && indexingEnabled);
-        action->setEnabled(enable);
 
         if (isSortGroup) {
             m_sortByActions.insert(info.role, action);

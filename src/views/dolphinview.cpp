@@ -29,9 +29,6 @@
 #include "views/tooltips/tooltipmanager.h"
 #include "zoomlevelinfo.h"
 
-#if HAVE_BALOO
-#include <Baloo/IndexerConfig>
-#endif
 #include <KColorScheme>
 #include <KDesktopFile>
 #include <KDirModel>
@@ -251,10 +248,8 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
     KItemListSelectionManager *selectionManager = controller->selectionManager();
     connect(selectionManager, &KItemListSelectionManager::selectionChanged, this, &DolphinView::slotSelectionChanged);
 
-#if HAVE_BALOO
     m_toolTipManager = new ToolTipManager(this);
     connect(m_toolTipManager, &ToolTipManager::urlActivated, this, &DolphinView::urlActivated);
-#endif
 
     m_versionControlObserver = new VersionControlObserver(this);
     m_versionControlObserver->setView(this);
@@ -1335,12 +1330,6 @@ void DolphinView::slotHeaderContextMenuRequested(const QPointF &pos)
     KItemListView *view = m_container->controller()->view();
     const QList<QByteArray> visibleRolesSet = view->visibleRoles();
 
-    bool indexingEnabled = false;
-#if HAVE_BALOO
-    Baloo::IndexerConfig config;
-    indexingEnabled = config.fileIndexingEnabled();
-#endif
-
     QString groupName;
     QMenu *groupMenu = nullptr;
 
@@ -1369,9 +1358,6 @@ void DolphinView::slotHeaderContextMenuRequested(const QPointF &pos)
         action->setChecked(visibleRolesSet.contains(info.role));
         action->setData(info.role);
         action->setToolTip(info.tooltip);
-
-        const bool enable = (!info.requiresBaloo && !info.requiresIndexer) || (info.requiresBaloo) || (info.requiresIndexer && indexingEnabled);
-        action->setEnabled(enable);
     }
 
     rawMenu->addSeparator();
@@ -1488,12 +1474,10 @@ void DolphinView::slotItemHovered(int index)
         const QPoint pos = m_container->mapToGlobal(itemRect.topLeft().toPoint());
         itemRect.moveTo(pos);
 
-#if HAVE_BALOO
         auto nativeParent = nativeParentWidget();
         if (nativeParent) {
             m_toolTipManager->showToolTip(item, itemRect, nativeParent->windowHandle());
         }
-#endif
     }
 
     Q_EMIT requestItemInfo(item);
@@ -2097,11 +2081,7 @@ void DolphinView::restoreViewSettingsToDefaults()
 void DolphinView::hideToolTip(const ToolTipManager::HideBehavior behavior)
 {
     if (GeneralSettings::showToolTips()) {
-#if HAVE_BALOO
         m_toolTipManager->hideToolTip(behavior);
-#else
-        Q_UNUSED(behavior)
-#endif
     } else if (m_mode == DolphinView::IconsView) {
         QToolTip::hideText();
     }

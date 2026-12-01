@@ -1211,8 +1211,6 @@ QList<KFileItemModel::RoleInfo> KFileItemModel::rolesInformation()
                     // menus tries to put the actions into sub menus otherwise.
                     info.group = QString();
                 }
-                info.requiresBaloo = map[i].requiresBaloo;
-                info.requiresIndexer = map[i].requiresIndexer;
                 if (!map[i].tooltipTranslation.isEmpty()) {
                     info.tooltip = map[i].tooltipTranslation.toString();
                 } else {
@@ -3119,7 +3117,7 @@ const KFileItemModel::RoleInfoMap *KFileItemModel::rolesInfoMap(int &count)
 {
     static const RoleInfoMap rolesInfoMap[] = {
         // clang-format off
-    //  |         role           |        roleType        |                role translation          |         group translation                                        | requires Baloo | requires indexer
+    //  |         role           |        roleType        |                role translation          |         group translation                                        | from metadata  | from extraction
         { nullptr,               NoRole,                  KLazyLocalizedString(),                    KLazyLocalizedString(),        KLazyLocalizedString(),                    false,           false },
         { "text",                NameRole,                kli18nc("@label", "Name"),                 KLazyLocalizedString(),        KLazyLocalizedString(),                    false,           false },
         { "size",                SizeRole,                kli18nc("@label", "Size"),                 KLazyLocalizedString(),        KLazyLocalizedString(),                    false,           false },

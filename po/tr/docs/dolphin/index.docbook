@@ -288,21 +288,7 @@
 ><guilabel
 >Yerler</guilabel
 > paneli</link
->, yer imlerine eklenmiş konumlara, disklere ve diğer ortamlara tez erişim sağlar. </para>
-<para
->Masaüstü arama ve dosya indeksleme, &systemsettings;’nın <guilabel
->Dosya Arama</guilabel
-> modülünde etkinleştirilmişse panel, <guilabel
->Son Kullanılan</guilabel
-> ögeleri gösterir ve <guilabel
->Belgeleri</guilabel
->, <guilabel
->Görselleri</guilabel
->, <guilabel
->Ses Dosyalarını</guilabel
-> ve <guilabel
->Videoları</guilabel
-> aramanıza izin verir. </para
+>, yer imlerine eklenmiş konumlara, disklere ve diğer ortamlara tez erişim sağlar. </para
 ></listitem>
 
 <listitem
@@ -932,13 +918,12 @@ has all features from dolphin ?-->
 >Yerler</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 ><guilabel
 >Yerler</guilabel
 > paneli, öntanımlı olarak pencerenin solunda konumlanır. <guilabel
 >Yerler</guilabel
-> paneli, yer imlerine eklediğiniz tüm yerleri gösterir. Ayrıca, bilgisayara bağlı herhangi bir disk veya ortam, yakın zamanda erişilen ögeleri de gösterir ve belirli türde dosyaları aramanıza izin verir. Bu girdilerin sırası sürükle ve bırak yöntemiyle değiştirilebilir. </para>
+> paneli, yer imlerine eklediğiniz tüm yerleri gösterir. Ayrıca, bilgisayara bağlı herhangi bir disk veya ortamı ve son kullandığınız dosyaları ve konumları da gösterir. Bu girdilerin sırası sürükle ve bırak yöntemiyle değiştirilebilir. </para>
 
 <para
 ><guilabel
@@ -1055,8 +1040,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Dosyaları Bulma ve Dosyalar İçinde Arama</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >&dolphin;, dosyaları ve dosya içeriğini arama yeteneğine sahiptir. <keycombo action="simul"
 > &Ctrl;<keycap
@@ -1070,92 +1053,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 > seçeneği kullanıldığında, <guilabel
 >Arama</guilabel
-> çubuğu, geçerli klasörü ve onun alt klasörlerini aramak için ayarlı bir biçimde görünür. Giriş kutusuna yazmaya başladığınızda arama anında başlatılır. <screenshot>
-<screeninfo
->Dosyaları ve dosya içeriğini ara</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Dosyaları ve dosya içeriğini ara</phrase>
-</textobject>
-<caption
-><para
->&dolphin;, dosyalarda ve dosya içeriğinde arama yapıyor.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> çubuğu, geçerli klasörü ve onun alt klasörlerini aramak için ayarlı bir biçimde görünür. Giriş kutusuna yazmaya başladığınızda arama anında başlatılır. </para>
 <para
->Arama BÜYÜK/küçük harf duyarlı değildir ve çevreleyen joker karakterlere gereksinim duymaz (<userinput
->*foo*</userinput
-> ve <userinput
->foo</userinput
-> aynı şeydir); ancak arama teriminin içinde joker karakterleri kullanabilirsiniz. <userinput
+>Arama BÜYÜK/küçük harf duyarlı değildir ve metni adın herhangi bir yerinde bulur. Metin bir düzenli ifade olarak okunur: <userinput
+>.</userinput
+> herhangi bir karakterle eşleşir, <userinput
 >*</userinput
-> sıfır veya daha çok karakterle eşleşir, <userinput
+> ve <userinput
 >?</userinput
-> yalnızca tek bir karakterle.</para>
-<para
->Bu özellik, çalışan Baloo hizmetleriyle birlikte kullanılabilir; bu hizmetler olmadan, arama sonuçlarını sağlamak için bir KIOSlave başlatılır.</para>
-<para
->Etkinleştirilmiş Baloo hizmetleriyle <guilabel
->Her Yerde</guilabel
-> seçeneği tüm indekslenmiş klasörlerde arama yapar, Baloo olmadan bu seçenek aramayı kullanıcının <replaceable
->Ana Klasör</replaceable
->’ünden başlatır.</para>
-<screenshot>
-<screeninfo
->Daha Fazla Seçenek ile Ara</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Daha Fazla Seçenek ile Ara</phrase>
-</textobject>
-<caption
-><para
->Daha Fazla Seçenek ile &dolphin;’de arama</para
-></caption>
-</mediaobject>
-</screenshot>
-
+> ise kendilerinden önceki karakteri yineler.</para>
 <para
 ><guilabel
->Arama</guilabel
-> çubuğunu genişletmek için <guilabel
->Diğer Seçenekler</guilabel
-> düğmesini kullanın. Bu, kullanıcının arama sonuçlarının sayısını küçültmesi için çok rahat bir yol sağlar.</para>
-<para
->Bir arama başlatmak için bir veya daha fazla dosya türü (<guilabel
->Belgeler</guilabel
->, <guilabel
->Ses</guilabel
->, <guilabel
->Video</guilabel
->, <guilabel
->Görseller</guilabel
->), bir zaman aralığı, derecelendirme ve eğer <userinput
->tag:<replaceable
->foo</replaceable
-></userinput
-> aracılığıyla giriş kutusunda herhangi bir etiket tanımladıysanız etiket seçin.</para>
- 
- <para
-><guibutton
->Seçimi Temizle</guibutton
-> düğmesini kullanarak seçimi temizlemek olanaklıdır.</para>
-
-<para
->Alternatif olarak, <guilabel
->Yerler</guilabel
-> panelindeki bu seçenekleri Baloo kullanarak dosyaları bulmak için <guilabel
+>Burada</guilabel
+> aramayı geçerli klasör ve alt klasörleriyle sınırlar, <guilabel
+>Her Yerde</guilabel
+> ise kökten başlayarak tüm klasörlerde arar. <guilabel
 >Süzgeç</guilabel
-> çubuğuyla birlikte kullanabilir veya aramayı süzgeç ifadesiyle eşleşen dosyalarla sınırlandırabilirsiniz.</para>
+> düğmesi, aramanın <guilabel
+>Dosya adları</guilabel
+> içinde mi yoksa <guilabel
+>Dosya içeriği</guilabel
+> içinde mi yapılacağını seçer. &dolphin; klasörlerin kendisinde arama yapar; bu nedenle bir indekse gerek yoktur.</para>
 
 <para
 >Bir aramaya gelecekte yeniden tez erişmek üzere <guilabel
@@ -1165,9 +1083,11 @@ context menu Icon Size? No different entries ?-->
 > bölümüne kaydetmek için Kaydet simgesini kullanın. </para>
 
 <para
->Baloo dışındaki diğer arama araçlarını seçmek için <guilabel
->Diğer Arama Araçları</guilabel
-> açılır listesini kullanın. </para>
+>Daha gelişmiş aramalar için <guilabel
+>Süzgeç</guilabel
+> menüsü <application
+>KFind</application
+>’ı açar. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

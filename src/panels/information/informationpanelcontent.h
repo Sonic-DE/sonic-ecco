@@ -30,10 +30,7 @@ namespace KIO
 class PreviewJob;
 }
 
-namespace Baloo
-{
-class FileMetaDataWidget;
-}
+class MetaDataWidget;
 
 /**
  * @brief Manages the widgets that display the meta information
@@ -148,7 +145,7 @@ private:
     PixmapViewer *m_preview;
     MediaWidget *m_mediaWidget;
     QTextEdit *m_nameLabel;
-    Baloo::FileMetaDataWidget *m_metaDataWidget;
+    MetaDataWidget* m_metaDataWidget;
     QScrollArea *m_metaDataArea;
     QLabel *m_configureLabel;
     QDialogButtonBox *m_configureButtons;

@@ -288,21 +288,7 @@
 ><guilabel
 >Locais</guilabel
 ></link
->, que fornece acesso rápido aos locais marcados como favoritos e aos outros discos e dispositivos. </para>
-<para
->Se a pesquisa no desktop e a indexação de arquivos estiverem ativadas no módulo de <guilabel
->Pesquisa no Desktop</guilabel
-> das &systemsettings;, o painel também irá apresentar os itens <guilabel
->Recentes</guilabel
-> e permitirá pesquisar por <guilabel
->Documentos</guilabel
->, <guilabel
->Imagens</guilabel
->, <guilabel
->Arquivos de áudio</guilabel
-> e <guilabel
->Vídeo</guilabel
->. </para
+>, que fornece acesso rápido aos locais marcados como favoritos e aos outros discos e dispositivos. </para
 ></listitem>
 
 <listitem
@@ -939,11 +925,10 @@ has all features from dolphin ?-->
 >Locais</title>
 <!--FIXME difference between places panel in dolphin + kde filedialog + konqueror:
 context menu Icon Size? No different entries ?-->
-<!--Four groups: Places = Folders, Devices, Recent and with Baloo Search For -->
 <para
 >Por padrão, o painel <guilabel
 >Locais</guilabel
-> aparece à esquerda da janela. Ele mostra todos os locais que estiverem marcados como favoritos, os dispositivos de armazenamento conectados ao computador, os itens acessados recentemente e permite-lhe pesquisar por certos tipos de arquivos. A ordem desses elementos poderá ser alterada com a ação arrastar e soltar. </para>
+> aparece à esquerda da janela. Ele mostra todos os locais que estiverem marcados como favoritos, os dispositivos de armazenamento conectados ao computador e os seus arquivos e locais recentes. A ordem desses elementos poderá ser alterada com a ação arrastar e soltar. </para>
 
 <para
 >A forma mais simples de adicionar uma pasta ao painel <guilabel
@@ -1058,8 +1043,6 @@ context menu Icon Size? No different entries ?-->
 <sect2 id="finding-searching-in-file">
 <title
 >Localizar arquivos e pesquisar no conteúdo do arquivos</title>
-<!-- FIXME search in hidden files + folders View -> Show Hidden Files has to be enabled ? -->
-<!-- https://bugs.kde.org/show_bug.cgi?id=361557 No clear way to open configuration dialog for Baloo search engine -->
 <para
 >O &dolphin; é capaz de procurar pelo nome e também pelo conteúdo dos arquivos. Se pressionar <keycombo action="simul"
 >&Ctrl;<keycap
@@ -1073,92 +1056,27 @@ context menu Icon Size? No different entries ?-->
 > </menuchoice
 >, a barra de <guilabel
 >Pesquisa</guilabel
-> irá abrir já configurada com a pesquisa dentro da pasta atual e das suas subpastas. <screenshot>
-<screeninfo
->Pesquisar por nome dos arquivos e pelo seu conteúdo</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Pesquisar por nome dos arquivos e pelo seu conteúdo</phrase>
-</textobject>
-<caption
-><para
->O &dolphin; executando uma pesquisa pelos arquivos e pelo seu conteúdo.</para
-></caption>
-</mediaobject>
-</screenshot>
-</para>
+> irá abrir já configurada com a pesquisa dentro da pasta atual e das suas subpastas. Comece a digitar no campo de pesquisa e a pesquisa começa imediatamente. </para>
 <para
->A pesquisa não faz distinção entre maiúsculas e minúsculas, nem necessita de caracteres especiais no início ou no fim do termo (<userinput
->*nome*</userinput
-> e <userinput
->nome</userinput
-> são equivalentes), mas você poderá usar caracteres especiais dentro do termo a pesquisar. O <userinput
+>A pesquisa não faz distinção entre maiúsculas e minúsculas e encontra o texto em qualquer parte do nome. O texto é lido como uma expressão regular: <userinput
+>.</userinput
+> corresponde a qualquer caractere, e <userinput
 >*</userinput
-> irá corresponder a zero ou mais caracteres, enquanto o <userinput
+> e <userinput
 >?</userinput
-> só corresponde a um caractere.</para>
+> repetem o caractere anterior.</para>
 <para
->Esta funcionalidade pode ser usada com os serviços do Baloo que estiverem em execução. Sem esses serviços, um KIOSlave será executado para fornecer os resultados da pesquisa.</para>
-<para
->Com os serviços do Baloo ativos, a opção <guilabel
->Em todos os lugares</guilabel
-> irá pesquisar em todas as pastas indexadas; sem o Baloo, esta opção inicia a pesquisa a partir da <replaceable
->Pasta Pessoal</replaceable
-> do usuário.</para>
-<screenshot>
-<screeninfo
->Pesquisa com mais opções</screeninfo>
-<mediaobject>
-<imageobject>
-<imagedata fileref="baloo-search-more-options.png" format="PNG"/>
-</imageobject>
-<textobject>
-<phrase
->Pesquisa com mais opções</phrase>
-</textobject>
-<caption
-><para
->O &dolphin; em pesquisa com mais opções.</para
-></caption>
-</mediaobject>
-</screenshot>
-
-<para
->Use o botão <guilabel
->Mais opções</guilabel
-> para expandir a barra <guilabel
->Pesquisar</guilabel
->. Isto oferece uma forma muito confortável para o usuário reduzir o número de resultados da pesquisa.</para>
-<para
->Para iniciar uma pesquisa, selecione um ou mais tipos de arquivo (<guilabel
->Documentos</guilabel
->, <guilabel
->Áudio</guilabel
->, <guilabel
->Vídeo</guilabel
->, <guilabel
->Imagens</guilabel
->), um período de tempo, classificação e tag, se você tiver definido alguma via <userinput
->tag:<replaceable
->foo</replaceable
-></userinput
-> na caixa de entrada.</para>
- 
- <para
->É possível limpar a seleção usando o botão <guibutton
->Limpar seleção</guibutton
->.</para>
-
-<para
->Alternativamente, você poderá usar estas opções no painel <guilabel
->Locais</guilabel
->, em conjunto com a barra de <guilabel
->Filtro</guilabel
-> para localizar arquivos com o Baloo ou limitar a pesquisa aos arquivos que corresponderem à expressão do filtro.</para>
+><guilabel
+>Aqui</guilabel
+> limita a pesquisa à pasta atual e às suas subpastas, e <guilabel
+>Em qualquer lugar</guilabel
+> pesquisa em todas as pastas a partir da raiz. O botão <guilabel
+>Filtrar</guilabel
+> escolhe se a pesquisa é feita nos <guilabel
+>Nomes de arquivo</guilabel
+> ou no <guilabel
+>Conteúdo do arquivo</guilabel
+>. O &dolphin; pesquisa diretamente nas pastas, por isso não é necessário nenhum índice.</para>
 
 <para
 >Use o ícone Salvar para salvar uma busca da seção <guilabel
@@ -1168,9 +1086,11 @@ context menu Icon Size? No different entries ?-->
 > para acessá-la rapidamente no futuro. </para>
 
 <para
->Use a lista suspensa <guilabel
->Mais ferramentas de pesquisa</guilabel
-> para selecionar outras ferramentas de pesquisa além do Baloo. </para>
+>Para pesquisas mais avançadas, o menu <guilabel
+>Filtrar</guilabel
+> abre o <application
+>KFind</application
+>. </para>
 </sect2>
 
 <sect2 id="mounting-storage-media">

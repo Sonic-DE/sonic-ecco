@@ -189,16 +189,16 @@ ecm_qt_declare_logging_category(dolphinprivate
     EXPORT DOLPHIN
 )
 
-if(HAVE_BALOO)
-    target_sources(dolphinprivate PRIVATE
-        views/tooltips/dolphinfilemetadatawidget.cpp
-        views/tooltips/tooltipmanager.cpp
-        kitemviews/private/kbaloorolesprovider.cpp
-        views/tooltips/dolphinfilemetadatawidget.h
-        views/tooltips/tooltipmanager.h
-        kitemviews/private/kbaloorolesprovider.h
-    )
-endif()
+target_sources(dolphinprivate PRIVATE
+    views/metadata/metadatawidget.cpp
+    views/tooltips/dolphinfilemetadatawidget.cpp
+    views/tooltips/tooltipmanager.cpp
+    kitemviews/private/kfilemetadatarolesprovider.cpp
+    views/metadata/metadatawidget.h
+    views/tooltips/dolphinfilemetadatawidget.h
+    views/tooltips/tooltipmanager.h
+    kitemviews/private/kfilemetadatarolesprovider.h
+)
 
 kconfig_add_kcfg_files(dolphinprivate
     settings/dolphin_compactmodesettings.kcfgc
@@ -240,14 +240,6 @@ target_link_libraries(
 
     ${FTS_LIB}
 )
-
-if(HAVE_BALOO)
-    target_link_libraries(
-        dolphinprivate PUBLIC
-        KF6::Baloo
-        KF6::BalooWidgets
-    )
-endif()
 
 set_target_properties(dolphinprivate PROPERTIES
     VERSION ${DOLPHINPRIVATE_VERSION}
@@ -314,13 +306,8 @@ target_sources(dolphinstatic PRIVATE
     panels/terminal/terminalpanel.cpp
     search/bar.cpp
     search/barsecondrowflowlayout.cpp
-    search/chip.cpp
     search/dolphinquery.cpp
     search/popup.cpp
-    search/selectors/dateselector.cpp
-    search/selectors/filetypeselector.cpp
-    search/selectors/minimumratingselector.cpp
-    search/selectors/tagsselector.cpp
     search/widgetmenu.cpp
     selectionmode/actiontexthelper.cpp
     selectionmode/actionwithwidget.cpp
@@ -383,13 +370,8 @@ target_sources(dolphinstatic PRIVATE
     panels/terminal/terminalpanel.h
     search/bar.h
     search/barsecondrowflowlayout.h
-    search/chip.h
     search/dolphinquery.h
     search/popup.h
-    search/selectors/dateselector.h
-    search/selectors/filetypeselector.h
-    search/selectors/minimumratingselector.h
-    search/selectors/tagsselector.h
     search/widgetmenu.h
     selectionmode/actiontexthelper.h
     selectionmode/actionwithwidget.h
@@ -424,29 +406,27 @@ target_sources(dolphinstatic PRIVATE
     global.h
 )
 
-if(HAVE_BALOO)
-    target_sources(dolphinstatic PRIVATE
-        panels/information/informationpanel.cpp
-        panels/information/informationpanelcontent.cpp
-        panels/information/pixmapviewer.cpp
-        panels/information/mediawidget.cpp
-        settings/interface/panelsettingspage.cpp
-        panels/information/informationpanel.h
-        panels/information/informationpanelcontent.h
-        panels/information/pixmapviewer.h
-        panels/information/mediawidget.h
-        settings/interface/panelsettingspage.h
-    )
+target_sources(dolphinstatic PRIVATE
+    panels/information/informationpanel.cpp
+    panels/information/informationpanelcontent.cpp
+    panels/information/pixmapviewer.cpp
+    panels/information/mediawidget.cpp
+    settings/interface/panelsettingspage.cpp
+    panels/information/informationpanel.h
+    panels/information/informationpanelcontent.h
+    panels/information/pixmapviewer.h
+    panels/information/mediawidget.h
+    settings/interface/panelsettingspage.h
+)
 
-    kconfig_add_kcfg_files(dolphinstatic
-        panels/information/dolphin_informationpanelsettings.kcfgc
-    )
+kconfig_add_kcfg_files(dolphinstatic
+    panels/information/dolphin_informationpanelsettings.kcfgc
+)
 
-    target_link_libraries(dolphinstatic
-        Qt::Multimedia
-        Qt::MultimediaWidgets
-    )
-endif()
+target_link_libraries(dolphinstatic
+    Qt::Multimedia
+    Qt::MultimediaWidgets
+)
 
 if(HAVE_KUSERFEEDBACK)
     target_sources(dolphinstatic PRIVATE
