@@ -137,7 +137,7 @@ void ToolTipManager::startContentRetrieval()
     const QStringList plugins = globalConfig.readEntry("Plugins", KIO::PreviewJob::defaultPlugins());
     KIO::PreviewJob *job = new KIO::PreviewJob(KFileItemList() << m_item, QSize(512, 512), &plugins);
     job->setDevicePixelRatio(m_fileMetaDataWidget->devicePixelRatioF());
-    job->setIgnoreMaximumSize(m_item.isLocalFile() && !m_item.isSlow());
+    job->setIgnoreMaximumSize(m_item.isLocalFile() && !m_item.isOnRemoteStorage());
     if (job->uiDelegate()) {
         KJobWidgets::setWindow(job, qApp->activeWindow());
     }

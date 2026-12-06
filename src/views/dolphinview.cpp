@@ -2309,7 +2309,7 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
             } else
 #endif
                 // Confirm potentially changing the file type.
-                if (GeneralSettings::confirmRenameFileType() && oldItem.isFile() && oldItem.isLocalFile() && !oldItem.isSlow() && oldItem.isMimeTypeKnown()) {
+                if (GeneralSettings::confirmRenameFileType() && oldItem.isFile() && oldItem.isLocalFile() && !oldItem.isOnRemoteStorage() && oldItem.isMimeTypeKnown()) {
                     QMimeDatabase db;
                     const QMimeType oldMimeType = db.mimeTypeForName(oldItem.mimetype());
 

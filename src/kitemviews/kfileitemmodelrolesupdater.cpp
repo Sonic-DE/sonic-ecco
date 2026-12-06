@@ -1240,7 +1240,7 @@ void KFileItemModelRolesUpdater::startDirectorySizeCounting(const KFileItem &ite
         resetSizeData(index);
     }
 
-    if (ContentDisplaySettings::directorySizeMode() == ContentDisplaySettings::EnumDirectorySizeMode::ContentCount || item.isSlow()) {
+    if (ContentDisplaySettings::directorySizeMode() == ContentDisplaySettings::EnumDirectorySizeMode::ContentCount || item.isOnRemoteStorage()) {
         // fastpath no recursion necessary
         auto data = m_model->data(index);
         if (data.value("size") == -2) {

@@ -185,7 +185,7 @@ ViewProperties::ViewProperties(const QUrl &url)
         bool useDestinationDir = !isPartOfHome(m_filePath);
         if (!useDestinationDir) {
             const KFileItem fileItem(url);
-            useDestinationDir = fileItem.isSlow();
+            useDestinationDir = fileItem.isOnRemoteStorage();
         }
 
         if (!useDestinationDir) {
