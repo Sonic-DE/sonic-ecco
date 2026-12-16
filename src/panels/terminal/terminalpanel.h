@@ -69,8 +69,11 @@ protected:
     bool urlChanged() override;
 
     void showEvent(QShowEvent *event) override;
+    void paintEvent(QPaintEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
 
 private Q_SLOTS:
+    void updateBlur();
     void slotMostLocalUrlResult(KJob *job);
     void slotKonsolePartCurrentDirectoryChanged(const QString &dir);
 

@@ -69,6 +69,7 @@
 #include <KToggleAction>
 #include <KToolBar>
 #include <KToolBarPopupAction>
+#include <KToolsArea>
 #include <KUrlComboBox>
 #include <KUrlNavigator>
 #include <KWindowSystem>
@@ -143,6 +144,11 @@ DolphinMainWindow::DolphinMainWindow()
 #ifndef Q_OS_WIN
     setWindowFlags(Qt::WindowContextHelpButtonHint);
 #endif
+    // With the shared titlebar settings on, the terminal panel can show the desktop through its
+    // profile's opacity. Set before the native window exists.
+    if (KToolsArea::settings(KSharedConfig::openConfig(), qAppName()).enabled) {
+        setAttribute(Qt::WA_TranslucentBackground);
+    }
     setComponentName(QStringLiteral("dolphin"), QGuiApplication::applicationDisplayName());
     setObjectName(QStringLiteral("Dolphin#"));
 

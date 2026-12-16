@@ -15,10 +15,13 @@
 #include <KMountPoint>
 #include <KProtocolInfo>
 #include <KShell>
+#include <KWindowEffects>
 
 #include <QAction>
 #include <QDesktopServices>
 #include <QDir>
+#include <QPaintEvent>
+#include <QPainter>
 #include <QQuickItem>
 #include <QQuickStyle>
 #include <QQuickWidget>
@@ -82,7 +85,32 @@ void TerminalPanel::terminalExited()
     // It is emitting this.
     m_terminalWidget->deleteLater();
     m_terminalWidget = nullptr;
+    updateBlur();
     Q_EMIT hideTerminalPanel();
+}
+
+void TerminalPanel::updateBlur()
+{
+    // The terminal's colour scheme blurs the whole window, as in Terminal; Silver then leaves the
+    // tools area's blur to it. The opaque parts of the window don't show the blur.
+    QWidget* mainWindow = window();
+    const bool blur = m_terminal && isVisible() && m_terminal->property("blur").toBool() && mainWindow->testAttribute(Qt::WA_TranslucentBackground);
+    if (blur) {
+        mainWindow->setProperty("_silver_skip_tools_blur", true);
+        mainWindow->winId();
+        KWindowEffects::enableBlurBehind(mainWindow->windowHandle(), true);
+    } else if (mainWindow->property("_silver_skip_tools_blur").toBool()) {
+        mainWindow->setProperty("_silver_skip_tools_blur", QVariant());
+        KWindowEffects::enableBlurBehind(mainWindow->windowHandle(), false);
+        // Silver sets the tools area's own blur again when it paints.
+        mainWindow->update();
+    }
+}
+
+void TerminalPanel::hideEvent(QHideEvent* event)
+{
+    Panel::hideEvent(event);
+    updateBlur();
 }
 
 bool TerminalPanel::isHiddenInVisibleWindow() const
@@ -170,6 +198,17 @@ bool TerminalPanel::urlChanged()
     return true;
 }
 
+void TerminalPanel::paintEvent(QPaintEvent* event)
+{
+    Panel::paintEvent(event);
+    // Clears the window background behind the terminal, so its profile's opacity shows the desktop.
+    if (m_terminalWidget && m_terminalWidget->isVisible() && window()->testAttribute(Qt::WA_TranslucentBackground)) {
+        QPainter painter(this);
+        painter.setCompositionMode(QPainter::CompositionMode_Source);
+        painter.fillRect(m_terminalWidget->geometry() & event->rect(), Qt::transparent);
+    }
+}
+
 void TerminalPanel::showEvent(QShowEvent *event)
 {
     // A QQuickWidget that uses the GPU makes Qt recreate the window, which shows this again.
@@ -190,12 +229,15 @@ void TerminalPanel::showEvent(QShowEvent *event)
         QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
         auto* terminalWidget = new QQuickWidget(this);
         terminalWidget->setResizeMode(QQuickWidget::SizeRootObjectToView);
+        // The default clear colour is opaque white; the profile's opacity shows through this.
+        terminalWidget->setClearColor(Qt::transparent);
         terminalWidget->setFocusPolicy(Qt::StrongFocus);
         terminalWidget->loadFromModule("org.sonicde.terminal.app", "TerminalArea");
         if (terminalWidget->status() == QQuickWidget::Ready && terminalWidget->rootObject()) {
             m_terminalWidget = terminalWidget;
             m_terminal = terminalWidget->rootObject();
             connect(m_terminal, SIGNAL(finished()), this, SLOT(terminalExited()));
+            connect(m_terminal, SIGNAL(blurChanged()), this, SLOT(updateBlur()));
             setFocusProxy(m_terminalWidget);
             m_layout->addWidget(m_terminalWidget);
             if (m_konsolePartMissingMessage) {
@@ -242,6 +284,7 @@ void TerminalPanel::showEvent(QShowEvent *event)
     }
 
     Panel::showEvent(event);
+    updateBlur();
 }
 
 void TerminalPanel::changeDir(const QUrl &url)
