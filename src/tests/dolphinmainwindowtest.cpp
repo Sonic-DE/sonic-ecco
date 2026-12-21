@@ -964,6 +964,14 @@ void DolphinMainWindowTest::testTerminalPanel()
     // The panel's own cd and clear may still be running.
     QTRY_VERIFY_WITH_TIMEOUT(!panel->hasProgramRunning(), 10000);
 
+    // Tab goes to the shell; Shift+Tab leaves the terminal.
+    terminal->setFocus();
+    QCOMPARE(m_mainWindow->focusWidget(), terminal);
+    QTest::keyClick(terminal, Qt::Key_Tab);
+    QCOMPARE(m_mainWindow->focusWidget(), terminal);
+    QTest::keyClick(terminal, Qt::Key_Backtab, Qt::ShiftModifier);
+    QVERIFY(m_mainWindow->focusWidget() != terminal);
+
     QSignalSpy hidden(panel, &TerminalPanel::hideTerminalPanel);
     QVERIFY(QMetaObject::invokeMethod(terminal->rootObject(), "sendInput", Q_ARG(QString, QStringLiteral("exit\n"))));
     QTRY_COMPARE_WITH_TIMEOUT(hidden.count(), 1, 10000);
