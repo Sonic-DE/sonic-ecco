@@ -964,6 +964,17 @@ void DolphinMainWindowTest::testTerminalPanel()
     // The panel's own cd and clear may still be running.
     QTRY_VERIFY_WITH_TIMEOUT(!panel->hasProgramRunning(), 10000);
 
+    // Tab is for the shell's completion: this program ends when it gets one key.
+    terminal->setFocus();
+    QTRY_VERIFY(panel->terminalHasFocus());
+    QVERIFY(QMetaObject::invokeMethod(terminal->rootObject(),
+        "sendInput",
+        Q_ARG(QString, QStringLiteral("sh -c 'stty -icanon; head -c1 >/dev/null'\n"))));
+    QTRY_VERIFY_WITH_TIMEOUT(panel->hasProgramRunning(), 10000);
+    QTest::keyClick(m_mainWindow->windowHandle(), Qt::Key_Tab);
+    QVERIFY(panel->terminalHasFocus());
+    QTRY_VERIFY(!panel->hasProgramRunning());
+
     QSignalSpy hidden(panel, &TerminalPanel::hideTerminalPanel);
     QVERIFY(QMetaObject::invokeMethod(terminal->rootObject(), "sendInput", Q_ARG(QString, QStringLiteral("exit\n"))));
     QTRY_COMPARE_WITH_TIMEOUT(hidden.count(), 1, 10000);

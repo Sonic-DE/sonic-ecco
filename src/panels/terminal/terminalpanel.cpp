@@ -42,6 +42,18 @@ void sendInputTo(QObject* terminal, const QString& text)
 {
     QMetaObject::invokeMethod(terminal, "sendInput", Q_ARG(QString, text));
 }
+
+class TerminalWidget : public QQuickWidget {
+public:
+    using QQuickWidget::QQuickWidget;
+
+protected:
+    bool focusNextPrevChild(bool next) override
+    {
+        // Tab goes to the terminal as any other key, for the shell's completion. Shift+Tab leaves it.
+        return !next && QQuickWidget::focusNextPrevChild(next);
+    }
+};
 }
 
 TerminalPanel::TerminalPanel(QWidget *parent)
@@ -227,7 +239,7 @@ void TerminalPanel::showEvent(QShowEvent *event)
         QQuickWindow::setTextRenderType(QQuickWindow::NativeTextRendering);
         // Drawn with the window's other widgets: on the GPU, every Ecco window would pay for it.
         QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
-        auto* terminalWidget = new QQuickWidget(this);
+        auto* terminalWidget = new TerminalWidget(this);
         terminalWidget->setResizeMode(QQuickWidget::SizeRootObjectToView);
         // The default clear colour is opaque white; the profile's opacity shows through this.
         terminalWidget->setClearColor(Qt::transparent);
