@@ -10,6 +10,7 @@ Sonic Ecco is SonicDE's file manager, letting you browse, organize and manage fi
 - Pressing Tab in the terminal panel completes commands and file names again, instead of jumping to another part of the window.
 - The terminal panel is see-through and blurred again when your terminal colour scheme uses transparency and blur.
 - The handbook describes searching without file indexing, in English and in all 15 languages it is translated into.
+- The file manager keeps its messages in SonicDE's usual log files, like the rest of the desktop, so problems are easier to look into.
 - Behind the scenes: the automated builds and the Flatpak no longer pull in the file indexer, the search bar's leftover file-indexer filters are gone, and the build no longer warns when the software installer integration is missing or about outdated remote-storage checks.
 
 ## 26.08.3 (2026-11-10)

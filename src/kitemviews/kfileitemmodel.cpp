@@ -10,9 +10,9 @@
 
 #include "dolphin_contentdisplaysettings.h"
 #include "dolphin_generalsettings.h"
-#include "dolphindebug.h"
 #include "private/kfileitemmodelsortalgorithm.h"
 #include "views/draganddrophelper.h"
+#include <Sonic/Logging/Log>
 
 #include <KDirLister>
 #include <KFileMetaData/UserMetaData>
@@ -678,7 +678,7 @@ QList<QPair<int, QVariant>> KFileItemModel::groups() const
         }
 
 #ifdef KFILEITEMMODEL_DEBUG
-        qCDebug(DolphinDebug) << "[TIME] Calculating groups for" << count() << "items:" << timer.elapsed();
+        sonicDebug() << "[TIME] Calculating groups for" << count() << "items:" << timer.elapsed();
 #endif
     }
 
@@ -747,9 +747,9 @@ int KFileItemModel::index(const QUrl &url) const
         if (m_items.count() != m_itemData.count() && printDebugInfo) {
             printDebugInfo = false;
 
-            qCWarning(DolphinDebug) << "The model is in an inconsistent state.";
-            qCWarning(DolphinDebug) << "m_items.count()    ==" << m_items.count();
-            qCWarning(DolphinDebug) << "m_itemData.count() ==" << m_itemData.count();
+            sonicWarning() << "The model is in an inconsistent state.";
+            sonicWarning() << "m_items.count()    ==" << m_items.count();
+            sonicWarning() << "m_itemData.count() ==" << m_itemData.count();
 
             // Check if there are multiple items with the same URL.
             QMultiHash<QUrl, int> indexesForUrl;
@@ -760,14 +760,14 @@ int KFileItemModel::index(const QUrl &url) const
             const auto uniqueKeys = indexesForUrl.uniqueKeys();
             for (const QUrl &url : uniqueKeys) {
                 if (indexesForUrl.count(url) > 1) {
-                    qCWarning(DolphinDebug) << "Multiple items found with the URL" << url;
+                    sonicWarning() << "Multiple items found with the URL" << url;
 
                     auto it = indexesForUrl.find(url);
                     while (it != indexesForUrl.end() && it.key() == url) {
                         const ItemData *data = m_itemData.at(it.value());
-                        qCWarning(DolphinDebug) << "index" << it.value() << ":" << data->item;
+                        sonicWarning() << "index" << it.value() << ":" << data->item;
                         if (data->parent) {
-                            qCWarning(DolphinDebug) << "parent" << data->parent->item;
+                            sonicWarning() << "parent" << data->parent->item;
                         }
                         ++it;
                     }
@@ -1307,8 +1307,8 @@ void KFileItemModel::resortAllItems()
 #ifdef KFILEITEMMODEL_DEBUG
     QElapsedTimer timer;
     timer.start();
-    qCDebug(DolphinDebug) << "===========================================================";
-    qCDebug(DolphinDebug) << "Resorting" << itemCount << "items";
+    sonicDebug() << "===========================================================";
+    sonicDebug() << "Resorting" << itemCount << "items";
 #endif
 
     // Remember the order of the current URLs so
@@ -1368,7 +1368,7 @@ void KFileItemModel::resortAllItems()
     }
 
 #ifdef KFILEITEMMODEL_DEBUG
-    qCDebug(DolphinDebug) << "[TIME] Resorting of" << itemCount << "items:" << timer.elapsed();
+    sonicDebug() << "[TIME] Resorting of" << itemCount << "items:" << timer.elapsed();
 #endif
 }
 
@@ -1594,7 +1594,7 @@ void KFileItemModel::slotRefreshItems(const QList<QPair<KFileItem, KFileItem>> &
 {
     Q_ASSERT(!items.isEmpty());
 #ifdef KFILEITEMMODEL_DEBUG
-    qCDebug(DolphinDebug) << "Refreshing" << items.count() << "items";
+    sonicDebug() << "Refreshing" << items.count() << "items";
 #endif
 
     // Get the indexes of all items that have been refreshed
@@ -1756,7 +1756,7 @@ void KFileItemModel::slotRefreshItems(const QList<QPair<KFileItem, KFileItem>> &
 void KFileItemModel::slotClear()
 {
 #ifdef KFILEITEMMODEL_DEBUG
-    qCDebug(DolphinDebug) << "Clearing all items";
+    sonicDebug() << "Clearing all items";
 #endif
 
     qDeleteAll(m_filteredItems);
@@ -1803,8 +1803,8 @@ void KFileItemModel::insertItems(QList<ItemData *> &newItems)
 #ifdef KFILEITEMMODEL_DEBUG
     QElapsedTimer timer;
     timer.start();
-    qCDebug(DolphinDebug) << "===========================================================";
-    qCDebug(DolphinDebug) << "Inserting" << newItems.count() << "items";
+    sonicDebug() << "===========================================================";
+    sonicDebug() << "Inserting" << newItems.count() << "items";
 #endif
 
     m_groups.clear();
@@ -1828,7 +1828,7 @@ void KFileItemModel::insertItems(QList<ItemData *> &newItems)
     sort(newItems.begin(), newItems.end());
 
 #ifdef KFILEITEMMODEL_DEBUG
-    qCDebug(DolphinDebug) << "[TIME] Sorting:" << timer.elapsed();
+    sonicDebug() << "[TIME] Sorting:" << timer.elapsed();
 #endif
 
     KItemRangeList itemRanges;
@@ -1892,7 +1892,7 @@ void KFileItemModel::insertItems(QList<ItemData *> &newItems)
     Q_EMIT itemsInserted(itemRanges);
 
 #ifdef KFILEITEMMODEL_DEBUG
-    qCDebug(DolphinDebug) << "[TIME] Inserting of" << newItems.count() << "items:" << timer.elapsed();
+    sonicDebug() << "[TIME] Inserting of" << newItems.count() << "items:" << timer.elapsed();
 #endif
 }
 
@@ -2843,7 +2843,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             "%1",
                             newGroupValue);
                     } else {
-                        qCWarning(DolphinDebug).nospace()
+                        sonicWarning().nospace()
                             << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
@@ -2875,7 +2875,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             "%1",
                             newGroupValue);
                     } else {
-                        qCWarning(DolphinDebug).nospace()
+                        sonicWarning().nospace()
                             << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
@@ -2896,7 +2896,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             "%1",
                             newGroupValue);
                     } else {
-                        qCWarning(DolphinDebug).nospace()
+                        sonicWarning().nospace()
                             << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
@@ -2917,7 +2917,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             "%1",
                             newGroupValue);
                     } else {
-                        qCWarning(DolphinDebug).nospace()
+                        sonicWarning().nospace()
                             << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
@@ -2938,7 +2938,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             "%1",
                             newGroupValue);
                     } else {
-                        qCWarning(DolphinDebug).nospace()
+                        sonicWarning().nospace()
                             << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
@@ -3221,19 +3221,19 @@ bool KFileItemModel::isConsistent() const
         // Check if m_items and m_itemData are consistent.
         const KFileItem item = fileItem(i);
         if (item.isNull()) {
-            qCWarning(DolphinDebug) << "Item" << i << "is null";
+            sonicWarning() << "Item" << i << "is null";
             return false;
         }
 
         const int itemIndex = index(item);
         if (itemIndex != i) {
-            qCWarning(DolphinDebug) << "Item" << i << "has a wrong index:" << itemIndex;
+            sonicWarning() << "Item" << i << "has a wrong index:" << itemIndex;
             return false;
         }
 
         // Check if the items are sorted correctly.
         if (i > 0 && !lessThan(m_itemData.at(i - 1), m_itemData.at(i), m_collator)) {
-            qCWarning(DolphinDebug) << "The order of items" << i - 1 << "and" << i << "is wrong:" << fileItem(i - 1) << fileItem(i);
+            sonicWarning() << "The order of items" << i - 1 << "and" << i << "is wrong:" << fileItem(i - 1) << fileItem(i);
             return false;
         }
 
@@ -3242,14 +3242,14 @@ bool KFileItemModel::isConsistent() const
         const ItemData *parent = data->parent;
         if (parent) {
             if (expandedParentsCount(data) != expandedParentsCount(parent) + 1) {
-                qCWarning(DolphinDebug) << "expandedParentsCount is inconsistent for parent" << parent->item << "and child" << data->item;
+                sonicWarning() << "expandedParentsCount is inconsistent for parent" << parent->item << "and child" << data->item;
                 return false;
             }
 
             const int parentIndex = index(parent->item);
             if (parentIndex >= i) {
-                qCWarning(DolphinDebug) << "Index" << parentIndex << "of parent" << parent->item << "is not smaller than index" << i << "of child"
-                                        << data->item;
+                sonicWarning() << "Index" << parentIndex << "of parent" << parent->item << "is not smaller than index" << i << "of child"
+                               << data->item;
                 return false;
             }
         }

@@ -93,7 +93,7 @@
 #include <QTimer>
 #include <QToolButton>
 #include <QtConcurrentRun>
-#include <dolphindebug.h>
+#include <Sonic/Logging/Log>
 
 #include <algorithm>
 
@@ -3229,7 +3229,7 @@ void DolphinMainWindow::slotDoubleClickViewBackground(Qt::MouseButton button)
         const KActionCollection *actions = actionCollection();
         QAction *action = actions->action(clickAction);
         if (action == nullptr) {
-            qCWarning(DolphinDebug) << QStringLiteral("Double-click view: action `%1` was not found").arg(clickAction);
+            sonicWarning() << QStringLiteral("Double-click view: action `%1` was not found").arg(clickAction);
             return;
         }
         action->trigger();

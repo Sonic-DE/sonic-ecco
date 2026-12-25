@@ -6,7 +6,6 @@
 
 #include "dolphinpart.h"
 
-#include "dolphindebug.h"
 #include "dolphinnewfilemenu.h"
 #include "dolphinpart_ext.h"
 #include "dolphinremoveaction.h"
@@ -32,6 +31,7 @@
 #include <KPluginMetaData>
 #include <KSharedConfig>
 #include <KTerminalLauncherJob>
+#include <Sonic/Logging/Logging>
 
 #include <QActionGroup>
 #include <QApplication>
@@ -45,6 +45,9 @@
 #include <QTextDocument>
 
 #include <KPluginFactory>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.ecco.part")
+SONIC_LOGGING_AUTO_INSTALL()
 
 K_PLUGIN_CLASS_WITH_JSON(DolphinPart, "dolphinpart.json")
 
@@ -120,7 +123,7 @@ DolphinPart::DolphinPart(QWidget *parentWidget, QObject *parent, const KPluginMe
         connect(lister, &KDirLister::newItems, notifyExt, &DolphinPartListingNotificationExtension::slotNewItems);
         connect(lister, &KDirLister::itemsDeleted, notifyExt, &DolphinPartListingNotificationExtension::slotItemsDeleted);
     } else {
-        qCWarning(DolphinDebug) << "NULL KDirLister object! KParts::ListingNotificationExtension will NOT be supported";
+        sonicWarning() << "NULL KDirLister object! KParts::ListingNotificationExtension will NOT be supported";
     }
 
     createActions();
@@ -315,7 +318,7 @@ void DolphinPart::slotMessage(const QString &msg)
 
 void DolphinPart::slotErrorMessage(const QString &msg)
 {
-    qCDebug(DolphinDebug) << msg;
+    sonicDebug() << msg;
     Q_EMIT canceled(msg);
     //KMessageBox::error(m_view, msg);
 }
@@ -428,7 +431,7 @@ void DolphinPart::slotOpenContextMenu(const QPoint &pos, const KFileItem &_item,
 
 void DolphinPart::slotDirectoryRedirection(const QUrl &oldUrl, const QUrl &newUrl)
 {
-    qCDebug(DolphinDebug) << oldUrl << newUrl << "currentUrl=" << url();
+    sonicDebug() << oldUrl << newUrl << "currentUrl=" << url();
     if (oldUrl.matches(url(), QUrl::StripTrailingSlash /* #207572 */)) {
         KParts::ReadOnlyPart::setUrl(newUrl);
         const QString prettyUrl = newUrl.toDisplayString(QUrl::PreferLocalFile);

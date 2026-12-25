@@ -11,6 +11,7 @@ target_link_libraries(servicemenuinstaller PRIVATE
     Qt6::Gui
     KF6::I18n
     KF6::CoreAddons
+    Sonic::Logging
 )
 
 if(HAVE_PACKAGEKIT)

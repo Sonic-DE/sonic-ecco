@@ -7,9 +7,9 @@
 #include "global.h"
 
 #include "dolphin_generalsettings.h"
-#include "dolphindebug.h"
 #include "dolphinmainwindowinterface.h"
 #include "views/viewproperties.h"
+#include <Sonic/Logging/Log>
 
 #include <KConfigWatcher>
 #include <KDialogJobUiDelegate>
@@ -28,7 +28,7 @@ QList<QUrl> Dolphin::validateUris(const QStringList &uriList)
         if (url.isValid()) {
             urls.append(url);
         } else {
-            qCWarning(DolphinDebug) << "Invalid URL: " << str;
+            sonicWarning() << "Invalid URL: " << str;
         }
     }
     return urls;

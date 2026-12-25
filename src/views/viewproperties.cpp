@@ -9,7 +9,7 @@
 
 #include "dolphin_directoryviewpropertysettings.h"
 #include "dolphin_generalsettings.h"
-#include "dolphindebug.h"
+#include <Sonic/Logging/Log>
 
 #include <QBuffer>
 #include <QCryptographicHash>
@@ -46,7 +46,7 @@ ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath) 
     std::shared_ptr<QFile> file = std::make_shared<QFile>(settingsFile);
     if (file->exists()) {
         if (!file->open(QIODevice::ReadOnly)) {
-            qCWarning(DolphinDebug) << "Could not open file" << file->fileName();
+            sonicWarning() << "Could not open file" << file->fileName();
             return nullptr;
         }
     }
@@ -73,7 +73,7 @@ ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath) 
 
             // copy the filtered config to a new ViewPropertySettings
             if (!buffer->open(QIODevice::ReadWrite)) {
-                qCWarning(DolphinDebug) << "Could not open buffer";
+                sonicWarning() << "Could not open buffer";
             }
 
             auto bufferConfig = std::make_unique<KConfig>(buffer, KConfig::OpenFlag::SimpleConfig);
@@ -91,7 +91,7 @@ ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath) 
     buffer->setData(viewPropertiesString.toUtf8());
     // must have the iodevice opened for KConfig
     if (!buffer->open(QIODevice::ReadWrite)) {
-        qCWarning(DolphinDebug) << "Could not open buffer";
+        sonicWarning() << "Could not open buffer";
     }
 
     auto bufferConfig = std::make_unique<KConfig>(buffer, KConfig::OpenFlag::SimpleConfig);
@@ -106,11 +106,11 @@ ViewPropertySettings *ViewProperties::defaultProperties() const
     if (propsOpt) {
         props = propsOpt;
     } else {
-        qCDebug(DolphinDebug) << "Could not load default global viewproperties";
+        sonicDebug() << "Could not load default global viewproperties";
 
         auto buffer = std::make_shared<QBuffer>();
         if (!buffer->open(QIODevice::ReadWrite)) {
-            qCWarning(DolphinDebug) << "Could not create buffer";
+            sonicWarning() << "Could not create buffer";
             return nullptr;
         }
         auto bufferConfig = std::make_unique<KConfig>(buffer, KConfig::OpenFlag::SimpleConfig);
@@ -592,12 +592,12 @@ void ViewProperties::update()
 
 void ViewProperties::save()
 {
-    qCDebug(DolphinDebug) << "Saving view-properties to" << m_filePath;
+    sonicDebug() << "Saving view-properties to" << m_filePath;
 
     auto cleanDotDirectoryFile = [this]() {
         const QString settingsFile = m_filePath + QDir::separator() + ViewPropertiesFileName;
         if (QFile::exists(settingsFile)) {
-            qCDebug(DolphinDebug) << "cleaning .directory" << settingsFile;
+            sonicDebug() << "cleaning .directory" << settingsFile;
             KConfig cfg(settingsFile, KConfig::OpenFlag::SimpleConfig);
             const auto groupList = cfg.groupList();
             for (const auto &group : groupList) {
@@ -616,7 +616,7 @@ void ViewProperties::save()
     // ensures the destination dir exists, in case we don't write metadata directly on the folder
     QDir destinationDir(m_filePath);
     if (!destinationDir.exists() && !destinationDir.mkpath(m_filePath)) {
-        qCWarning(DolphinDebug) << "Could not create fake directory to store metadata";
+        sonicWarning() << "Could not create fake directory to store metadata";
     }
 
     KFileMetaData::UserMetaData metaData(m_filePath);
@@ -658,10 +658,10 @@ void ViewProperties::save()
 
     if (allDefault) {
         if (metaData.hasAttribute(MetaDataKey)) {
-            qCDebug(DolphinDebug) << "clearing extended attributes for " << m_filePath;
+            sonicDebug() << "clearing extended attributes for " << m_filePath;
             const auto result = metaData.setAttribute(MetaDataKey, QString());
             if (result != KFileMetaData::UserMetaData::NoError) {
-                qCWarning(DolphinDebug) << "could not clear extended attributes for " << m_filePath << "error:" << result;
+                sonicWarning() << "could not clear extended attributes for " << m_filePath << "error:" << result;
             }
         }
         cleanDotDirectoryFile();
@@ -670,7 +670,7 @@ void ViewProperties::save()
 
     auto buffer = std::make_shared<QBuffer>();
     if (!buffer->open(QIODevice::ReadWrite)) {
-        qCWarning(DolphinDebug) << "Could not create buffer";
+        sonicWarning() << "Could not create buffer";
     }
     auto config = std::make_unique<KConfig>(buffer, KConfig::OpenFlag::SimpleConfig);
     // until KConfig / KCoreSkeletonConfig can expose its internal QIODevice we have to copy the config
@@ -683,7 +683,7 @@ void ViewProperties::save()
 
         // save config to disk
         if (!m_node->save()) {
-            qCWarning(DolphinDebug) << "could not save viewproperties" << m_node->config()->name();
+            sonicWarning() << "could not save viewproperties" << m_node->config()->name();
             return;
         }
     }
@@ -698,7 +698,7 @@ void ViewProperties::save()
         if (result == KFileMetaData::UserMetaData::NoSpace) {
             // free the space used by viewproperties from the file metadata
             metaData.setAttribute(MetaDataKey, QString());
-            qCWarning(DolphinDebug) << "could not save viewproperties to extended attributes for dir " << m_filePath << ", no space available in attributes";
+            sonicWarning() << "could not save viewproperties to extended attributes for dir " << m_filePath << ", no space available in attributes";
             // xattr space exhausted — fall back to .directory file.
             // Copy only the Dolphin-managed groups into the existing file using
             // KConfigGroup::copyTo so that unrelated groups (e.g. [Desktop Entry]
@@ -711,10 +711,10 @@ void ViewProperties::save()
                 srcGrp.copyTo(&dstGrp);
             }
             if (!fileConfig.sync()) {
-                qCWarning(DolphinDebug) << "could not save viewproperties to .directory for" << m_filePath;
+                sonicWarning() << "could not save viewproperties to .directory for" << m_filePath;
             }
         } else {
-            qCWarning(DolphinDebug) << "could not save viewproperties to extended attributes for dir " << m_filePath << "error:" << result;
+            sonicWarning() << "could not save viewproperties to extended attributes for dir " << m_filePath << "error:" << result;
         }
         m_changedProps = false;
         return;
@@ -746,7 +746,7 @@ QString ViewProperties::viewModePrefix() const
         prefix = QStringLiteral("Details_");
         break;
     default:
-        qCWarning(DolphinDebug) << "Unknown view-mode of the view properties";
+        sonicWarning() << "Unknown view-mode of the view properties";
     }
 
     return prefix;

@@ -5,7 +5,6 @@
  */
 
 #include "hidefileitemaction.h"
-#include "../dolphindebug.h"
 
 #ifdef QT_DBUS_LIB
 #include <KDirNotify>

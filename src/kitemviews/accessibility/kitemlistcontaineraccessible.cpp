@@ -15,6 +15,7 @@
 #include "kitemviews/kitemmodelbase.h"
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 KItemListContainerAccessible::KItemListContainerAccessible(KItemListContainer *container)
     : QAccessibleWidget(container)
@@ -48,7 +49,7 @@ QAccessibleInterface *KItemListContainerAccessible::child(int index) const
         Q_ASSERT(static_cast<KItemListViewAccessible *>(QAccessible::queryAccessibleInterface(container()->controller()->view())));
         return QAccessible::queryAccessibleInterface(container()->controller()->view());
     }
-    qWarning("Calling KItemListContainerAccessible::child(index) with index != 0 is always pointless.");
+    sonicWarning() << "Calling KItemListContainerAccessible::child(index) with index != 0 is always pointless.";
     return nullptr;
 }
 

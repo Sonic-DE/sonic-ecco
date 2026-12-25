@@ -12,8 +12,8 @@
 
 #include "dolphinremoteencoding.h"
 
-#include "dolphindebug.h"
 #include "dolphinviewactionhandler.h"
+#include <Sonic/Logging/Log>
 
 #include <KActionCollection>
 #include <KActionMenu>
@@ -125,10 +125,10 @@ void DolphinRemoteEncoding::updateMenu()
             }
         }
 
-        qCDebug(DolphinDebug) << "URL=" << m_currentURL << " charset=" << charset;
+        sonicDebug() << "URL=" << m_currentURL << " charset=" << charset;
 
         if (!isFound) {
-            qCWarning(DolphinDebug) << "could not find entry for charset=" << charset;
+            sonicWarning() << "could not find entry for charset=" << charset;
         } else {
             m_menu->menu()->actions().at(id)->setChecked(true);
         }
@@ -194,7 +194,7 @@ void DolphinRemoteEncoding::slotDefault()
         }
 
         for (QStringList::const_iterator it = domains.constBegin(); it != domains.constEnd(); ++it) {
-            qCDebug(DolphinDebug) << "Domain to remove: " << *it;
+            sonicDebug() << "Domain to remove: " << *it;
             if (config.hasGroup(*it)) {
                 config.deleteGroup(*it);
             } else if (config.group(QString()).hasKey(*it)) {

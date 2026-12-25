@@ -29,6 +29,7 @@
 #include <QShowEvent>
 
 #include <Solid/StorageAccess>
+#include <Sonic/Logging/Log>
 
 PlacesPanel::PlacesPanel(QWidget *parent)
     : KFilePlacesView(parent)
@@ -108,7 +109,7 @@ void PlacesPanel::proceedWithTearDown()
         auto *placesModel = static_cast<KFilePlacesModel *>(model());
         placesModel->requestTeardown(m_indexToTearDown);
     } else {
-        qWarning() << "Places entry to tear down is no longer valid";
+        sonicWarning() << "Places entry to tear down is no longer valid";
     }
 }
 

@@ -7,10 +7,10 @@
 #include "versioncontrolobserver.h"
 
 #include "dolphin_versioncontrolsettings.h"
-#include "dolphindebug.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "updateitemstatesthread.h"
 #include "views/dolphinview.h"
+#include <Sonic/Logging/Log>
 
 #include <KLocalizedString>
 #include <KPluginFactory>
@@ -107,7 +107,7 @@ QList<QAction *> VersionControlObserver::actions(const KFileItemList &items) con
     bool hasNullItems = false;
     for (const KFileItem &item : items) {
         if (item.isNull()) {
-            qCWarning(DolphinDebug) << "Requesting version-control-actions for empty items";
+            sonicWarning() << "Requesting version-control-actions for empty items";
             hasNullItems = true;
             break;
         }

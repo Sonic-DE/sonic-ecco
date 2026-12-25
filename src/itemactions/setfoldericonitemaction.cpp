@@ -5,13 +5,13 @@
  */
 
 #include "setfoldericonitemaction.h"
-#include "../dolphindebug.h"
 
 #include <KConfigGroup>
 #include <KDesktopFile>
 #include <KFileItem>
 #include <KLocalizedString>
 #include <KPluginFactory>
+#include <Sonic/Logging/Logging>
 #ifdef QT_DBUS_LIB
 #include <KDirNotify>
 #endif
@@ -25,6 +25,9 @@
 #include <QPushButton>
 #include <QUrl>
 #include <QWidgetAction>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.ecco.setfoldericon")
+SONIC_LOGGING_AUTO_INSTALL()
 
 K_PLUGIN_CLASS_WITH_JSON(SetFolderIconItemAction, "setfoldericonitemaction.json")
 
@@ -231,7 +234,7 @@ QList<QAction *> SetFolderIconItemAction::actions(const KFileItemListProperties 
     for (const auto &[name, iconName] : icons) {
         auto icon = QIcon::fromTheme(iconName);
         if (icon.isNull()) {
-            qCWarning(DolphinDebug) << "SetFolderIconItemAction Missing icon:" << iconName;
+            sonicWarning() << "SetFolderIconItemAction Missing icon:" << iconName;
             continue;
         }
 

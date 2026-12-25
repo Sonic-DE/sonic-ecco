@@ -5,9 +5,9 @@
  */
 
 #include "kitemlistviewlayouter.h"
-#include "dolphindebug.h"
 #include "kitemlistsizehintresolver.h"
 #include "kitemviews/kitemmodelbase.h"
+#include <Sonic/Logging/Log>
 
 #include <QGuiApplication>
 #include <QScopeGuard>
@@ -535,7 +535,7 @@ void KItemListViewLayouter::doLayout()
     }
 
 #ifdef KITEMLISTVIEWLAYOUTER_DEBUG
-    qCDebug(DolphinDebug) << "[TIME] doLayout() for " << m_model->count() << "items:" << timer.elapsed();
+    sonicDebug() << "[TIME] doLayout() for " << m_model->count() << "items:" << timer.elapsed();
 #endif
     m_dirty = false;
 }

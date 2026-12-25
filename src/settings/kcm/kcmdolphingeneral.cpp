@@ -13,11 +13,15 @@
 
 #include <KLocalizedString>
 #include <KPluginFactory>
+#include <Sonic/Logging/Logging>
 #include <kconfigwidgets_version.h>
 
 #include <QTabBar>
 #include <QTabWidget>
 #include <QVBoxLayout>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.ecco.kcm.general")
+SONIC_LOGGING_AUTO_INSTALL()
 
 K_PLUGIN_CLASS_WITH_JSON(DolphinGeneralConfigModule, "kcmdolphingeneral.json")
 

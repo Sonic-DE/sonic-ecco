@@ -11,7 +11,6 @@
 #include "dbusinterface.h"
 #include "dolphin_generalsettings.h"
 #include "dolphin_version.h"
-#include "dolphindebug.h"
 #include "dolphinmainwindow.h"
 #include "global.h"
 #if HAVE_KUSERFEEDBACK
@@ -26,6 +25,7 @@
 #include <KIconTheme>
 #include <KLocalizedString>
 #include <KWindowSystem>
+#include <Sonic/Logging/Logging>
 
 #define HAVE_STYLE_MANAGER __has_include(<KStyleManager>)
 #if HAVE_STYLE_MANAGER
@@ -52,6 +52,8 @@ constexpr auto dolphinTranslationDomain{"dolphin"};
 
 int main(int argc, char **argv)
 {
+    Sonic::Logging::install();
+
 #ifndef Q_OS_WIN
     // Prohibit using sudo or kdesu (but allow using the root user directly)
     if (getuid() == 0 && (!qEnvironmentVariableIsEmpty("SUDO_USER") || !qEnvironmentVariableIsEmpty("KDESU_USER"))) {
@@ -262,7 +264,7 @@ int main(int argc, char **argv)
                     }
                 }
             } else {
-                qCWarning(DolphinDebug) << "Unknown class " << className << " in session saved data!";
+                sonicWarning() << "Unknown class " << className << " in session saved data!";
             }
         }
     } else if (splitView) {

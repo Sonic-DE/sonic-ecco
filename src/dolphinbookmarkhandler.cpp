@@ -10,9 +10,9 @@
 #include "global.h"
 #include <KActionCollection>
 #include <KBookmarkMenu>
-#include <QDebug>
 #include <QDir>
 #include <QStandardPaths>
+#include <Sonic/Logging/Log>
 
 DolphinBookmarkHandler::DolphinBookmarkHandler(DolphinMainWindow *mainWindow, KActionCollection *collection, QMenu *menu, QObject *parent)
     : QObject(parent)
@@ -22,7 +22,7 @@ DolphinBookmarkHandler::DolphinBookmarkHandler(DolphinMainWindow *mainWindow, KA
     if (bookmarksFile.isEmpty()) {
         QString genericDataLocation = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
         if (genericDataLocation.isEmpty()) {
-            qWarning() << "GenericDataLocation is empty! Bookmarks will not be saved correctly.";
+            sonicWarning() << "GenericDataLocation is empty! Bookmarks will not be saved correctly.";
         }
         bookmarksFile = QStringLiteral("%1/dolphin").arg(genericDataLocation);
         QDir().mkpath(bookmarksFile);

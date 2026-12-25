@@ -6,11 +6,16 @@
 
 #include "testdir.h"
 
+#include <Sonic/Logging/Log>
+
 #ifdef Q_OS_UNIX
 #include <utime.h>
 #elif defined(Q_OS_WIN)
 #include <windows.h>
 #endif
+
+// Every test that uses TestDir compiles this file once.
+SONIC_LOGGING_COMPONENT("org.sonicde.ecco.tests")
 
 TestDir::TestDir(const QString &directoryPrefix)
     : QTemporaryDir(directoryPrefix)
@@ -62,7 +67,7 @@ void TestDir::createFile(const QString &path, const QByteArray &data, const QDat
 
     QFile f(absolutePath);
     if (!f.open(QIODevice::WriteOnly)) {
-        qFatal() << "could not open" << absolutePath;
+        sonicFatal() << "could not open" << absolutePath;
     }
     f.write(data);
     f.close();

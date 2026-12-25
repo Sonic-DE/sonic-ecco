@@ -181,15 +181,8 @@ target_sources(dolphinprivate PRIVATE
     dolphinnewfilemenu.h
 )
 
-ecm_qt_declare_logging_category(dolphinprivate
-    HEADER dolphindebug.h
-    IDENTIFIER DolphinDebug
-    CATEGORY_NAME org.kde.dolphin
-    DESCRIPTION "dolphin"
-    EXPORT DOLPHIN
-)
-
 target_sources(dolphinprivate PRIVATE
+    sonic_logging_private.cpp
     views/metadata/metadatawidget.cpp
     views/tooltips/dolphinfilemetadatawidget.cpp
     views/tooltips/tooltipmanager.cpp
@@ -237,6 +230,7 @@ target_link_libraries(
     KF6::KCMUtils
     KF6::FileMetaData
     KF6::ColorScheme
+    Sonic::Logging
 
     ${FTS_LIB}
 )
@@ -257,10 +251,8 @@ add_library(dolphinpart MODULE)
 target_sources(dolphinpart PRIVATE
     dolphinpart.cpp
     dolphinpart_ext.cpp
-    dolphindebug.cpp
     dolphinpart.h
     dolphinpart_ext.h
-    dolphindebug.h
 
     dolphinpart.qrc
 )
@@ -338,7 +330,7 @@ target_sources(dolphinstatic PRIVATE
     statusbar/spaceinfoobserver.cpp
     statusbar/statusbarspaceinfo.cpp
     views/zoomlevelinfo.cpp
-    dolphindebug.cpp
+    sonic_logging_component.cpp
     global.cpp
     dolphin.qrc
 
@@ -402,7 +394,6 @@ target_sources(dolphinstatic PRIVATE
     statusbar/spaceinfoobserver.h
     statusbar/statusbarspaceinfo.h
     views/zoomlevelinfo.h
-    dolphindebug.h
     global.h
 )
 
@@ -568,7 +559,6 @@ if(NOT WIN32)
         settings/settingspagebase.cpp
         settings/servicemodel.cpp
         dolphin_generalsettings.cpp
-        dolphindebug.cpp
         dolphinmainwindowinterface.cpp
         views/viewproperties.cpp
         dolphin_directoryviewpropertysettings.cpp
@@ -581,7 +571,6 @@ if(NOT WIN32)
         settings/settingspagebase.h
         settings/servicemodel.h
         dolphin_generalsettings.h
-        dolphindebug.h
         dolphinmainwindowinterface.h
         views/viewproperties.h
         dolphin_directoryviewpropertysettings.h

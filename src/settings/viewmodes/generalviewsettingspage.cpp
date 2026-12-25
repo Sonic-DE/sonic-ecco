@@ -6,9 +6,9 @@
 
 #include "generalviewsettingspage.h"
 #include "dolphin_generalsettings.h"
-#include "dolphindebug.h"
 #include "dolphinmainwindow.h"
 #include "views/viewproperties.h"
+#include <Sonic/Logging/Log>
 
 #include <KActionCollection>
 #include <KLocalizedString>
@@ -133,7 +133,7 @@ GeneralViewSettingsPage::GeneralViewSettingsPage(const QUrl &url, QWidget *paren
         for (const QString &actionName : allowedActions) {
             QAction *action = actions->action(actionName);
             if (action == nullptr) {
-                qCWarning(DolphinDebug) << QStringLiteral("Double click view: action `%1` was not found").arg(actionName);
+                sonicWarning() << QStringLiteral("Double click view: action `%1` was not found").arg(actionName);
                 continue;
             }
 

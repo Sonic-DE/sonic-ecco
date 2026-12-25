@@ -36,7 +36,6 @@ include(ECMConfiguredInstall)
 include(CMakePackageConfigHelpers)
 include(GenerateExportHeader)
 include(FeatureSummary)
-include(ECMQtDeclareLoggingCategory)
 include(ECMDeprecationSettings)
 include(CheckIncludeFiles)
 include(CheckLibraryExists)
@@ -130,6 +129,8 @@ set_package_properties(KF6FileMetaData PROPERTIES
                        PURPOSE "For file metadata in the views, the information panel and tooltips"
                       )
 
+find_package(SonicLogging ${KF6_MIN_VERSION} CONFIG REQUIRED)
+
 # The information panel plays audio and video previews.
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Multimedia
@@ -206,12 +207,6 @@ else()
 endif()
 
 ecm_install_configured_files(INPUT plasma-dolphin.service.in DESTINATION ${KDE_INSTALL_SYSTEMDUSERUNITDIR})
-
-ecm_qt_install_logging_categories(
-        EXPORT DOLPHIN
-        FILE dolphin.categories
-        DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
-        )
 
 ki18n_install(po)
 if(KF6DocTools_FOUND)

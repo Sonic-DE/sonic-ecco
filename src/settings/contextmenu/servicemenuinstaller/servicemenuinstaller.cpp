@@ -7,7 +7,6 @@
 #include <KLocalizedString>
 #include <KShell>
 #include <QCommandLineParser>
-#include <QDebug>
 #include <QDir>
 #include <QDirIterator>
 #include <QGuiApplication>
@@ -16,8 +15,11 @@
 #include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
+#include <Sonic/Logging/Logging>
 
 #include "../../../config-dolphin.h"
+
+SONIC_LOGGING_COMPONENT("org.sonicde.ecco.servicemenuinstaller")
 
 Q_GLOBAL_STATIC_WITH_ARGS(QStringList,
                           binaryPackages,
@@ -39,7 +41,7 @@ enum PackageOperation { Install, Uninstall };
 // @param msg Error that gets logged to CLI
 Q_NORETURN static void fail(const QString &str)
 {
-    qCritical() << str;
+    sonicCritical() << str;
     const QStringList args = {"--detailederror", i18n("Dolphin service menu installation failed"), str};
     QProcess::startDetached("kdialog", args);
 
@@ -236,12 +238,12 @@ static bool runScriptOnce(const QString &path, const QStringList &args, ScriptEx
 
     // Wait until installer exits, without timeout
     if (!process.waitForFinished(-1)) {
-        qWarning() << "Failed to wait on installer:" << process.program() << process.arguments().join(" ");
+        sonicWarning() << "Failed to wait on installer:" << process.program() << process.arguments().join(" ");
         return false;
     }
 
     if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0) {
-        qWarning() << "Installer script exited with error:" << process.program() << process.arguments().join(" ");
+        sonicWarning() << "Installer script exited with error:" << process.program() << process.arguments().join(" ");
         return false;
     }
 
@@ -258,7 +260,7 @@ static bool runScriptVariants(const QString &path, bool hasArgVariants, const QS
         return false;
     }
 
-    qInfo() << "[servicemenuinstaller]: Trying to run installer/uninstaller" << path;
+    sonicInfo() << "[servicemenuinstaller]: Trying to run installer/uninstaller" << path;
     if (hasArgVariants) {
         for (const auto &arg : argVariants) {
             if (runScriptOnce(path, {arg}, ScriptExecution::Process)) {
@@ -296,7 +298,7 @@ static bool cmdInstall(const QString &archive, QString &errorText)
         if (QFileInfo::exists(dest)) {
             QFile::remove(dest);
         }
-        qInfo() << "Single-File Service-Menu" << archive << dest;
+        sonicInfo() << "Single-File Service-Menu" << archive << dest;
 
         QFile source(archive);
         if (!source.copy(dest)) {
@@ -430,6 +432,8 @@ static bool cmdUninstall(const QString &archive, QString &errorText)
 
 int main(int argc, char *argv[])
 {
+    // The caller shows this tool's stderr when it fails.
+    Sonic::Logging::install({.mirrorToStderr = true});
     QGuiApplication app(argc, argv);
 
     QCommandLineParser parser;

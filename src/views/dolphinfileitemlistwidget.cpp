@@ -7,7 +7,6 @@
 #include "dolphinfileitemlistwidget.h"
 #include "../kitemviews/private/kitemviewsutils.h"
 
-#include "dolphindebug.h"
 
 #include <KIconLoader>
 

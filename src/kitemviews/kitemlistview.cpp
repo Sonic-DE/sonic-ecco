@@ -13,12 +13,12 @@
 #include "accessibility/kitemlistdelegateaccessible.h"
 #include "accessibility/kitemlistviewaccessible.h"
 #endif
-#include "dolphindebug.h"
 #include "kitemlistcontainer.h"
 #include "kitemlistcontroller.h"
 #include "kitemlistheader.h"
 #include "kitemlistselectionmanager.h"
 #include "kstandarditemlistwidget.h"
+#include <Sonic/Logging/Log>
 
 #include "private/kitemlistheaderwidget.h"
 #include "private/kitemlistrubberband.h"
@@ -675,7 +675,7 @@ void KItemListView::endTransaction()
     --m_activeTransactions;
     if (m_activeTransactions < 0) {
         m_activeTransactions = 0;
-        qCWarning(DolphinDebug) << "Mismatch between beginTransaction()/endTransaction()";
+        sonicWarning() << "Mismatch between beginTransaction()/endTransaction()";
     }
 
     if (m_activeTransactions == 0) {
@@ -1209,7 +1209,7 @@ void KItemListView::slotItemsInserted(const KItemRangeList &itemRanges)
         const int index = range.index + previouslyInsertedCount;
         const int count = range.count;
         if (index < 0 || count <= 0) {
-            qCWarning(DolphinDebug) << "Invalid item range (index:" << index << ", count:" << count << ")";
+            sonicWarning() << "Invalid item range (index:" << index << ", count:" << count << ")";
             continue;
         }
         previouslyInsertedCount += count;
@@ -1317,7 +1317,7 @@ void KItemListView::slotItemsRemoved(const KItemRangeList &itemRanges)
         const int index = range.index;
         const int count = range.count;
         if (index < 0 || count <= 0) {
-            qCWarning(DolphinDebug) << "Invalid item range (index:" << index << ", count:" << count << ")";
+            sonicWarning() << "Invalid item range (index:" << index << ", count:" << count << ")";
             continue;
         }
 
