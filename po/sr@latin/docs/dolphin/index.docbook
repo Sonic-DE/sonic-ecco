@@ -10,7 +10,7 @@
 <bookinfo>
 <title
 >Priručnik za <application
->Dolphin</application
+>Ecco</application
 ></title>
 
 <authorgroup>
@@ -128,15 +128,15 @@
 <abstract>
 <para
 ><application
->Dolphin</application
-> je KDE‑ov podrazumevani menadžer fajlova, kojem je glavna projektna vodilja upotrebljivost. </para>
+>Ecco</application
+> je SonicDE‑ov podrazumevani menadžer fajlova, kojem je glavna projektna vodilja upotrebljivost. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >menadžer fajlova</keyword>
 <keyword
@@ -153,9 +153,9 @@
 
 <para
 ><application
->Dolphin</application
-> je podrazumevani menadžer fajlova u Plasmi, koji teži poboljšanju upotrebljivosti korisničkog sučelja. <application
->Dolphin</application
+>Ecco</application
+> je podrazumevani menadžer fajlova u SonicDE, koji teži poboljšanju upotrebljivosti korisničkog sučelja. <application
+>Ecco</application
 > se ograničava samo na upravljanje fajlovima, dok je <application
 >K‑osvajač</application
 > (podrazumevani menadžer fajlova u KDE‑u 3) univerzalni pregledač i prikazivač mnogih tipova fajlova koji se može koristiti i za upravljanje fajlovima. </para>
@@ -177,24 +177,24 @@
 <chapter id="using-dolphin">
 <title
 >Upotreba <application
->Dolphina</application
+>Ecca</application
 ></title>
 
 <sect1 id="dolphin-user-interface">
 <title
 >Korisničko sučelje <application
->Dolphina</application
+>Ecca</application
 ></title>
 
 <para
 >Naredni snimak ekrana prikazuje <application
->Dolphinovo</application
+>Eccovo</application
 > podrazumevano korisničko sučelje: </para>
 
 <screenshot>
 <screeninfo
 >Snimak ekrana <application
->Dolphinovog</application
+>Eccovog</application
 > podrazumevanog korisničkog sučelja.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -203,13 +203,13 @@
 <textobject>
 <phrase
 ><application
->Dolphinovo</application
+>Eccovo</application
 > podrazumevano korisničko sučelje.</phrase>
 </textobject>
 <caption
 ><para
 ><application
->Dolphinovo</application
+>Eccovo</application
 > podrazumevano korisničko sučelje.</para
 ></caption>
 </mediaobject>
@@ -236,7 +236,7 @@
 <screenshot>
 <screeninfo
 >Snimak ekrana <application
->Dolphinove</application
+>Eccove</application
 > trake alatki.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -321,7 +321,7 @@
 <sect1 id="dolphin-view">
 <title
 ><application
->Dolphinov</application
+>Eccov</application
 > prikaz</title>
 
 <sect2 id="dolphin-view-using">
@@ -353,22 +353,22 @@
 <listitem
 ><para
 >Ako se levo dugme pritisne nad stavkom i zadrži, stavka se može prevući u drugu fasciklu u tekućem prikazu ili u drugi <application
->Dolphinov</application
+>Eccov</application
 > prikaz (u drugom prozoru <application
->Dolphina</application
+>Ecca</application
 > ili u istom prozoru kada je prikaz podeljen, v. niže), radi premeštanja, kopiranja ili stvaranja simboličke veze. Stavke se mogu prevući čak i u drugi program kako bi se otvorile u njemu. </para
 ></listitem>
 
 </itemizedlist>
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > pamti istorijat posećenih fascikli. Za kretanje unazad i unapred kroz istorijat možete koristiti dugmad na traci alatki: </para>
 
 <screenshot>
 <screeninfo
 >Snimak ekrana <application
->Dolphinove</application
+>Eccove</application
 > trake alatki.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -390,7 +390,7 @@
 <sect2 id="dolphin-view-appearance">
 <title
 >Izgleda <application
->Dolphinovog</application
+>Eccovog</application
 > prikaza</title>
 
 <para
@@ -399,7 +399,7 @@
 <screenshot>
 <screeninfo
 >Snimak ekrana <application
->Dolphinove</application
+>Eccove</application
 > trake alatki.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -433,7 +433,7 @@
 
 <para
 >Prva tri dugmeta na gornjem snimku ekrana menjaju <application
->Dolphinove</application
+>Eccove</application
 > režime prikaza. <itemizedlist>
 
 <listitem
@@ -515,7 +515,7 @@
 >Podaci u prikazu</title>
 <para
 >U svim režimima prikaza, <application
->Dolphin</application
+>Ecco</application
 > prikazuje bar ikonicu i ime za svaku stavku. Preko <guisubmenu
 >Dopunski podaci</guisubmenu
 > iz menija <guimenu
@@ -757,7 +757,7 @@ has all features from dolphin ?-->
 
 <para
 >Traka lokacije, koja se prostire iznad <application
->Dolphinovog</application
+>Eccovog</application
 > prikaza, navodi putanju do tekuće fascikle. Traka lokacije nudi dva režima. </para>
 
 <sect2 id="location-bar-bread-crumb">
@@ -818,13 +818,13 @@ has all features from dolphin ?-->
 
 <para
 >Kada se traka lokacije u uredivom režimu isprazni, ispred nje se pojavljuje padajući spisak sa svim dostupnim U/I zahvatima na sistemu. U/I zahvati su programi ugrađeni u KDE koji dodaju podršku za mnoge protokole, u <application
->Dolphinu</application
+>Eccu</application
 > i drugim KDE programima.</para
 > 
 
 <para
 >Na primer, <application
->Dolphin</application
+>Ecco</application
 > se uz U/I zahvat FISH‑a može koristiti za upravljanje fajlovima i fasciklama na udaljenom domaćinu koji dozvoljava SSH pristup. Samo unesite <userinput
 >fish://korisnik@domacin</userinput
 > u traku lokacije. Slično upravljanje udaljenim fajlovima moguće je i na domaćinima dostupnim preko protokola FTP, NFS, SFTP, SMB (CIFS) i WebDAV.</para>
@@ -906,7 +906,7 @@ has all features from dolphin ?-->
 
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > omogućava postavljanje nekoliko panela pokraj prikaza. Mogu se uključiti kroz <menuchoice
 ><guimenu
 >Prikaz</guimenu
@@ -931,7 +931,7 @@ context menu Icon Size? No different entries ?-->
 >Dodaj stavku...</guimenuitem
 ></menuchoice
 > iz kontekstnog menija. Prvi način stvara obeleživač širom sistema, a drugi se može upotrebiti za dodavanje trenutne putanje iz trake lokacije ili bilo koje željene fascikle ili uređaja. Pojavljuje se dijalog u kome možete urediti etiketu, lokaciju i ikonicu, ili ograničiti da se stavka vidi samo u <application
->Dolphinu</application
+>Eccu</application
 >. </para>
 
 <para
@@ -959,7 +959,7 @@ context menu Icon Size? No different entries ?-->
 >Panel <guilabel
 >Fascikle</guilabel
 > prikazuje strukturu fajl sistema u obliku stabla; prikaz sadrži samo fascikle. Levim klikom na fasciklu otvarate je u <application
->Dolphinovom</application
+>Eccovom</application
 > prikazu. </para>
 
 </sect2>
@@ -970,7 +970,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ovaj panel sadrži terminal, koji će biti otvoren na fascikli trenutno prikazanoj u <application
->Dolphinu</application
+>Eccu</application
 >. Pri promeni fascikle u aktivnom prikazu ažuriraće se i radna fascikla terminala, i obrnuto. Terminal radi samo nad lokalnim medijumima. </para>
 
 </sect2>
@@ -983,7 +983,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Slede neki saveti za efikasnije korišćenje <application
->Dolphina</application
+>Ecca</application
 >. </para>
 
 <sect2 id="quick-bookmarking">
@@ -1006,7 +1006,7 @@ context menu Icon Size? No different entries ?-->
 >Traženje fajlova i pretraga u fajlovima</title>
 <para
 ><application
->Dolphinom</application
+>Eccom</application
 > se mogu tražiti fajlovi i pretraživati njihov sadržaj. Ako pritisnete <keycombo action="simul"
 ><keycap
 >Ctrl</keycap
@@ -1040,7 +1040,7 @@ context menu Icon Size? No different entries ?-->
 > ili po <guilabel
 >File contents</guilabel
 >. <application
->Dolphin</application
+>Ecco</application
 > pretražuje same fascikle, pa indeks nije potreban.</para>
 
 <para
@@ -1059,7 +1059,7 @@ context menu Icon Size? No different entries ?-->
 >Skladišni medijum se brzo montira klikom na uređaj u panelu <guilabel
 >Mesta</guilabel
 >. Tada će se montirati i otvoriti u <application
->Dolphinu</application
+>Eccu</application
 >. </para>
 
 </sect2>
@@ -1070,7 +1070,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > ume da opoziva izmene učinjene fajlovima. Na primer, ako pošaljete fajl u smeće, to se može opozvati i fajl vratiti na prvobitnu lokaciju. Radnju opozivate pritiskom <keycombo action="simul"
 ><keycap
 >Ctrl</keycap
@@ -1094,7 +1094,7 @@ context menu Icon Size? No different entries ?-->
 >Paketno preimenovanje fajlova</title>
 <para
 ><application
->Dolphinom</application
+>Eccom</application
 > je moguće preimenovati više fajlova istovremeno. Svaki fajl će dobiti zadato ime, uključujući broj, npr. <literal
 >slika‑1.jpg</literal
 >, <literal
@@ -1155,7 +1155,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > može da filtrira fajlove, tj. da prikaže samo one stavke čije ime sadrži zadati tekst. Na primer, ako želite da vidite samo MP3 fajlove u fascikli, možete uneti filter <literal
 >.mp3</literal
 >; tada će iz prikaza nestati svi fajlovi čija imena ne sadrže <literal
@@ -1190,18 +1190,18 @@ context menu Icon Size? No different entries ?-->
 <chapter id="configuring-dolphin">
 <title
 >Podešavanje <application
->Dolphina</application
+>Ecca</application
 ></title>
 
 <para
 >Postavke <application
->Dolphina</application
+>Ecca</application
 > mogu se svrstati u dve grupe: <itemizedlist>
 
 <listitem
 ><para
 >Postavke koje određuju opšte ponašanje <application
->Dolphina</application
+>Ecca</application
 >. Mogu se menjati u <link linkend="preferences-dialog"
 >dijalogu za podešavanje</link
 >. </para
@@ -1210,7 +1210,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 >Postavke koje određuju kako <application
->Dolphin</application
+>Ecco</application
 > prikazuje sadržaj fascikle. Ove postavke se nazivaju <link linkend="view-properties"
 >svojstvima prikaza</link
 > i zadaju se pomoću dugmadi trake alatke, menija <guimenu
@@ -1220,7 +1220,7 @@ context menu Icon Size? No different entries ?-->
 >Svojstva prikaza</guilabel
 ></link
 >. U podrazumevanoj postavi, svojstva prikaza se pamte po svakoj fascikli, ali se <application
->Dolphin</application
+>Ecco</application
 > može podesiti i da koristi zajednička svojstva prikaza za sve fascikle, kroz <link linkend="preferences-dialog-general-behavior"
 >odeljak <guilabel
 >Opšte</guilabel
@@ -1235,17 +1235,17 @@ context menu Icon Size? No different entries ?-->
 <sect1 id="preferences-dialog">
 <title
 ><application
->Dolphinov</application
+>Eccov</application
 > dijalog za podešavanje</title>
 <para
 >Dijalog za podešavanje otvarate pomoću <menuchoice
 ><guimenu
 >Postavke</guimenu
 > <guimenuitem
->Podesi Dolphin...</guimenuitem
+>Podesi Ecco...</guimenuitem
 ></menuchoice
 > u meniju u glavnom prozoru <application
->Dolphina</application
+>Ecca</application
 >. Postavke su podeljene u nekoliko grupa, kojima pristupate kliktanjem na odgovarajuću ikonicu na levoj strani dijaloga. </para>
 
 <para
@@ -1265,11 +1265,11 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ova grupa sadrži postavke koje određuju izgled <application
->Dolphina</application
+>Ecca</application
 > na pokretanju. <screenshot>
 <screeninfo
 >Snimak ekrana sa opcijama pokretanja u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1282,7 +1282,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Opcije pokretanja u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</para
 ></caption>
 </mediaobject>
@@ -1303,7 +1303,7 @@ context menu Icon Size? No different entries ?-->
 >Podeljeni prikaz</guilabel
 > određuje da li je <link linkend="dolphin-view"
 ><application
->Dolphinov</application
+>Eccov</application
 > prikaz</link
 > podeljen po pokretanju ili ne. </para
 ></listitem>
@@ -1347,7 +1347,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ova grupa sadrži postavke kojima se utiče na ponašanje <application
->Dolphinovih</application
+>Eccovih</application
 > režima prikaza. Trima režimima prikaza pristupa se preko trake jezičaka na vrhu (<guilabel
 >ikonice</guilabel
 >, <guilabel
@@ -1357,7 +1357,7 @@ context menu Icon Size? No different entries ?-->
 >). <screenshot>
 <screeninfo
 >Snimak ekrana sa postavkama prikaza u ikonicama u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1370,7 +1370,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Postavke režima prikaza u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</para
 ></caption>
 </mediaobject>
@@ -1477,7 +1477,7 @@ context menu Icon Size? No different entries ?-->
 >Ova grupa postavki određuje kako radi kretanje kroz strukturu fascikli i kroz arhive. <screenshot>
 <screeninfo
 >Snimak ekrana sa postavkama kretanja u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1490,7 +1490,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Postavke kretanja u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</para
 ></caption>
 </mediaobject>
@@ -1514,7 +1514,7 @@ context menu Icon Size? No different entries ?-->
 >Ako je uključeno <guilabel
 >Otvaraj arhive kao fascikle</guilabel
 >, arhive će biti otvarane unutar <application
->Dolphina</application
+>Ecca</application
 > umesto u spoljašnjim programima. </para
 ></listitem>
 
@@ -1539,13 +1539,13 @@ context menu Icon Size? No different entries ?-->
 >Ova grupa nudi izbor servisa koji se daju u podmeniju <guisubmenu
 >Radnje</guisubmenu
 > <application
->Dolphinovog</application
+>Eccovog</application
 > kontekstnog menija (koji se dobija desnim klikom na fajl ili fasciklu). </para>
 
 <screenshot>
 <screeninfo
 >Snimak ekrana sa postavkama servisa u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1558,7 +1558,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Postavke servisa u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</para
 ></caption>
 </mediaobject>
@@ -1570,7 +1570,7 @@ context menu Icon Size? No different entries ?-->
 > možete dobaviti još servisa za kontekstni meni. </para>
 <para
 >Ako ste instalirali <application
->Dolphinov</application
+>Eccov</application
 > priključak za Bazaar, Mercurial, <application
 >Git</application
 > ili Subversion (iz modula <literal
@@ -1586,7 +1586,7 @@ context menu Icon Size? No different entries ?-->
 > javljaju u kontekstnom meniju koji se dobija desnim klikom na fajl ili fasciklu. </para>
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > se mora ponovo pokrenuti da bi se aktivirale izmene za neke od ovih postavki. </para>
 
 </sect2>
@@ -1599,7 +1599,7 @@ context menu Icon Size? No different entries ?-->
 >Ova grupa postavki određuje ponašanje smeća. <screenshot>
 <screeninfo
 >Snimak ekrana sa postavkama smeća u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1612,7 +1612,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Postavke smeća u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</para
 ></caption>
 </mediaobject>
@@ -1642,11 +1642,11 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ova grupa postavki određuje opšte ponašanje <application
->Dolphina</application
+>Ecca</application
 >. Podeljena je u četiri podgrupe, kojima se pristupa preko trake jezičaka na vrhu. <screenshot>
 <screeninfo
 >Snimak ekrana sa opštim postavkama u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1659,7 +1659,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Opšte postavke u <application
->Dolphinovom</application
+>Eccovom</application
 > dijalogu za podešavanje.</para
 ></caption>
 </mediaobject>
@@ -1776,15 +1776,15 @@ context menu Icon Size? No different entries ?-->
 <warning
 ><para
 >Postavke potvrda za premeštanje fajlova u smeće i brisanje fajlova i fascikli određuju ponašanje u <application
->Dolphinu</application
+>Eccu</application
 >, <application
 >K‑osvajaču</application
 >, <application
 >GwenViewu</application
 >, kao i svim KDE programima koji koriste podrazumevane KDE fajl dijaloge. Postavka potvrde pri zatvaranju <application
->Dolphina</application
+>Ecca</application
 > kad ima više jezičaka važi samo u <application
->Dolphinu</application
+>Eccu</application
 >.</para
 ></warning>
 </sect3>
@@ -1824,7 +1824,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Naredne postavke određuju kako se sadržaj fascikle prikazuje u <application
->Dolphinu</application
+>Eccu</application
 >, i podrazumevano se skladište zasebno za svaku fasciklu: </para>
 <itemizedlist>
 
@@ -1849,7 +1849,7 @@ context menu Icon Size? No different entries ?-->
 >jezičkom <guilabel
 >Pregledi</guilabel
 > u <application
->Dolphinovom</application
+>Eccovom</application
 > opštim postavkama</link
 >)? </para
 ></listitem>
@@ -1924,7 +1924,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 <sect1 id="commands-menubar">
 <title
 >Traka menija u glavnom prozoru <application
->Dolphina</application
+>Ecca</application
 ></title>
 
 <sect2>
@@ -1979,7 +1979,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 ><para
 ><action
 >Otvara novi prozor <application
->Dolphina</application
+>Ecca</application
 >.</action
 ></para
 ></listitem>
@@ -2182,7 +2182,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 <listitem
 ><para
 ><action
->Napušta Dolphin.</action
+>Napušta Ecco.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2219,7 +2219,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 <listitem
 ><para
 ><action
->Opoziva poslednju radnju izvedenu Dolphinom.</action
+>Opoziva poslednju radnju izvedenu Eccom.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3023,7 +3023,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 > 
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > ima uobičajene KDE menije <guimenu
 >Postavke</guimenu
 > i <guimenu
@@ -3047,7 +3047,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 <question>
 <para
 >Da li je <application
->Dolphin</application
+>Ecco</application
 > zamenio <application
 >K‑osvajač</application
 >?</para>
@@ -3055,13 +3055,13 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 <answer>
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > nije zamišljen kao suparnik <application
 >K‑osvajaču</application
 >. Dok je <application
 >K‑osvajač</application
 > univerzalni pregledač, koji može da prikazuje HTML stranice, tekstualne dokumente, fascikle i još puno toga, <application
->Dolphin</application
+>Ecco</application
 > se usredsređuje na funkciju menadžera fajlova. Ovakav pristup omogućava optimizaciju korisničkog sučelja za tu jednu namenu. </para>
 </answer>
 </qandaentry>
@@ -3070,20 +3070,12 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 <question>
 <para
 >Kako mogu da se uključim u razvoj <application
->Dolphina</application
+>Ecca</application
 >?</para>
 </question>
 <answer>
 <para
->Najlakši način je da se pretplatite na <application
->Dolphinovu</application
-> razvojnu poštansku listu <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
-><literal
->kfm-devel</literal
-></ulink
-> i pošaljete poruku na nju. Napišite u čemu mislite da možete pomoći, koliko vremena možete posvetiti, itd, i neko će vam odgovoriti šta biste mogli da uradite u projektu. Za poboljšavanje dokumentacije, pišite na listu <ulink url="mailto:kde-doc-english@kde.org"
->KDE‑ovog dokumentacionog tima</ulink
->. </para>
+>Najlakši način da se uključite u razvoj <application>Ecca</application> jeste da pošaljete zahtev za povlačenje u <ulink url="https://github.com/Sonic-DE/sonic-ecco">riznicu <application>Ecca</application></ulink> na GitHub-u. Ako želite da doprinesete dokumentaciji, pošaljite zahtev za povlačenje u <ulink url="https://github.com/Sonic-DE/sonic-docs">riznicu dokumentacije SonicDE-a</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -3094,9 +3086,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 </question>
 <answer>
 <para
->Zvanični kanal za podnošenje izveštaja o greškama je KDE‑ov sistem za praćenje grešaka, kome se pristupa preko <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
+>Zvanični kanal za podnošenje izveštaja o greškama je sistem za praćenje problema <application>Ecca</application>. Nalazi se na adresi <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -3107,10 +3097,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 </question>
 <answer>
 <para
->Zvanični kanal za podnošenje zahteva za mogućnostima je KDE‑ov sistem za praćenje grešaka, kome se pristupa preko <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
-
+>Zvanični kanal za podnošenje zahteva za mogućnostima je sistem za praćenje problema <application>Ecca</application>. Nalazi se na adresi <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 
 </qandaentry>
@@ -3124,7 +3111,7 @@ Dijalog svojstava prikaza koristi se za brzo menjanje više svojstava odjednom. 
 
 <para
 ><application
->Dolphin</application
+>Ecco</application
 > </para>
 <para
 >(program) © 2006–2014, Peter Penc <email

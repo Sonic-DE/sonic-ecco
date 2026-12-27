@@ -4,6 +4,8 @@ Sonic Ecco is SonicDE's file manager, letting you browse, organize and manage fi
 
 ## Unreleased
 
+- The file manager is called Ecco everywhere you see its name: in the application launcher, menus, settings, messages and handbook, in every language it is translated into. You still start it from a terminal with `dolphin`, and your settings stay as they are.
+- Links in the help texts, the handbook and the About window lead to SonicDE's documentation and Ecco's own page, and Report Bug takes you to Ecco's issue tracker.
 - Searching no longer needs file indexing: it looks through file names, or contents, directly, so it finds files anywhere you search without a background indexer.
 - The information panel and the details shown when hovering over items read each file's details directly, without file indexing. Ratings, tags and comments are still edited in the panel.
 - Columns such as image size, duration, artist or rating fill in for every folder, without file indexing.

@@ -84,13 +84,13 @@ msgstr "Kjør som administrator"
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"<application>Dolphin</application> krever <application>%1</application> for "
-"å behandle systemkontrollerte filer, men det er ikke installert.<nl/>Trykk "
-"%2 or å installere <application>%1</application> eller %3 for å avbryte."
+"<application>Ecco</application> krever <application>%1</application> for å "
+"behandle systemkontrollerte filer, men det er ikke installert.<nl/>Trykk %2 "
+"or å installere <application>%1</application> eller %3 for å avbryte."
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -108,21 +108,22 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para>Bruk administratorrettighetene dine i Dolphin:"
-"<numberedlist><numbereditem>Naviger til fila eller mappa du vil endre.</"
-"numbereditem><numbereditem>Aktiver «%1»-handlinga enten under "
+"<para>Bruk administratorrettighetene dine i "
+"Ecco:<numberedlist><numbereditem>Naviger til fila eller mappa du vil "
+"endre.</numbereditem><numbereditem>Aktiver «%1»-handlinga enten under "
 "<interface>Åpne Meny → Mer → Vis</interface> eller <interface>Menylinje → "
-"Vis</interface>.<nl/>Standardsnarvei: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>Etter at du er autorisert kan du behandler filer "
-"som en administrator.</numbereditem></numberedlist></para>"
+"Vis</interface>.<nl/>Standardsnarvei: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>Etter at du er autorisert "
+"kan du behandler filer som en "
+"administrator.</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -415,8 +416,8 @@ msgstr "Nytt &vindu"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "Åpne nytt Dolphin-vindu"
+msgid "Open a new Ecco window"
+msgstr "Åpne nytt Ecco-vindu"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1563,29 +1564,32 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
-"<para>Her kan du se <emphasis>mapper</emphasis> og <emphasis>filer</"
-"emphasis> som finnes på plasseringen vist i <interface>adresselinja</"
-"interface> over. Dette området er en sentral del av dette programmet, hvor "
-"du kan navigere til filer du ønsker å bruke.</para><para>For en utfyllende "
-"og generell introduksjon til dette programmet, <link url='https://userbase."
-"kde.org/Dolphin/File_Management#Introduction_to_Dolphin'>trykk her</link>. "
-"Dette åpner en innledende artikkel fra <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For korte forklaringer av alle funksjonene til denne "
-"<emphasis>visningen</emphasis>, <link url='help:/dolphin/dolphin-view."
-"html'>trykk her</link> i stedet. Dette åpner en side fra <emphasis>Håndboka</"
-"emphasis> som dekker det grunnleggende.</para>"
+"<para>Her kan du se <emphasis>mapper</emphasis> og <emphasis>filer</emphasis> "
+"som finnes på plasseringen vist i <interface>adresselinja</interface> over. "
+"Dette området er en sentral del av dette programmet, hvor du kan navigere til "
+"filer du ønsker å bruke.</para><para>For en utfyllende og generell "
+"introduksjon til dette programmet, <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>trykk her</link>. "
+"Dette åpner en innledende artikkel fra "
+"<emphasis>SonicDE-dokumentasjonen</emphasis>.</para><para>For korte "
+"forklaringer av alle funksjonene til denne <emphasis>visningen</emphasis>, "
+"<link url='help:/dolphin/dolphin-view.html'>trykk her</link> i stedet. Dette "
+"åpner en side fra <emphasis>Håndboka</emphasis> som dekker det "
+"grunnleggende.</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1619,13 +1623,13 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
 "Dette åpner et vindu hvor du kan endre en mengde innstillinger for dette "
 "programmet. For en forklaring av de ulike innstillingene, gå til kapittelet "
-"<emphasis>Configuring Dolphin</emphasis> i <interface>Hjelp|Dolphin-håndbok</"
-"interface>."
+"<emphasis>Configuring Ecco</emphasis> i "
+"<interface>Hjelp|Ecco-håndbok</interface>."
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1637,17 +1641,18 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
 "<para> Dette åpner Brukerhåndboka for dette programmet. Her finner du "
-"forklaringer på alle deler av <emphasis>Dolphin</emphasis>.</para><para>Om "
-"du ønsker mer utfyllende instruksjoner om de ulike funksjonene i "
-"<emphasis>Dolphin</emphasis>, <link url='https://userbase.kde.org/Dolphin/"
-"File_Management'>trykk her</link>. Dette åpner en egen side i KDE UserBase "
-"Wiki.</para>"
+"forklaringer på alle deler av <emphasis>Ecco</emphasis>.</para><para>Om du "
+"ønsker mer utfyllende instruksjoner om de ulike funksjonene i "
+"<emphasis>Ecco</emphasis>, <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>trykk her</link>. Dette "
+"åpner en egen side i SonicDE-dokumentasjonen.</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1657,35 +1662,33 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
 "<para>Dette er knappen som aktiverer hjelpefunksjonen du bruker nå! Trykk på "
 "den, og trykk deretter på en vilkårlig del av programmet for å spørre \"Hva "
 "er dette?\". Musepekeren vil endre utseende om det ikke er hjelpetekst "
 "tilgjengelig for et område.</para><para>Det finner to andre måter å få få "
-"hjelp: <link url='help:/dolphin/index.html'>Dolphin-håndboka</link> og <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>Hjelpeteksten til  «Hva er dette?» mangler i de fleste "
-"andre vinduer, så ikke bli for knyttet til den.</para>"
+"hjelp: <link url='help:/dolphin/index.html'>Ecco-håndboka</link> og <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE-dokumentasjonen</link>.</para><para>Hjelpeteksten "
+"til  «Hva er dette?» mangler i de fleste andre vinduer, så ikke bli for "
+"knyttet til den.</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
 "<para>Dette åpner et vindu som leder deg gjennom rapportering av feil eller "
-"mangler i dette eller andre KDE-programmer.</para><para>Feilrapporter av høy "
-"kvalitet er høyt verdsatt. For å lære mer om hvordan du kan gjøre "
-"feilrapportene så gode som mulig, <link url='https://community.kde.org/"
-"Get_Involved/Bug_Reporting'>trykk her</link>.</para>"
+"mangler i dette programmet.</para><para>Feilrapporter av høy kvalitet er høyt "
+"verdsatt. For å se problemene som allerede er rapportert, <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>trykk her</link>.</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1935,8 +1938,8 @@ msgstr "Verktøy"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "Dolphin-verktøylinje"
+msgid "Ecco Toolbar"
+msgstr "Ecco-verktøylinje"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -2060,8 +2063,8 @@ msgstr "Du har ikke skriverettigheter til denne mappa."
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
-msgstr "Det kan være farlig å kjøre Dolphin som root-bruker. Vær forsiktig."
+msgid "Running Ecco as root can be dangerous. Please be careful."
+msgstr "Det kan være farlig å kjøre Ecco som root-bruker. Vær forsiktig."
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2102,16 +2105,15 @@ msgstr "Prøver å åpne fila som en mappe: <filename>%1</filename>"
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "Dolphin støtter ikke nettsider, så nettleseren ble startet"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "Ecco støtter ikke nettsider, så nettleseren ble startet"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
+msgid "Protocol not supported by Ecco, default application has been launched"
 msgstr ""
-"Protokollen er ikke støttet av Dolphin; standardprogrammet har blitt startet"
+"Protokollen er ikke støttet av Ecco; standardprogrammet har blitt startet"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -3067,10 +3069,10 @@ msgstr[1] "%1 stjerner"
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"Å kjøre <application>Dolphin</application> med <command>sudo</command> er "
+"Å kjøre <application>Ecco</application> med <command>sudo</command> er "
 "frarådet. Kjør <icode>%1</icode> i stedet."
 
 #: main.cpp:95
@@ -3243,26 +3245,26 @@ msgstr "Filene og mappene som er sendt som argumenter blir markerte."
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "Dolphin vil starte med delt visning."
+msgid "Ecco will get started with a split view."
+msgstr "Ecco vil starte med delt visning."
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "Dolphin blir direkte åpnet i et nytt vindu."
+msgid "Ecco will explicitly open in a new window."
+msgstr "Ecco blir direkte åpnet i et nytt vindu."
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr "Sett opp Dolphin for administrative oppgaver."
+msgid "Set up Ecco for administrative tasks."
+msgstr "Sett opp Ecco for administrative oppgaver."
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Start bakgrunnsprosessen til Dolphin (kun påkrevd for DBus Interface)"
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "Start bakgrunnsprosessen til Ecco (kun påkrevd for DBus Interface)"
 
 #: main.cpp:145
 #, kde-format
@@ -4211,8 +4213,8 @@ msgstr "Slett"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr "Innebygd dolphin"
+msgid "Built-in Ecco"
+msgstr "Innebygd Ecco"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4618,11 +4620,11 @@ msgstr "Skal hele stien vises i tittellinja"
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
 msgstr ""
 "Skal en eksternt tilkalt mappe åpnes som en ny fane i et eksisterende "
-"Dolphin-vindu?"
+"Ecco-vindu?"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4646,12 +4648,12 @@ msgstr "Fanestil"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"Intern config-versjon av Dolphin, hovedsaklig brukt for å bestemme hvorvidt "
-"en oppdatert versjon av Dolphin kjører, så å kunne flytte over "
+"Intern config-versjon av Ecco, hovedsaklig brukt for å bestemme hvorvidt en "
+"oppdatert versjon av Ecco kjører, så å kunne flytte over "
 "konfigurasjonsinnstillinger som ble fjernet, endret navn, osv."
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
@@ -4931,8 +4933,8 @@ msgstr "Sletting av filer eller mapper"
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "Be om bekreftelse i Dolphin når:"
+msgid "Ask for confirmation in Ecco when:"
+msgstr "Be om bekreftelse i Ecco når:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -5043,8 +5045,8 @@ msgstr "Åpning av mapper:"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "Behold kun ett Dolphin-vindu. Åpne nye mapper i faner"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "Behold kun ett Ecco-vindu. Åpne nye mapper i faner"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5307,12 +5309,12 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
 "<para>Å opprette <emphasis>forhåndsvisning</emphasis> for nettverksmapper er "
 "veldig intensivt med tanke på bruken av nettverksressurser.</para><para>Slå "
-"av dette dersom navigering i nettverksmapper med Dolphin er tregt eller du "
+"av dette dersom navigering i nettverksmapper med Ecco er tregt eller du "
 "oppsøker nettverkslagring over en mengdemålt forbindelse.</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
@@ -5562,12 +5564,12 @@ msgstr "Husk visningsinnstillinger for hver mappe"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"Doplhin vil legge til sytemmetadata til mappene du endrer "
-"visningsegenskapene til. Hvis det ikke er mulig, blir det opprettet en ."
-"skjult mappe i stedet for."
+"Ecco vil legge til sytemmetadata til mappene du endrer visningsegenskapene "
+"til. Hvis det ikke er mulig, blir det opprettet en .skjult mappe i stedet "
+"for."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5740,8 +5742,8 @@ msgstr "Skrifttype for merkelapp:"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
-msgstr "Noen skrifttyper er reservert av Dolphin og kan bli overstyrt."
+msgid "Some font styles are reserved by Ecco and may be overridden."
+msgstr "Noen skrifttyper er reservert av Ecco og kan bli overstyrt."
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6205,8 +6207,8 @@ msgstr "Innstillinger"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "En undergruppe av Dolphin-innstillinger."
+msgid "A subset of Ecco settings."
+msgstr "En undergruppe av Ecco-innstillinger."
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -6752,23 +6754,23 @@ msgstr "Vis skjulte filer"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>Når denne er slått på, vil <emphasis>skjulte</emphasis> filer og "
-"mapper være synlige. De vil vises som halvt gjennomsiktige.</"
-"para><para>Skjulte elementer skiller seg fra normalen ved at navnet starter "
-"med et punktum «.». Brukere har vanligvis ikke behov for å åpne dem, hvilket "
-"er grunnen til at de er skjult.</para><para>Elementer kan også skjules om de "
-"listes i en tekstfil som heter «.hidden». Filer med MIME-type «application/x-"
-"trash», som sikkerhetskopifiler, kan også  skjules ved å slå det på i "
-"innstillingene i Sett opp Dolphin → Vis → Generelt.</para>"
+"<para>Når denne er slått på, vil <emphasis>skjulte</emphasis> filer og mapper "
+"være synlige. De vil vises som halvt gjennomsiktige.</para><para>Skjulte "
+"elementer skiller seg fra normalen ved at navnet starter med et punktum «.». "
+"Brukere har vanligvis ikke behov for å åpne dem, hvilket er grunnen til at de "
+"er skjult.</para><para>Elementer kan også skjules om de listes i en tekstfil "
+"som heter «.hidden». Filer med MIME-type «application/x-trash», som "
+"sikkerhetskopifiler, kan også  skjules ved å slå det på i innstillingene i "
+"Sett opp Ecco → Vis → Generelt.</para>"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, kde-format

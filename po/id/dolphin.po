@@ -80,10 +80,14 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
+"<application>Ecco</application> memerlukan <application>%1</application> "
+"untuk mengelola file yang dikendalikan sistem, tetapi itu belum "
+"terinstal.<nl/>Tekan %2 untuk menginstal <application>%1</application> atau "
+"%3 untuk membatalkan."
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -101,14 +105,22 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
+"<para>Gunakan hak administrator Anda di Ecco:<numberedlist><numbereditem>Buka "
+"lokasi file atau folder yang ingin Anda "
+"ubah.</numbereditem><numbereditem>Aktifkan aksi \"%1\" di <interface>Buka "
+"Menu|Selebihnya|Tampilan</interface> atau <interface>Bilah "
+"Menu|Tampilan</interface>.<nl/>Pintasan baku: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>Setelah otorisasi, Anda "
+"dapat mengelola file sebagai "
+"administrator.</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -393,8 +405,8 @@ msgstr "Jendela &Baru"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "Buka jendela baru Dolphin"
+msgid "Open a new Ecco window"
+msgstr "Buka jendela baru Ecco"
 
 #: dolphinmainwindow.cpp:1829
 #, fuzzy, kde-kuit-format
@@ -1669,30 +1681,32 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
 "<para>Di sini Anda dapat melihat <emphasis>folder</emphasis> dan "
 "<emphasis>file</emphasis> yang berada di lokasi yang dijelaskan dalam "
 "<interface>Bilah Lokasi</interface> di atas. Area ini adalah bagian tengah "
-"dari aplikasi ini tempat Anda menavigasi ke file yang ingin Anda pakai.</"
-"para><para>Untuk pengenalan umum dan terperinci tentang aplikasi ini <link "
-"url='https://userbase.kde.org/Dolphin/"
-"File_Management#Introduction_to_Dolphin'>klik di sini</link>. Ini akan "
-"membuka artikel pengantar dari <emphasis>KDE UserBase Wiki</emphasis>.</"
-"para><para>Untuk penjelasan singkat tentang semua fitur <emphasis>tampilan</"
-"emphasis> <link url='help:/dolphin/dolphin-view.html'>klik di sini</link> "
-"sebagai gantinya. Ini akan membuka halaman dari <emphasis>Buku Petunjuk</"
-"emphasis> yang membahas dasar-dasarnya.</para>"
+"dari aplikasi ini tempat Anda menavigasi ke file yang ingin Anda "
+"pakai.</para><para>Untuk pengenalan umum dan terperinci tentang aplikasi ini "
+"<link url='https://sonicde.org/docs/user/applications/ecco-guide'>klik di "
+"sini</link>. Ini akan membuka artikel pengantar dari <emphasis>dokumentasi "
+"SonicDE</emphasis>.</para><para>Untuk penjelasan singkat tentang semua fitur "
+"<emphasis>tampilan</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>klik di sini</link> sebagai gantinya. "
+"Ini akan membuka halaman dari <emphasis>Buku Petunjuk</emphasis> yang "
+"membahas dasar-dasarnya.</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1727,13 +1741,13 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
 "Ini akan membuka jendela di mana Anda dapat mengubah banyak pengaturan untuk "
 "aplikasi ini. Untuk penjelasan tentang berbagai pengaturan, buka bab "
-"<emphasis>Mengkonfigurasi Dolphin</emphasis> di <interface>Bantuan|Buku "
-"Petunjuk Dolphin</interface>."
+"<emphasis>Mengkonfigurasi Ecco</emphasis> di <interface>Bantuan|Buku Petunjuk "
+"Ecco</interface>."
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1745,17 +1759,18 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
 "<para>Ini membuka Buku Petunjuk untuk aplikasi ini. Ini menyediakan paparan "
-"untuk setiap bagian <emphasis>Dolphin</emphasis>.</para><para>Jika kamu "
-"ingin pengenalan yang lebih detail tentang berbagai fitur <emphasis>Dolphin</"
-"emphasis>, <link url='https://userbase.kde.org/Dolphin/File_Management'>klik "
-"di sini</link>. Ini akan membuka halaman khusus dalam KDE UserBase Wiki.</"
-"para>"
+"untuk setiap bagian <emphasis>Ecco</emphasis>.</para><para>Jika kamu ingin "
+"pengenalan yang lebih detail tentang berbagai fitur "
+"<emphasis>Ecco</emphasis>, <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>klik di sini</link>. "
+"Ini akan membuka halaman khusus dalam dokumentasi SonicDE.</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1765,36 +1780,34 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
 "<para>Ini adalah tombol untuk memanggil fitur bantuan yang bisa kamu gunakan "
 "sekarang juga! Klik itu, kemudian klik komponen apapun pada aplikasi ini "
 "untuk menanyakan \"Apakah ini?\" mengenai hal itu. Kursor mouse akan berubah "
-"penampilannya jika bantuan tidak ada untuk spot tersebut.</para><para>Ada "
-"dua cara lain untuk mendapatkan bantuan: <link url='help:/dolphin/index."
-"html'>Buku Petunjuk Dolphin</link> dan <link url='https://userbase.kde.org /"
-"Dolphin/File_Management'>KDE UserBase Wiki</link>.</para><para>Bantuan "
-"\"Apakah ini?\" tidak ada di sebagian besar jendela lain, jadi jangan "
-"terlalu terbiasa dengan ini.</para>"
+"penampilannya jika bantuan tidak ada untuk spot tersebut.</para><para>Ada dua "
+"cara lain untuk mendapatkan bantuan: <link "
+"url='help:/dolphin/index.html'>Buku Petunjuk Ecco</link> dan <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>dokumentasi "
+"SonicDE</link>.</para><para>Bantuan \"Apakah ini?\" tidak ada di sebagian "
+"besar jendela lain, jadi jangan terlalu terbiasa dengan ini.</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>Ini membuka sebuah jendela yang akan memandu kamu melalui pelaporan "
-"galat atau kekurangan dalam aplikasi ini atau dalam perangkat lunak KDE "
-"lainnya.</para><para>Laporan bug berkualitas tinggi sangat kami hargai. "
-"Untuk mempelajari bagaimana cara membuat laporan bug kamu seefektif mungkin, "
-"<link url='https://community.kde.org/Get_Involved/Bug_Reporting'>klik di "
+"<para>Ini membuka sebuah jendela yang akan memandu Anda melaporkan galat atau "
+"kekurangan dalam aplikasi ini.</para><para>Laporan bug berkualitas tinggi "
+"sangat kami hargai. Untuk melihat masalah yang sudah dilaporkan, <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>klik di "
 "sini</link>.</para>"
 
 #: dolphinmainwindow.cpp:3073
@@ -2055,8 +2068,8 @@ msgstr "Peralatan"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "Bilah Alat Dolphin"
+msgid "Ecco Toolbar"
+msgstr "Bilah Alat Ecco"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -2187,8 +2200,8 @@ msgstr "Folder ini tidak dapat ditulis bagimu."
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
-msgstr "Menjalankan Dolphin sebagai root bisa berbahaya. Mohon berhati-hati."
+msgid "Running Ecco as root can be dangerous. Please be careful."
+msgstr "Menjalankan Ecco sebagai root bisa berbahaya. Mohon berhati-hati."
 
 #: dolphinviewcontainer.cpp:155
 #, fuzzy, kde-format
@@ -2240,15 +2253,14 @@ msgstr "Tidak bisa mengakses <filename>%1</filename>."
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "Dolphin tidak mendukung halaman web, penelusur web telah dijalankan"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "Ecco tidak mendukung halaman web, penelusur web telah dijalankan"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
-msgstr "Protokol tidak didukung oleh Dolphin, aplikasi baku telah dijalankan"
+msgid "Protocol not supported by Ecco, default application has been launched"
+msgstr "Protokol tidak didukung oleh Ecco, aplikasi baku telah dijalankan"
 
 #: dolphinviewcontainer.cpp:916
 #, fuzzy, kde-format
@@ -3252,9 +3264,11 @@ msgstr[1] ""
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
+"Menjalankan <application>Ecco</application> dengan <command>sudo</command> "
+"tidak disarankan. Silakan jalankan <icode>%1</icode> sebagai gantinya."
 
 #: main.cpp:95
 #, kde-format
@@ -3436,26 +3450,26 @@ msgstr "File dan direktori dilewati sebagai argumen yang akan dipilih."
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "Dolphin akan dijalankan dengan tampilan belah."
+msgid "Ecco will get started with a split view."
+msgstr "Ecco akan dijalankan dengan tampilan belah."
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "Dolphin akan terbuka secara eksplisit di jendela baru."
+msgid "Ecco will explicitly open in a new window."
+msgstr "Ecco akan terbuka secara eksplisit di jendela baru."
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr ""
+msgid "Set up Ecco for administrative tasks."
+msgstr "Siapkan Ecco untuk tugas administratif."
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Mulaikan Daemon Dolphin (hanya dibutuhkan untuk Antarmuka DBus)"
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "Mulaikan Daemon Ecco (hanya dibutuhkan untuk Antarmuka DBus)"
 
 #: main.cpp:145
 #, kde-format
@@ -4418,8 +4432,8 @@ msgstr "Hapus"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr ""
+msgid "Built-in Ecco"
+msgstr "Bawaan Ecco"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4837,11 +4851,11 @@ msgstr "Apakah alur lengkap ingin ditampilkan di bilah judul"
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
 msgstr ""
-"Apakah folder yang dipanggil secara eksternal terbuka di tab baru di "
-"instansi Dolphin yang ada"
+"Apakah folder yang dipanggil secara eksternal terbuka di tab baru di instansi "
+"Ecco yang ada"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4868,13 +4882,13 @@ msgstr "Gaya tanggal:"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"Versi konfigurasi internal Dolphin, terutama Digunakan untuk menentukan "
-"apakah versi terbaru Dolphin sedang berjalan, untuk memigrasikan entri "
-"konfigurasi yang telah dihapus/diganti namanya...dll"
+"Versi konfigurasi internal Ecco, terutama Digunakan untuk menentukan apakah "
+"versi terbaru Ecco sedang berjalan, untuk memigrasikan entri konfigurasi yang "
+"telah dihapus/diganti namanya...dll"
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
 #: settings/dolphin_generalsettings.kcfg:70
@@ -5168,8 +5182,8 @@ msgstr "Menghapus file atau folder"
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "Tanyakan konfirmasi di Dolphin ketika:"
+msgid "Ask for confirmation in Ecco when:"
+msgstr "Tanyakan konfirmasi di Ecco ketika:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -5290,8 +5304,8 @@ msgstr "Buka file dan folder:"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr ""
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "Pertahankan satu jendela Ecco saja, buka folder baru di dalam tab"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, fuzzy, kde-format
@@ -5591,9 +5605,13 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
+"<para>Membuat <emphasis>pratinjau</emphasis> untuk folder jarak jauh sangat "
+"membebani penggunaan sumber daya jaringan.</para><para>Nonfungsikan ini jika "
+"menelusuri folder jarak jauh di Ecco terasa lambat atau ketika mengakses "
+"penyimpanan melalui koneksi berkuota.</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
 #, fuzzy, kde-format
@@ -5865,9 +5883,12 @@ msgstr "Ingat gaya display untuk masing-masing folder"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
+"Ecco akan menambahkan metadata sistem file ke folder yang properti "
+"tampilannya Anda ubah. Jika itu tidak memungkinkan, file .directory "
+"tersembunyi akan dibuat sebagai gantinya."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -6047,8 +6068,8 @@ msgstr "Font label:"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
-msgstr ""
+msgid "Some font styles are reserved by Ecco and may be overridden."
+msgstr "Beberapa gaya font dicadangkan oleh Ecco dan mungkin akan ditimpa."
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6513,8 +6534,8 @@ msgstr "Peng&aturan"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "Sekumpulan pengaturan Dolphin"
+msgid "A subset of Ecco settings."
+msgstr "Sekumpulan pengaturan Ecco"
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -7094,30 +7115,28 @@ msgid "Show Hidden Files"
 msgstr "Tampilkan File Tersembunyi"
 
 #: views/dolphinviewactionhandler.cpp:340
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "<para>When this is enabled <emphasis>hidden</emphasis> files and folders "
-#| "are visible. They will be displayed semi-transparent.</para><para>Hidden "
-#| "items only differ from other ones in that their name starts with a \".\". "
-#| "In general there is no need for users to access them which is why they "
-#| "are hidden.</para>"
+#, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>Jika ini diaktifkan, file dan folder <emphasis>tersembunyi</emphasis> "
-"akan terlihat. Mereka akan ditampilkan semi-transparan.</para><para>Butir "
-"yang tersembunyi hanya berbeda dari yang lain karena namanya dimulai dengan "
-"\".\". Secara umum, tidak perlu bagi pengguna untuk mengaksesnya, itulah "
-"sebabnya mereka disembunyikan.</para>"
+"<para>Ketika ini difungsikan, file dan folder "
+"<emphasis>tersembunyi</emphasis> akan terlihat. Semuanya akan ditampilkan "
+"semitransparan.</para><para>Butir tersembunyi berbeda dari butir biasa hanya "
+"karena namanya dimulai dengan titik (\".\"). Biasanya pengguna tidak perlu "
+"mengaksesnya, dan itulah sebabnya butir tersebut "
+"disembunyikan.</para><para>Butir juga dapat disembunyikan jika namanya "
+"tercantum dalam file teks bernama \".hidden\". File dengan tipe MIME "
+"\"application/x-trash\", seperti file cadangan, juga dapat disembunyikan "
+"dengan memfungsikan pengaturan tersebut di Konfigurasikan Ecco > Tampilan > "
+"Umum.</para>"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, fuzzy, kde-format

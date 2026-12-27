@@ -75,13 +75,14 @@ msgstr "प्रशासकरूपेण कार्यं कुर्व�
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"<application>Dolphin</application> इत्यस्य कृते प्रणालीनियन्त्रितसञ्चिकानां प्रबन्धनार्थं "
-"<application>%1</application> इत्यस्य आवश्यकता वर्तते, परन्तु सा संस्थापिता नास्ति।<nl/"
-"><nl/><application>%1</application> संस्थापयितुं %2 नुदन्तु अथवा %3 रद्दं कर्तुं ।"
+"<application>एको</application> इत्यस्य कृते प्रणालीनियन्त्रितसञ्चिकानां "
+"प्रबन्धनार्थं <application>%1</application> इत्यस्य आवश्यकता वर्तते, परन्तु "
+"सा संस्थापिता नास्ति।<nl/><nl/><application>%1</application> संस्थापयितुं %2 "
+"नुदन्तु अथवा %3 रद्दं कर्तुं ।"
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -99,20 +100,22 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para>Dolphin मध्ये स्वस्य प्रशासकस्य अधिकारस्य उपयोगं कुर्वन्तु:"
-"<numberedlist><numbereditem>यस्मिन् सञ्चिकायां वा पुटे वा गच्छन्तु यत् भवन्तः "
-"परिवर्तयितुम् इच्छन्ति।</numbereditem><numbereditem><interface>Open Menu</"
-"interface> इत्यस्य अधः वा \"%1\" क्रिया सक्रियं कुर्वन्तु |अधिक|दृश्य<interface> अथवा "
-"Menu Bar|View</interface>.<nl/>पूर्वनिर्धारित शॉर्टकट्: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>अधिकारस्य अनन्तरं भवान् प्रशासकरूपेण सञ्चिकाः प्रबन्धयितुं "
+"<para>एको मध्ये स्वस्य प्रशासकस्य अधिकारस्य उपयोगं "
+"कुर्वन्तु:<numberedlist><numbereditem>यस्मिन् सञ्चिकायां वा पुटे वा गच्छन्तु "
+"यत् भवन्तः परिवर्तयितुम् "
+"इच्छन्ति।</numbereditem><numbereditem><interface>Open Menu</interface> "
+"इत्यस्य अधः वा \"%1\" क्रिया सक्रियं कुर्वन्तु |अधिक|दृश्य<interface> अथवा "
+"Menu Bar|View</interface>.<nl/>पूर्वनिर्धारित शॉर्टकट्: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>अधिकारस्य अनन्तरं भवान् "
+"प्रशासकरूपेण सञ्चिकाः प्रबन्धयितुं "
 "शक्नोति।</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
@@ -410,8 +413,8 @@ msgstr "नवीन &विण्डो"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "नूतनं Dolphin विण्डो उद्घाटयन्तु"
+msgid "Open a new Ecco window"
+msgstr "नूतनं एको विण्डो उद्घाटयन्तु"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1550,28 +1553,33 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
-"<para>अत्र भवन्तः द्रष्टुं शक्नुवन्ति<emphasis> पुटम्</emphasis> तथा<emphasis> सञ्चिकाः</"
-"emphasis> ये वर्णितस्थाने सन्ति<interface> स्थान बार</interface> उपरि। अयं क्षेत्रः "
-"अस्य अनुप्रयोगस्य केन्द्रभागः अस्ति यत्र भवान् यत् सञ्चिकां उपयोक्तुं इच्छति तेषु गच्छति ।</"
-"para><para> अस्य अनुप्रयोगस्य विस्तृतसामान्यपरिचयार्थम्<link url='https://userbase."
-"kde.org/Dolphin/File_Management#Introduction_to_Dolphin'> अत्र क्लिक् कुर्वन्तु</"
-"link> . एतेन तः परिचयात्मकः लेखः उद्घाटितः भविष्यति<emphasis> KDE UserBase विकि</"
-"emphasis> .</para><para> अस्य सर्वेषां लक्षणानाम् संक्षिप्तव्याख्यानार्थम्<emphasis> दृश्यं</"
-"emphasis><link url='help:/dolphin/dolphin-view.html'> अत्र क्लिक् कुर्वन्तु</link> "
-"तत्स्थाने। एतेन तः एकं पृष्ठं उद्घाट्यते<emphasis> हस्तपुस्तिका</emphasis> यत् मूलभूतं "
-"आच्छादयति।</para>"
+"<para>अत्र भवन्तः तानि <emphasis>पुटानि</emphasis> ताः "
+"<emphasis>सञ्चिकाः</emphasis> च द्रष्टुं शक्नुवन्ति याः उपरि "
+"<interface>स्थानपट्टिकायां</interface> वर्णिते स्थाने सन्ति । अयं भागः अस्य "
+"अनुप्रयोगस्य केन्द्रभागः अस्ति यतः भवन्तः याः सञ्चिकाः उपयोक्तुम् इच्छन्ति "
+"ताः प्रति गच्छन्ति ।</para><para>अस्य अनुप्रयोगस्य विस्तृताय सामान्याय च "
+"परिचयाय <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>अत्र क्लिक् "
+"कुर्वन्तु</link> । एतेन <emphasis>SonicDE प्रलेखनात्</emphasis> एकः "
+"परिचयात्मकः लेखः उद्घाटितः भविष्यति ।</para><para>अस्य "
+"<emphasis>दृश्यस्य</emphasis> सर्वेषां लक्षणानां संक्षिप्तव्याख्यानार्थं "
+"तत्स्थाने <link url='help:/dolphin/dolphin-view.html'>अत्र क्लिक् "
+"कुर्वन्तु</link> । एतेन <emphasis>हस्तपुस्तिकायाः</emphasis> एकं पृष्ठम् "
+"उद्घाटितं भविष्यति यत्र मूलविषयाः व्याख्याताः सन्ति ।</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1604,12 +1612,13 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
-"एतेन एकं विण्डो उद्घाट्यते यत्र भवान् अस्य अनुप्रयोगस्य कृते बहुविधं सेटिङ्ग्स् परिवर्तयितुं शक्नोति "
-"। विभिन्नसेटिंग्स् इत्यस्य व्याख्यानार्थं <interface>Help|Dolphin Handbook</interface> "
-"इत्यस्मिन् <emphasis>Dolphin विन्यासः</emphasis> इति अध्यायं गच्छन्तु ।"
+"एतेन एकं विण्डो उद्घाट्यते यत्र भवान् अस्य अनुप्रयोगस्य कृते बहुविधं "
+"सेटिङ्ग्स् परिवर्तयितुं शक्नोति । विभिन्नसेटिंग्स् इत्यस्य व्याख्यानार्थं "
+"<interface>Help|एको Handbook</interface> इत्यस्मिन् <emphasis>एको "
+"विन्यासः</emphasis> इति अध्यायं गच्छन्तु ।"
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1621,16 +1630,18 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
-"<para>एतेन अस्य अनुप्रयोगस्य कृते Handbook उद्घाट्यते । अस्य प्रत्येकस्य भागस्य व्याख्याः "
-"प्रदत्ताः सन्ति<emphasis> डॉल्फिन</emphasis> .</para><para> यदि भवान् इत्यस्य "
-"विभिन्नविशेषतानां अधिकविस्तृतपरिचयः इच्छति<emphasis> डॉल्फिन</emphasis><link "
-"url='https://userbase.kde.org/Dolphin/File_Management'> अत्र क्लिक् कुर्वन्तु</"
-"link> . एतत् KDE UserBase Wiki इत्यस्मिन् समर्पितं पृष्ठं उद्घाटयिष्यति ।</para>"
+"<para>एतेन अस्य अनुप्रयोगस्य कृते Handbook उद्घाट्यते । अस्य प्रत्येकस्य "
+"भागस्य व्याख्याः प्रदत्ताः सन्ति<emphasis> एको</emphasis> .</para><para> यदि "
+"भवान् इत्यस्य विभिन्नविशेषतानां अधिकविस्तृतपरिचयः इच्छति<emphasis> "
+"एको</emphasis><link url='https://sonicde.org/docs/user/applications/ecco'> "
+"अत्र क्लिक् कुर्वन्तु</link> . एतत् SonicDE प्रलेखने समर्पितं पृष्ठं "
+"उद्घाटयिष्यति ।</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1640,35 +1651,36 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
-"<para>एतत् बटनं यत् भवन्तः अधुना उपयुज्यमानं सहायताविशेषतां आह्वयति! तत् क्लिक् कुर्वन्तु, ततः "
-"अस्य अनुप्रयोगस्य कोऽपि घटकः क्लिक् कृत्वा &quot;किम् एतत्?&quot; तस्य विषये । यदि "
-"कस्यचित् स्थानस्य कृते कोऽपि सहायता उपलब्धा नास्ति तर्हि मूषकस्य कर्सरस्य स्वरूपं "
-"परिवर्तयिष्यति ।</para><para> साहाय्यं प्राप्तुं अन्ये द्वे उपाये स्तः - The...<link "
-"url='help:/dolphin/index.html'> डॉल्फिन हस्तपुस्तिका</link> तथा<link "
-"url='https://userbase.kde.org/Dolphin/File_Management'> KDE UserBase विकि</"
-"link> .</para><para> &quot;किम् एतत्?&quot; अन्येषु अधिकांशेषु विण्डोषु सहायता अनुपलब्धा "
-"अस्ति अतः एतस्य अत्यधिकं अभ्यस्तं मा भवतु।</para>"
+"<para>एतत् बटनं यत् भवन्तः अधुना उपयुज्यमानं सहायताविशेषतां आह्वयति! तत् "
+"क्लिक् कुर्वन्तु, ततः अस्य अनुप्रयोगस्य कोऽपि घटकः क्लिक् कृत्वा &quot;किम् "
+"एतत्?&quot; तस्य विषये । यदि कस्यचित् स्थानस्य कृते कोऽपि सहायता उपलब्धा "
+"नास्ति तर्हि मूषकस्य कर्सरस्य स्वरूपं परिवर्तयिष्यति ।</para><para> साहाय्यं "
+"प्राप्तुं अन्ये द्वे उपाये स्तः - The...<link url='help:/dolphin/index.html'> "
+"एको हस्तपुस्तिका</link> तथा<link "
+"url='https://sonicde.org/docs/user/applications/ecco'> SonicDE "
+"प्रलेखनम्</link> .</para><para> &quot;किम् एतत्?&quot; अन्येषु अधिकांशेषु "
+"विण्डोषु सहायता अनुपलब्धा अस्ति अतः एतस्य अत्यधिकं अभ्यस्तं मा भवतु।</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>एतेन एकं विण्डो उद्घाट्यते यत् अस्मिन् अनुप्रयोगे अथवा अन्येषु KDE सॉफ्टवेयर् मध्ये दोषान् "
-"दोषान् वा निवेदयितुं भवन्तं मार्गदर्शनं करिष्यति ।</para><para> उच्चगुणवत्तायुक्तानि "
-"दोषप्रतिवेदनानि बहु प्रशंसितानि सन्ति । भवतः दोषप्रतिवेदनं यथासम्भवं प्रभावी कथं कर्तव्यम् "
-"इति ज्ञातुं<link url='https://community.kde.org/Get_Involved/Bug_Reporting'> "
-"अत्र क्लिक् कुर्वन्तु</link> .</para>"
+"<para>एतेन एकं विण्डो उद्घाट्यते यत् अस्मिन् अनुप्रयोगे विद्यमानान् दोषान् "
+"न्यूनताः वा निवेदयितुं भवतः मार्गदर्शनं करिष्यति "
+"।</para><para>उच्चगुणवत्तायुक्तानि दोषप्रतिवेदनानि बहु प्रशंसितानि सन्ति । "
+"पूर्वमेव निवेदिताः समस्याः द्रष्टुं <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>अत्र क्लिक् "
+"कुर्वन्तु</link> ।</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1916,8 +1928,8 @@ msgstr "उपकरणाः"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "डॉल्फिन टूलबार"
+msgid "Ecco Toolbar"
+msgstr "एको टूलबार"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -2045,8 +2057,8 @@ msgstr "एतत् पुटं भवतः कृते लेखनीय�
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
-msgstr "डॉल्फिनं मूलरूपेण चालयितुं खतरनाकं भवितुम् अर्हति। कृपया सावधानाः भवन्तु।"
+msgid "Running Ecco as root can be dangerous. Please be careful."
+msgstr "एको मूलरूपेण चालयितुं खतरनाकं भवितुम् अर्हति। कृपया सावधानाः भवन्तु।"
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2090,15 +2102,16 @@ msgstr ""
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "डॉल्फिन् जालपुटानां समर्थनं न करोति, जालपुटं प्रारब्धम् अस्ति"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "एको जालपुटानां समर्थनं न करोति, जालपुटं प्रारब्धम् अस्ति"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
-msgstr "प्रोटोकॉल डॉल्फिन् द्वारा समर्थितः नास्ति, पूर्वनिर्धारित अनुप्रयोगः प्रारब्धः अस्ति"
+msgid "Protocol not supported by Ecco, default application has been launched"
+msgstr ""
+"प्रोटोकॉल एको द्वारा समर्थितः नास्ति, पूर्वनिर्धारित अनुप्रयोगः प्रारब्धः "
+"अस्ति"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -3091,10 +3104,10 @@ msgstr[1] "%1 तारा"
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"<command>sudo</command> इत्यनेन सह <application>Dolphin</application> इत्यस्य "
+"<command>sudo</command> इत्यनेन सह <application>एको</application> इत्यस्य "
 "चालनं निरुत्साहितं भवति । कृपया तस्य स्थाने <icode>%1</icode> चालयन्तु ।"
 
 #: main.cpp:95
@@ -3277,26 +3290,26 @@ msgstr "तर्करूपेण पारितानि सञ्चिक�
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "डॉल्फिन् विभक्तदृश्येन आरभेत।"
+msgid "Ecco will get started with a split view."
+msgstr "एको विभक्तदृश्येन आरभेत।"
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "डॉल्फिन् नूतने विण्डो मध्ये स्पष्टतया उद्घाटयिष्यति ।"
+msgid "Ecco will explicitly open in a new window."
+msgstr "एको नूतने विण्डो मध्ये स्पष्टतया उद्घाटयिष्यति ।"
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr "प्रशासनिककार्यस्य कृते डॉल्फिनं स्थापयन्तु।"
+msgid "Set up Ecco for administrative tasks."
+msgstr "प्रशासनिककार्यस्य कृते एको स्थापयन्तु।"
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Dolphin Daemon (केवलं DBus Interface कृते आवश्यकम्) आरभ्यताम् ।"
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "एको Daemon (केवलं DBus Interface कृते आवश्यकम्) आरभ्यताम् ।"
 
 #: main.cpp:145
 #, kde-format
@@ -4259,8 +4272,8 @@ msgstr "लुप्"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr ""
+msgid "Built-in Ecco"
+msgstr "अन्तर्निर्मितम् एको"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4667,9 +4680,11 @@ msgstr "शीर्षकपट्टिकायां पूर्णमा�
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
-msgstr "किं विद्यमानस्य Dolphin दृष्टान्तस्य नूतने ट्याब् मध्ये बाह्यरूपेण आहूतं पुटं उद्घाटितव्यम्"
+msgstr ""
+"किं विद्यमानस्य एको दृष्टान्तस्य नूतने ट्याब् मध्ये बाह्यरूपेण आहूतं पुटं "
+"उद्घाटितव्यम्"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4696,13 +4711,13 @@ msgstr "तिथिशैली :"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"Dolphin इत्यस्य आन्तरिकविन्याससंस्करणं, मुख्यतया Dolphin इत्यस्य अद्यतनं संस्करणं चाल्यते वा "
-"इति निर्धारयितुं उपयुज्यते, येन विन्यासप्रविष्टयः प्रवासयितुं शक्यन्ते येषां निष्कासनं/नामान्तरणं "
-"कृतम् ...आदि"
+"एको इत्यस्य आन्तरिकविन्याससंस्करणं, मुख्यतया एको इत्यस्य अद्यतनं संस्करणं "
+"चाल्यते वा इति निर्धारयितुं उपयुज्यते, येन विन्यासप्रविष्टयः प्रवासयितुं "
+"शक्यन्ते येषां निष्कासनं/नामान्तरणं कृतम् ...आदि"
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
 #: settings/dolphin_generalsettings.kcfg:70
@@ -4981,8 +4996,8 @@ msgstr "सञ्चिकाः अथवा पुटं विलोपयन
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "डॉल्फिन् मध्ये पुष्टिः पृच्छन्तु यदा:"
+msgid "Ask for confirmation in Ecco when:"
+msgstr "एको मध्ये पुष्टिः पृच्छन्तु यदा:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -5093,8 +5108,8 @@ msgstr "समुच्चय उद्घाटनम् :"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "एकं Dolphin विण्डो स्थापयन्तु, ट्याब्स् मध्ये नूतनानि समुच्चय उद्घाटयन्तु"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "एकं एको विण्डो स्थापयन्तु, ट्याब्स् मध्ये नूतनानि समुच्चय उद्घाटयन्तु"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5369,12 +5384,13 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
-"<para>दूरस्थपुटस्य कृते <emphasis>पूर्वावलोकनस्य</emphasis> निर्माणं जालसंसाधनस्य उपयोगस्य "
-"दृष्ट्या अतीव गहनम् अस्ति ।</para><para>यदि Dolphin मध्ये दूरस्थपुटस्य नेविगेट् मन्दं भवति "
-"अथवा मीटर् कृतसंयोजनेषु भण्डारणं अभिगन्तुं भवति तर्हि एतत् निष्क्रियं कुर्वन्तु </para> इति"
+"<para>दूरस्थपुटस्य कृते <emphasis>पूर्वावलोकनस्य</emphasis> निर्माणं "
+"जालसंसाधनस्य उपयोगस्य दृष्ट्या अतीव गहनम् अस्ति ।</para><para>यदि एको मध्ये "
+"दूरस्थपुटस्य नेविगेट् मन्दं भवति अथवा मीटर् कृतसंयोजनेषु भण्डारणं अभिगन्तुं "
+"भवति तर्हि एतत् निष्क्रियं कुर्वन्तु </para> इति"
 
 #: settings/interface/previewssettingspage.cpp:112
 #, kde-format
@@ -5631,11 +5647,12 @@ msgstr "प्रत्येकस्य पुटे प्रदर्शन�
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"डॉल्फिन् भवन्तः दृश्यगुणान् परिवर्तयन्ति तेषु पुटेषु सञ्चिकातन्त्रस्य मेटाडाटा योजयिष्यति । यदि "
-"तत् न सम्भवति तर्हि तस्य स्थाने गुप्तं .directory सञ्चिका निर्मीयते ।"
+"एको भवन्तः दृश्यगुणान् परिवर्तयन्ति तेषु पुटेषु सञ्चिकातन्त्रस्य मेटाडाटा "
+"योजयिष्यति । यदि तत् न सम्भवति तर्हि तस्य स्थाने गुप्तं .directory सञ्चिका "
+"निर्मीयते ।"
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5808,8 +5825,10 @@ msgstr "लेबल फ़ॉन्ट् :"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
+msgid "Some font styles are reserved by Ecco and may be overridden."
 msgstr ""
+"केचन अक्षरशैलीप्रकाराः एको इत्यनेन आरक्षिताः सन्ति, अतः ते अधिलिखिताः भवितुम् "
+"अर्हन्ति ।"
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6272,8 +6291,8 @@ msgstr "सेटिंग्स्"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "डॉल्फिन सेटिंग्स् इत्यस्य उपसमूहः ।"
+msgid "A subset of Ecco settings."
+msgstr "एको सेटिंग्स् इत्यस्य उपसमूहः ।"
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -6811,22 +6830,24 @@ msgstr "गुप्तसञ्चिकाः दर्शयतु"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>यदा एतत् सक्षमं भवति तदा <emphasis>hidden</emphasis> सञ्चिकाः, पुटं च दृश्यन्ते "
-"। ते अर्धपारदर्शकाः प्रदर्शिताः भविष्यन्ति।</para><para>गुप्तवस्तूनि केवलं सामान्यवस्तूनि "
-"भिन्नानि सन्ति यतः तेषां नाम बिन्दुना (\".\") आरभ्यते । सामान्यतया उपयोक्तृभिः तान् "
-"अभिगन्तुं आवश्यकता नास्ति, अतः एव ते गुप्ताः सन्ति ।</para><para>यदि तेषां नामानि \"."
-"hidden\" इति पाठसञ्चिकायां सूचीकृतानि सन्ति तर्हि वस्तूनि अपि गोपयितुं शक्यन्ते "
-"\"application/x-trash\" MIME प्रकारस्य सञ्चिकाः, यथा बैकअप सञ्चिकाः, Configure "
-"Dolphin > View > General.</para> इत्यत्र तत् सेटिङ्ग् सक्षमं कृत्वा अपि गोपयितुं शक्यन्ते"
+"<para>यदा एतत् सक्षमं भवति तदा <emphasis>hidden</emphasis> सञ्चिकाः, पुटं च "
+"दृश्यन्ते । ते अर्धपारदर्शकाः प्रदर्शिताः "
+"भविष्यन्ति।</para><para>गुप्तवस्तूनि केवलं सामान्यवस्तूनि भिन्नानि सन्ति यतः "
+"तेषां नाम बिन्दुना (\".\") आरभ्यते । सामान्यतया उपयोक्तृभिः तान् अभिगन्तुं "
+"आवश्यकता नास्ति, अतः एव ते गुप्ताः सन्ति ।</para><para>यदि तेषां नामानि "
+"\".hidden\" इति पाठसञ्चिकायां सूचीकृतानि सन्ति तर्हि वस्तूनि अपि गोपयितुं "
+"शक्यन्ते \"application/x-trash\" MIME प्रकारस्य सञ्चिकाः, यथा बैकअप सञ्चिकाः, "
+"Configure एको > View > General.</para> इत्यत्र तत् सेटिङ्ग् सक्षमं कृत्वा अपि "
+"गोपयितुं शक्यन्ते"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, kde-format

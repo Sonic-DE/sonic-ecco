@@ -231,17 +231,17 @@ void ContextMenuSettingsPage::showEvent(QShowEvent *event)
         KSharedConfig::Ptr globalConfig = KSharedConfig::openConfig(QStringLiteral("kdeglobals"), KConfig::IncludeGlobals);
         KConfigGroup configGroup(globalConfig, QStringLiteral("KDE"));
         addRow(QStringLiteral("edit-delete"),
-               i18nc("@option:check", "Delete"),
-               DeleteService,
-               configGroup.readEntry("ShowDeleteCommand", ShowDeleteDefault),
-               i18nc("@item:tooltip", "Built-in dolphin"));
+            i18nc("@option:check", "Delete"),
+            DeleteService,
+            configGroup.readEntry("ShowDeleteCommand", ShowDeleteDefault),
+            i18nc("@item:tooltip", "Built-in Ecco"));
 
         // Add "Show 'Copy To' and 'Move To' commands" as service
         addRow(QStringLiteral("edit-copy"),
-               i18nc("@option:check", "'Copy To' and 'Move To' commands"),
-               CopyToMoveToService,
-               ContextMenuSettings::showCopyMoveMenu(),
-               i18nc("@item:tooltip", "Built-in dolphin"));
+            i18nc("@option:check", "'Copy To' and 'Move To' commands"),
+            CopyToMoveToService,
+            ContextMenuSettings::showCopyMoveMenu(),
+            i18nc("@item:tooltip", "Built-in Ecco"));
 
         if (m_actions) {
             // Add other built-in actions
@@ -249,10 +249,10 @@ void ContextMenuSettingsPage::showEvent(QShowEvent *event)
                 const QAction *action = m_actions->action(id);
                 if (action) {
                     addRow(action->icon().name(),
-                           KLocalizedString::removeAcceleratorMarker(action->text()),
-                           id,
-                           entryVisible(id),
-                           i18nc("@item:tooltip", "Built-in dolphin"));
+                        KLocalizedString::removeAcceleratorMarker(action->text()),
+                        id,
+                        entryVisible(id),
+                        i18nc("@item:tooltip", "Built-in Ecco"));
                 }
             }
         }

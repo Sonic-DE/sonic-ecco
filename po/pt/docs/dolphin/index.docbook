@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Portuguese "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->O Manual do &dolphin;</title>
+>O Manual do &ecco;</title>
 
 <authorgroup>
 <author
@@ -127,14 +128,14 @@
 
 <abstract>
 <para
->O &dolphin; é o gestor de ficheiros predefinido do &kde;, desenhado com a usabilidade em vista. </para>
+>O &ecco; é o gestor de ficheiros predefinido do SonicDE, desenhado com a usabilidade em vista. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Gestor de ficheiros</keyword>
 <keyword
@@ -150,13 +151,13 @@
 >Introdução</title>
 
 <para
->O &dolphin; é o gestor de ficheiros predefinido do &plasma;. Ele pretende melhorar a usabilidade ao nível da interface com o utilizador. O &dolphin; foca-se apenas em ser um gestor de ficheiros, enquanto o &konqueror;, que era o gestor de ficheiros por omissão do &kde;, no caso do &kde; 3 e que ainda pode continuar a ser usado na gestão de ficheiros, é um visualizador universal para diversos tipos de ficheiros. </para>
+>O &ecco; é o gestor de ficheiros predefinido do SonicDE. Ele pretende melhorar a usabilidade ao nível da interface com o utilizador. O &ecco; foca-se apenas em ser um gestor de ficheiros, enquanto o &konqueror;, que era o gestor de ficheiros por omissão do &kde;, no caso do &kde; 3 e que ainda pode continuar a ser usado na gestão de ficheiros, é um visualizador universal para diversos tipos de ficheiros. </para>
 
 <para
 >Esta aproximação de desenvolvimento permite concentrar-se em optimizar a interface do utilizador para a tarefa específica da gestão de ficheiros. </para>
 
 <para
->Por favor comunique quaisquer problemas ou pedidos de funcionalidades para o autor do &dolphin; na janela de comunicação de erros. Esta está acessível através do botão <guibutton
+>Por favor comunique quaisquer problemas ou pedidos de funcionalidades para o autor do &ecco; na janela de comunicação de erros. Esta está acessível através do botão <guibutton
 >Controlo</guibutton
 >  do lado direito da barra de ferramentas, no caso do modo sem menu, ou da opção <menuchoice
 ><guimenu
@@ -170,29 +171,29 @@
 
 <chapter id="using-dolphin">
 <title
->Usar o &dolphin;</title>
+>Usar o &ecco;</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->Interface de Utilizador do &dolphin;</title>
+>Interface de Utilizador do &ecco;</title>
 
 <para
->A imagem abaixo mostra a interface de utilizador predefinida para o &dolphin;: </para>
+>A imagem abaixo mostra a interface de utilizador predefinida para o &ecco;: </para>
 
 <screenshot>
 <screeninfo
->Imagem da interface de utilizador predefinida do &dolphin;</screeninfo>
+>Imagem da interface de utilizador predefinida do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->A interface predefinida do &dolphin;.</phrase>
+>A interface predefinida do &ecco;.</phrase>
 </textobject>
 <caption
 ><para
->A interface predefinida do &dolphin;.</para
+>A interface predefinida do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -217,7 +218,7 @@
 >. </para>
 <screenshot>
 <screeninfo
->Imagem da barra de ferramentas do &dolphin;</screeninfo>
+>Imagem da barra de ferramentas do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -310,7 +311,7 @@
 
 <sect1 id="dolphin-view">
 <title
->A Janela do &dolphin;</title>
+>A Janela do &ecco;</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -340,16 +341,16 @@
 
 <listitem
 ><para
->Se carregar com o &LMB; num item, mas não libertar imediatamente o botão, o item poderá ser arrastado e largado noutra pasta da janela actual ou mesmo noutra janela do &dolphin; (ou ainda na mesma janela do &dolphin;, caso esteja dividida na horizontal ou vertical, como acontece em baixo) para a mover, copiar ou para criar uma ligação simbólica. Os itens poderão ainda ser largados sobre outra aplicação para os abrir na mesma. </para
+>Se carregar com o &LMB; num item, mas não libertar imediatamente o botão, o item poderá ser arrastado e largado noutra pasta da janela actual ou mesmo noutra janela do &ecco; (ou ainda na mesma janela do &ecco;, caso esteja dividida na horizontal ou vertical, como acontece em baixo) para a mover, copiar ou para criar uma ligação simbólica. Os itens poderão ainda ser largados sobre outra aplicação para os abrir na mesma. </para
 ></listitem>
 
 </itemizedlist>
 <para
->O &dolphin; recorda o histórico de pastas visitadas. Para voltar para trás ou para a frente no histórico, poderá usar os botões correspondentes na barra de ferramentas: </para>
+>O &ecco; recorda o histórico de pastas visitadas. Para voltar para trás ou para a frente no histórico, poderá usar os botões correspondentes na barra de ferramentas: </para>
 
 <screenshot>
 <screeninfo
->Imagem da barra de ferramentas do &dolphin;</screeninfo>
+>Imagem da barra de ferramentas do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -373,14 +374,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->Aparência da Janela do &dolphin;</title>
+>Aparência da Janela do &ecco;</title>
 
 <para
 >A barra de ferramentas contém botões para controlar a aparência da janela: </para>
 
 <screenshot>
 <screeninfo
->Imagem da barra de ferramentas do &dolphin;</screeninfo>
+>Imagem da barra de ferramentas do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -412,7 +413,7 @@
 >Modos de Visualização</title>
 
 <para
->Os primeiros três botões da imagem acima mudam entre os vários modos de visualização do &dolphin;. <itemizedlist>
+>Os primeiros três botões da imagem acima mudam entre os vários modos de visualização do &ecco;. <itemizedlist>
 
 <listitem
 ><para
@@ -506,7 +507,7 @@
 <title
 >Informação na Janela</title>
 <para
->Em todos os modos de visualização, o &dolphin; mostra pelo menos um ícone e um nome para cada item. Se usar a opção <guisubmenu
+>Em todos os modos de visualização, o &ecco; mostra pelo menos um ícone e um nome para cada item. Se usar a opção <guisubmenu
 >Informações Adicionais</guisubmenu
 > do menu <guimenu
 >Ver</guimenu
@@ -726,7 +727,7 @@ has all features from dolphin ?-->
 >Barra de Localização</title>
 
 <para
->A barra de localização, que poderá ser encontrada no topo da janela do &dolphin;, mostra a localização da pasta actual. A barra de localização tem dois modos. </para>
+>A barra de localização, que poderá ser encontrada no topo da janela do &ecco;, mostra a localização da pasta actual. A barra de localização tem dois modos. </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -791,13 +792,13 @@ has all features from dolphin ?-->
 >Usar os KIOslaves</title>
 
 <para
->Se a barra de localização estiver vazia no modo de edição, irá aparecer uma lista à frente da barra com todos os 'kioslaves' disponíveis no seu sistema. Os 'kioslaves' são programas compilados no &kde; que adicionam o suporte para diferentes protocolos como o &dolphin; ou outras aplicações do &kde;.</para
+>Se a barra de localização estiver vazia no modo de edição, irá aparecer uma lista à frente da barra com todos os 'kioslaves' disponíveis no seu sistema. Os 'kioslaves' são programas compilados no &kde; que adicionam o suporte para diferentes protocolos como o &ecco; ou outras aplicações do &kde;.</para
 > 
 
 <para
 >Por exemplo, com o 'kioslave' <quote
 >fish</quote
->, o &dolphin; pode ser usado para gerir os ficheiros e pastas numa máquina remota que esteja acessível por <acronym
+>, o &ecco; pode ser usado para gerir os ficheiros e pastas numa máquina remota que esteja acessível por <acronym
 >SSH</acronym
 >. Para tal, teria de escrever <userinput
 >fish://utilizador@servidor</userinput
@@ -879,7 +880,7 @@ has all features from dolphin ?-->
 >Painéis</title>
 
 <para
->O &dolphin; permite colocar um conjunto de painéis no espaço de trabalho. Estes poderão ser activados na opção <menuchoice
+>O &ecco; permite colocar um conjunto de painéis no espaço de trabalho. Estes poderão ser activados na opção <menuchoice
 ><guimenu
 >Ver</guimenu
 ><guisubmenu
@@ -904,7 +905,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Adicionar um Item...</guimenuitem
 ></menuchoice
-> no menu de contexto. O primeiro procedimento cria um favorito a nível do sistema, enquanto o segundo pode ser usado para adicionar a localização actual da barra de localização ou de outra pasta ou dispositivo desejado. Abre-se uma janela onde a legenda, a localização e o ícone poderão ser alterados e a utilização deste item poderá ser restrita ao &dolphin;. </para>
+> no menu de contexto. O primeiro procedimento cria um favorito a nível do sistema, enquanto o segundo pode ser usado para adicionar a localização actual da barra de localização ou de outra pasta ou dispositivo desejado. Abre-se uma janela onde a legenda, a localização e o ícone poderão ser alterados e a utilização deste item poderá ser restrita ao &ecco;. </para>
 
 <para
 >Se carregar com o &RMB;, irá abrir o menu de contexto para editar, adicionar, esconder ou remover os elementos e mudar o tamanho dos ícones para um dos valores predefinidos ou bloquear/desbloquear os painéis. </para>
@@ -930,7 +931,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >O painel de <guilabel
 >Pastas</guilabel
-> mostra uma estrutura em árvore do sistema de ficheiros. Só apresenta as pastas. Ao seleccionar uma pasta com o &LMB;, a área principal do &dolphin; muda para apresentar o conteúdo da pasta seleccionada. </para>
+> mostra uma estrutura em árvore do sistema de ficheiros. Só apresenta as pastas. Ao seleccionar uma pasta com o &LMB;, a área principal do &ecco; muda para apresentar o conteúdo da pasta seleccionada. </para>
 
 </sect2>
 
@@ -939,7 +940,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Este painel mostra um terminal. O terminal abrir-se-á na pasta que se encontra visível na janela do &dolphin;. Se mudar de pasta na janela principal do &dolphin;, irá mudar a pasta de trabalho do terminal para que continue a corresponder. A mudança de pasta no terminal irá actualizar a janela do &dolphin;. O terminal só funciona em dispositivos locais. </para>
+>Este painel mostra um terminal. O terminal abrir-se-á na pasta que se encontra visível na janela do &ecco;. Se mudar de pasta na janela principal do &ecco;, irá mudar a pasta de trabalho do terminal para que continue a corresponder. A mudança de pasta no terminal irá actualizar a janela do &ecco;. O terminal só funciona em dispositivos locais. </para>
 
 </sect2>
 
@@ -950,7 +951,7 @@ context menu Icon Size? No different entries ?-->
 >Sugestões Rápidas</title>
 
 <para
->Segue-se um conjunto de dicas para poupar tempo na utilização do &dolphin;. </para>
+>Segue-se um conjunto de dicas para poupar tempo na utilização do &ecco;. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -971,7 +972,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Procurar Ficheiros e Procurar nos Ficheiros</title>
 <para
->O &dolphin; é capaz de procurar por ficheiros num sistema de ficheiros e pelo seu conteúdo. Se o <keycombo action="simul"
+>O &ecco; é capaz de procurar por ficheiros num sistema de ficheiros e pelo seu conteúdo. Se o <keycombo action="simul"
 >&Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1003,7 +1004,7 @@ context menu Icon Size? No different entries ?-->
 >File names</guilabel
 > ou no <guilabel
 >File contents</guilabel
->. O &dolphin; pesquisa directamente nas pastas, pelo que não é necessário nenhum índice.</para>
+>. O &ecco; pesquisa directamente nas pastas, pelo que não é necessário nenhum índice.</para>
 
 <para
 >Para pesquisas mais avançadas, o menu <guilabel
@@ -1020,7 +1021,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Uma forma rápida de montar Dispositivos de Armazenamento é carregar no dispositivo, dentro do painel de <guilabel
 >Locais</guilabel
->. Isto irá montar e abrir o dispositivo no &dolphin;. </para>
+>. Isto irá montar e abrir o dispositivo no &ecco;. </para>
 
 </sect2>
 
@@ -1029,7 +1030,7 @@ context menu Icon Size? No different entries ?-->
 >Desfazer as Acções</title>
 
 <para
->O &dolphin; é capaz de desfazer ou anular as alterações que os utilizadores tiverem feito aos ficheiros. Por exemplo, se um utilizador tiver enviado um ficheiro para o Lixo, o &dolphin; consegue desfazer isto e repô-lo na pasta a que pertencia anteriormente. Para anular uma acção, pode fazê-lo com a opção <menuchoice
+>O &ecco; é capaz de desfazer ou anular as alterações que os utilizadores tiverem feito aos ficheiros. Por exemplo, se um utilizador tiver enviado um ficheiro para o Lixo, o &ecco; consegue desfazer isto e repô-lo na pasta a que pertencia anteriormente. Para anular uma acção, pode fazê-lo com a opção <menuchoice
 > <guimenu
 >Editar</guimenu
 > <guimenuitem
@@ -1049,7 +1050,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Mudar o Nome de um Conjunto de Ficheiros</title>
 <para
->O &dolphin; é capaz de mudar o nome a um conjunto de ficheiros ao mesmo tempo. Cada ficheiro terá o nome indicado, seguido de um um número correspondente ao número de ficheiros escolhidos para nomeação; &eg; Testes 1.png, Testes 2.png, Testes 3.png. Isto é útil quando tiver, &eg;, um conjunto de ficheiros de imagens tiradas com uma máquina fotográfica digital. </para>
+>O &ecco; é capaz de mudar o nome a um conjunto de ficheiros ao mesmo tempo. Cada ficheiro terá o nome indicado, seguido de um um número correspondente ao número de ficheiros escolhidos para nomeação; &eg; Testes 1.png, Testes 2.png, Testes 3.png. Isto é útil quando tiver, &eg;, um conjunto de ficheiros de imagens tiradas com uma máquina fotográfica digital. </para>
 
 <para
 >Se um utilizador quiser mudar o nome a um conjunto de ficheiros, terá primeiro se seleccionar os ficheiros a mudar de nome. Isto poderá ser feito se carregar no &LMB; e arrastar o rato sobre os ficheiros a mudar de nome ou carregando em &Ctrl; e em cada um dos ficheiros a mudar de nome (ver mais detalhes sobre a selecção de itens em <link linkend="selection"
@@ -1098,7 +1099,7 @@ context menu Icon Size? No different entries ?-->
 >Filtrar os Ficheiros</title>
 
 <para
->O &dolphin; consegue filtrar uma selecção de ficheiros dentro do espaço de trabalho de acordo com um texto específico. Por exemplo, se um utilizador desejar filtrar todos os ficheiros <acronym
+>O &ecco; consegue filtrar uma selecção de ficheiros dentro do espaço de trabalho de acordo com um texto específico. Por exemplo, se um utilizador desejar filtrar todos os ficheiros <acronym
 >MP3</acronym
 > dentro de uma pasta, poderá filtrar com o texto <quote
 >.mp3</quote
@@ -1133,27 +1134,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->Configurar o &dolphin;</title>
+>Configurar o &ecco;</title>
 
 <para
->O &dolphin; faz a distinção entre dois tipos de configuração diferentes: <itemizedlist>
+>O &ecco; faz a distinção entre dois tipos de configuração diferentes: <itemizedlist>
 
 <listitem
 ><para
->A configuração que afecta o comportamento geral do &dolphin;. Esta pode ser definida com a <link linkend="preferences-dialog"
+>A configuração que afecta o comportamento geral do &ecco;. Esta pode ser definida com a <link linkend="preferences-dialog"
 >Janela de Preferências</link
 >. </para
 ></listitem>
 
 <listitem
 ><para
->A configuração que define como é que pode ser apresentado o conteúdo de uma pasta no &dolphin;. Esta configuração é chamada de <link linkend="view-properties"
+>A configuração que define como é que pode ser apresentado o conteúdo de uma pasta no &ecco;. Esta configuração é chamada de <link linkend="view-properties"
 >Propriedades da Vista</link
 > e poderá ser controlada com os botões da barra de ferramentas, através do menu <guimenu
 >Ver</guimenu
 > e com a <link linkend="view-properties-dialog"
 >janela das Propriedades da Vista</link
->. Na configuração predefinida, as propriedades da vista serão recordadas para cada pasta, mas o &dolphin; também pode ser configurado para usar as propriedades comuns a todas as pastas, na <link linkend="preferences-dialog-general-behavior"
+>. Na configuração predefinida, as propriedades da vista serão recordadas para cada pasta, mas o &ecco; também pode ser configurado para usar as propriedades comuns a todas as pastas, na <link linkend="preferences-dialog-general-behavior"
 >secção <quote
 >Geral</quote
 > da configuração</link
@@ -1166,15 +1167,15 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->A Janela de Preferências do &dolphin;</title>
+>A Janela de Preferências do &ecco;</title>
 <para
 >Pode abrir a Janela de Preferências com a opção <menuchoice
 ><guimenu
 >Configuração</guimenu
 > <guimenuitem
->Configurar o &dolphin;...</guimenuitem
+>Configurar o &ecco;...</guimenuitem
 ></menuchoice
-> do menu da janela principal do  &dolphin;. A configuração está dividida em vários grupos, os quais poderão ser acedidos ao carregar no ícone correspondente, situado à esquerda da janela. </para>
+> do menu da janela principal do  &ecco;. A configuração está dividida em vários grupos, os quais poderão ser acedidos ao carregar no ícone correspondente, situado à esquerda da janela. </para>
 
 <para
 >Todas as definições, excepto as das páginas <guilabel
@@ -1190,9 +1191,9 @@ context menu Icon Size? No different entries ?-->
 >Arranque</title>
 
 <para
->Este grupo contém as opções que controlam a aparência do &dolphin; no arranque. <screenshot>
+>Este grupo contém as opções que controlam a aparência do &ecco; no arranque. <screenshot>
 <screeninfo
->Imagem da configuração de Arranque da janela de preferências do &dolphin;</screeninfo>
+>Imagem da configuração de Arranque da janela de preferências do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1203,7 +1204,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuração do Arranque na Janela de Preferências do &dolphin;.</para
+>Configuração do Arranque na Janela de Preferências do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1224,7 +1225,7 @@ context menu Icon Size? No different entries ?-->
 >O <guilabel
 >Modo de Janela Dividida</guilabel
 > controla se a <link linkend="dolphin-view"
->janela do &dolphin;</link
+>janela do &ecco;</link
 > está dividida no arranque ou não. </para
 ></listitem>
 
@@ -1266,9 +1267,9 @@ context menu Icon Size? No different entries ?-->
 >Modos de Visualização</title>
 
 <para
->Este grupo contém opções que controlam o comportamento dos modos de visualização do &dolphin;. Os três modos de visualização (Ícones, Detalhes e Compacto) estão acessíveis na barra de páginas do topo. <screenshot>
+>Este grupo contém opções que controlam o comportamento dos modos de visualização do &ecco;. Os três modos de visualização (Ícones, Detalhes e Compacto) estão acessíveis na barra de páginas do topo. <screenshot>
 <screeninfo
->Imagem da configuração da Vista de Ícones, na janela de preferências do &dolphin;</screeninfo>
+>Imagem da configuração da Vista de Ícones, na janela de preferências do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1279,7 +1280,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->A Configuração dos Modos de Visualização na Janela de Preferências do &dolphin;.</para
+>A Configuração dos Modos de Visualização na Janela de Preferências do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1384,7 +1385,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Este grupo contém opções que controlam como funciona a navegação na estrutura de pastas e nos pacotes. <screenshot>
 <screeninfo
->Imagem da configuração da Navegação, na janela de preferências do &dolphin;</screeninfo>
+>Imagem da configuração da Navegação, na janela de preferências do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1395,7 +1396,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuração da Navegação, na Janela de Preferências do &dolphin;.</para
+>Configuração da Navegação, na Janela de Preferências do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1415,7 +1416,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Os pacotes serão abertos dentro do &dolphin;, e não numa aplicação externa, caso tenha a opção <guilabel
+>Os pacotes serão abertos dentro do &ecco;, e não numa aplicação externa, caso tenha a opção <guilabel
 >Abrir os pacotes como pastas</guilabel
 > activa. </para
 ></listitem>
@@ -1440,11 +1441,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Este grupo oferece uma selecção de serviços que poderão ser apresentados no submenu de <guisubmenu
 >Acções</guisubmenu
-> do menu de contexto do &dolphin;, o qual aparece ao carregar num ficheiro ou pasta com o &RMB;. </para>
+> do menu de contexto do &ecco;, o qual aparece ao carregar num ficheiro ou pasta com o &RMB;. </para>
 
 <screenshot>
 <screeninfo
->Imagem da configuração dos Serviços, na janela de preferências do &dolphin;</screeninfo>
+>Imagem da configuração dos Serviços, na janela de preferências do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-services.png" format="PNG"/>
@@ -1455,7 +1456,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuração dos Serviços na Janela de Preferências do &dolphin;.</para
+>Configuração dos Serviços na Janela de Preferências do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1465,7 +1466,7 @@ context menu Icon Size? No different entries ?-->
 >Obter Serviços Novos</guibutton
 >, poderá obter menus de serviços adicionais. </para>
 <para
->Se tiver instalado os 'plugins' do &dolphin; para o <guilabel
+>Se tiver instalado os 'plugins' do &ecco; para o <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1485,7 +1486,7 @@ context menu Icon Size? No different entries ?-->
 >Mover Para</guimenuitem
 > são apresentados no menu de contexto. </para>
 <para
->O &dolphin; terá de ser reiniciado para activar as alterações nesta configuração. </para>
+>O &ecco; terá de ser reiniciado para activar as alterações nesta configuração. </para>
 
 </sect2>
 
@@ -1496,7 +1497,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Este grupo contém opções que controlam o comportamento do caixote do lixo. <screenshot>
 <screeninfo
->Imagem da configuração do Lixo, na janela de preferências do &dolphin;</screeninfo>
+>Imagem da configuração do Lixo, na janela de preferências do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1507,7 +1508,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuração do Lixo na Janela de Preferências do &dolphin;.</para
+>Configuração do Lixo na Janela de Preferências do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1535,9 +1536,9 @@ context menu Icon Size? No different entries ?-->
 >Geral</title>
 
 <para
->Este grupo contém opções que controlam o comportamento geral do &dolphin;. O grupo está ainda mais dividido em quatro sub-grupos que poderá aceder com a barra de páginas no topo. <screenshot>
+>Este grupo contém opções que controlam o comportamento geral do &ecco;. O grupo está ainda mais dividido em quatro sub-grupos que poderá aceder com a barra de páginas no topo. <screenshot>
 <screeninfo
->Imagem da configuração Geral, na janela de preferências do &dolphin;</screeninfo>
+>Imagem da configuração Geral, na janela de preferências do &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1548,7 +1549,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->A Configuração Geral, na Janela de Preferências do &dolphin;.</para
+>A Configuração Geral, na Janela de Preferências do &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1663,11 +1664,11 @@ context menu Icon Size? No different entries ?-->
 >Enviar ficheiros ou pastas para o lixo</guilabel
 > e <guilabel
 >Remover ficheiros ou pastas</guilabel
-> afectam as operações com ficheiros no &dolphin;, &konqueror;, <application
+> afectam as operações com ficheiros no &ecco;, &konqueror;, <application
 >Gwenview</application
 > e todas as aplicações do &kde; que usam a janela de selecção de ficheiros predefinida do &kde;, enquanto o <guilabel
->Fechar as janelas do Dolphin com várias páginas</guilabel
-> é uma definição específica do &dolphin;.</para
+>Fechar as janelas do Ecco com várias páginas</guilabel
+> é uma definição específica do &ecco;.</para
 ></warning>
 </sect3>
 
@@ -1705,7 +1706,7 @@ context menu Icon Size? No different entries ?-->
 >Propriedades da Área de Pastas</title>
 
 <para
->As seguintes opções controlam como o conteúdo de uma pasta é apresentada numa janela do &dolphin;, sendo guardadas por cada pasta por omissão: </para>
+>As seguintes opções controlam como o conteúdo de uma pasta é apresentada numa janela do &ecco;, sendo guardadas por cada pasta por omissão: </para>
 <itemizedlist>
 
 <listitem
@@ -1728,7 +1729,7 @@ context menu Icon Size? No different entries ?-->
 >Antevisões &ndash; será que são apresentadas em vez dos ícones (com base nas definições escolhidas na página de <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Antevisões</guilabel
-> da configuração geral do &dolphin;</link
+> da configuração geral do &ecco;</link
 >) ou não? </para
 ></listitem>
 
@@ -1805,7 +1806,7 @@ A janela de <guilabel
 
 <sect1 id="commands-menubar">
 <title
->O menu na Janela Principal do &dolphin;</title>
+>O menu na Janela Principal do &ecco;</title>
 
 <sect2>
 <title
@@ -1852,7 +1853,7 @@ A janela de <guilabel
 <listitem
 ><para
 ><action
->Abre uma janela nova do &dolphin;.</action
+>Abre uma janela nova do &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2038,7 +2039,7 @@ A janela de <guilabel
 <listitem
 ><para
 ><action
->Sai do &dolphin;.</action
+>Sai do &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2071,7 +2072,7 @@ A janela de <guilabel
 <listitem
 ><para
 ><action
->Anula a última acção efectuada pelo &dolphin;.</action
+>Anula a última acção efectuada pelo &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2822,7 +2823,7 @@ A janela de <guilabel
 >Os Menus de Configuração e Ajuda</title
 > 
 <para
->O &dolphin; tem os itens de menu normais do &kde; para a <guimenu
+>O &ecco; tem os itens de menu normais do &kde; para a <guimenu
 >Configuração</guimenu
 > e <guimenu
 >Ajuda</guimenu
@@ -2844,26 +2845,22 @@ A janela de <guilabel
 <qandaentry>
 <question>
 <para
->Será que o &dolphin; substituiu o &konqueror;?</para>
+>Será que o &ecco; substituiu o &konqueror;?</para>
 </question>
 <answer>
 <para
->O &dolphin; não pretende ser um concorrente para o &konqueror;: o &konqueror; actua como um visualizador universal que consegue mostrar páginas em &HTML;, documentos de texto, pastas e tudo o mais, enquanto o &dolphin; se foca apenas em ser um gestor de ficheiros. Esta abordagem permite optimizar a interface do utilizador para a tarefa de gestão de ficheiros. </para>
+>O &ecco; não pretende ser um concorrente para o &konqueror;: o &konqueror; actua como um visualizador universal que consegue mostrar páginas em &HTML;, documentos de texto, pastas e tudo o mais, enquanto o &ecco; se foca apenas em ser um gestor de ficheiros. Esta abordagem permite optimizar a interface do utilizador para a tarefa de gestão de ficheiros. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Como é que me posso envolver no desenvolvimento do &dolphin;?</para>
+>Como é que me posso envolver no desenvolvimento do &ecco;?</para>
 </question>
 <answer>
 <para
->A forma mais simples de se envolver com o &dolphin; é subscrever a lista de correio de desenvolvimento em <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> e enviar um e-mail à mesma. Indique o que pode fazer, quanto tempo poderá dedicar, &etc;, para que ela lhe possa dizer o que poderá fazer no projecto. Se quiser contribuir para a documentação, envie uma mensagem também para a lista da equipa de documentação em <ulink url="mailto:kde-doc-english@kde.org"
->Equipa de Documentação do &kde;</ulink
->. </para>
+>A forma mais simples de se envolver com o &ecco; é enviar um 'pull request' para o <ulink url="https://github.com/Sonic-DE/sonic-ecco">repositório do &ecco;</ulink> no GitHub. Se quiser contribuir para a documentação, envie por favor um 'pull request' para o <ulink url="https://github.com/Sonic-DE/sonic-docs">repositório da documentação do SonicDE</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -2874,9 +2871,7 @@ A janela de <guilabel
 </question>
 <answer>
 <para
->O canal oficial para enviar pedidos de funcionalidades é através do sistema de registo de erros do &kde;. O sistema de gestão de erros do &dolphin; poderá ser encontrado em <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
+>O canal oficial para enviar relatórios de erros é o sistema de registo de problemas do &ecco;. Este poderá ser encontrado em <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -2887,10 +2882,7 @@ A janela de <guilabel
 </question>
 <answer>
 <para
->O canal oficial para enviar pedidos de funcionalidades é através do sistema de registo de erros do &kde;. O sistema de gestão de erros poderá ser encontrado em <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
-
+>O canal oficial para enviar pedidos de funcionalidades é o sistema de registo de problemas do &ecco;. Este poderá ser encontrado em <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 
 </qandaentry>
@@ -2903,7 +2895,7 @@ A janela de <guilabel
 >Créditos e Licença</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Programa com 'copyright' 2006&ndash;2014 de Peter Penz <email
 >peter.penz@gmx.at</email

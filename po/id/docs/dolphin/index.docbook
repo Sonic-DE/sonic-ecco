@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Indonesian "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->Buku Petunjuk &dolphin;</title>
+>Buku Petunjuk &ecco;</title>
 
 <authorgroup>
 <author
@@ -127,14 +128,14 @@
 
 <abstract>
 <para
->&dolphin; adalah pengelola file baku oleh &kde;, disesain dengan fokus utama pada kegunaan. </para>
+>&ecco; adalah pengelola file baku oleh SonicDE, disesain dengan fokus utama pada kegunaan. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Filemanager</keyword>
 <keyword
@@ -150,13 +151,13 @@
 >Pengenalan</title>
 
 <para
->&dolphin; adalah pengelola file baku &plasma; Ini bertujuan untuk meningkatkan kegunaan di tingkat antarmuka pengguna. &dolphin; berfokus hanya pada menjadi pengelola file sedangkan &konqueror;, yang merupakan pengelola file &kde; di &kde; 3 dan masih dapat digunakan untuk mengelola file, yang mana adalah sebuah penampil universal untuk banyak tipe file. </para>
+>&ecco; adalah pengelola file baku SonicDE Ini bertujuan untuk meningkatkan kegunaan di tingkat antarmuka pengguna. &ecco; berfokus hanya pada menjadi pengelola file sedangkan &konqueror;, yang merupakan pengelola file &kde; di &kde; 3 dan masih dapat digunakan untuk mengelola file, yang mana adalah sebuah penampil universal untuk banyak tipe file. </para>
 
 <para
 >Pendekatan desain ini memungkinkan para pengembang untuk berkonsentrasi pada pengoptimalan antarmuka pengguna untuk tugas khusus pengelolaan file. </para>
 
 <para
->Silakan laporkan masalah atau permintaan fitur ke penulis &dolphin; melalui dialog laporan bug. Ini dapat diakses baik dari tombol <guibutton
+>Silakan laporkan masalah atau permintaan fitur ke penulis &ecco; melalui dialog laporan bug. Ini dapat diakses baik dari tombol <guibutton
 >Kendali</guibutton
 > di sebelah kanan bilah-alat dalam mode baku tanpa bilah-menu; atau dari menu <menuchoice
 ><guimenu
@@ -170,29 +171,29 @@
 
 <chapter id="using-dolphin">
 <title
->Menggunakan &dolphin;</title>
+>Menggunakan &ecco;</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->Antarmuka Pengguna &dolphin;</title>
+>Antarmuka Pengguna &ecco;</title>
 
 <para
->Sebuah cuplikan di bawah ini menampilkan antarmuka pengguna baku &dolphin;: </para>
+>Sebuah cuplikan di bawah ini menampilkan antarmuka pengguna baku &ecco;: </para>
 
 <screenshot>
 <screeninfo
->Sebuah cuplikan antarmuka pengguna baku &dolphin;</screeninfo>
+>Sebuah cuplikan antarmuka pengguna baku &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->Antarmuka pengguna baku &dolphin;</phrase>
+>Antarmuka pengguna baku &ecco;</phrase>
 </textobject>
 <caption
 ><para
->Antarmuka pengguna baku &dolphin;</para
+>Antarmuka pengguna baku &ecco;</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -219,7 +220,7 @@
 > dari menu utama. </para>
 <screenshot>
 <screeninfo
->Sebuah cuplikan bilah-alat &dolphin;</screeninfo>
+>Sebuah cuplikan bilah-alat &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -312,7 +313,7 @@
 
 <sect1 id="dolphin-view">
 <title
->Tampilan &dolphin;</title>
+>Tampilan &ecco;</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -342,16 +343,16 @@
 
 <listitem
 ><para
->Jika &LMB; ditekan pada sebuah item, tetapi tidak segera dilepas, item tersebut bisa diseret dan diletakkan di folder lain dalam tampilan saat ini atau di tampilan &dolphin; lainnya (di window &dolphin; lainnya atau di window yang sama jika tampilan terbelah, lihat di bawah) untuk memindahkan atau menyalinnya atau menciptakan tautan simbolis. Item-item bahkan bisa diletakkan di aplikasi lain untuk membukanya di aplikasi itu. </para
+>Jika &LMB; ditekan pada sebuah item, tetapi tidak segera dilepas, item tersebut bisa diseret dan diletakkan di folder lain dalam tampilan saat ini atau di tampilan &ecco; lainnya (di window &ecco; lainnya atau di window yang sama jika tampilan terbelah, lihat di bawah) untuk memindahkan atau menyalinnya atau menciptakan tautan simbolis. Item-item bahkan bisa diletakkan di aplikasi lain untuk membukanya di aplikasi itu. </para
 ></listitem>
 
 </itemizedlist>
 <para
->&dolphin; mengingat histori folder yang dikunjungi. Untuk menavigasi mundur atau maju di dalam histori, tombol-tombol yang sesuai di dalam bilah-alat bisa digunakan: </para>
+>&ecco; mengingat histori folder yang dikunjungi. Untuk menavigasi mundur atau maju di dalam histori, tombol-tombol yang sesuai di dalam bilah-alat bisa digunakan: </para>
 
 <screenshot>
 <screeninfo
->Sebuah cuplikan bilah-alat &dolphin;</screeninfo>
+>Sebuah cuplikan bilah-alat &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -377,14 +378,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->Penampilan Tampilan &dolphin;</title>
+>Penampilan Tampilan &ecco;</title>
 
 <para
 >Si bilah-alat berisi tombol-tombol untuk mengendalikan penampilan dari tampilan: </para>
 
 <screenshot>
 <screeninfo
->Sebuah cuplikan bilah-alat &dolphin;</screeninfo>
+>Sebuah cuplikan bilah-alat &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -416,7 +417,7 @@
 >Mode Tampilan</title>
 
 <para
->Tiga tombol pertama dalam cuplikan di atas  beralih antara mode tampilan &dolphin;. <itemizedlist>
+>Tiga tombol pertama dalam cuplikan di atas  beralih antara mode tampilan &ecco;. <itemizedlist>
 
 <listitem
 ><para
@@ -511,7 +512,7 @@
 <title
 >Informasi di dalam Tampilan</title>
 <para
->Dalam semua mode tampilan &dolphin; sekurang-kurangnya menampilkan sebuah ikon dan nama untuk setiap item. Menggunakan <guisubmenu
+>Dalam semua mode tampilan &ecco; sekurang-kurangnya menampilkan sebuah ikon dan nama untuk setiap item. Menggunakan <guisubmenu
 >Informasi Tambahan</guisubmenu
 > di dalam menu  <guimenu
 >Tampilan</guimenu
@@ -731,7 +732,7 @@ has all features from dolphin ?-->
 >Bilah Lokasi</title>
 
 <para
->Si bilah lokasi, yang bisa ditemukan di bagian atas tampilan &dolphin;, mendisplaikan alur ke folder saat ini. Si bilah lokasi memiliki dua mode. </para>
+>Si bilah lokasi, yang bisa ditemukan di bagian atas tampilan &ecco;, mendisplaikan alur ke folder saat ini. Si bilah lokasi memiliki dua mode. </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -796,13 +797,13 @@ has all features from dolphin ?-->
 >Menggunakan Kioslaves</title>
 
 <para
->Jika bilah lokasi telah kosong dalam mode dapat-diedit, kotak tarik turun muncul di depan bilah yang mencantumkan semua kioslaves yang tersedia di sistem kamu. Kioslaves adalah program yang dibangun ke dalam &kde; yang menambahkan dukungan untuk banyak protokol yang berbeda untuk &dolphin; dan aplikasi &kde; lainnya.</para
+>Jika bilah lokasi telah kosong dalam mode dapat-diedit, kotak tarik turun muncul di depan bilah yang mencantumkan semua kioslaves yang tersedia di sistem kamu. Kioslaves adalah program yang dibangun ke dalam &kde; yang menambahkan dukungan untuk banyak protokol yang berbeda untuk &ecco; dan aplikasi &kde; lainnya.</para
 > 
 
 <para
 >Contohnya dengan <quote
 >fish</quote
-> kioslqve &dolphin; bisa digunakan untuk mengelola file dan folder pada sebuah host jarak jauh yang dapat diakses via <acronym
+> kioslqve &ecco; bisa digunakan untuk mengelola file dan folder pada sebuah host jarak jauh yang dapat diakses via <acronym
 >SSH</acronym
 >. Untuk melakukan ini kamu harus ketik <userinput
 >fish://username@remotehost</userinput
@@ -884,7 +885,7 @@ has all features from dolphin ?-->
 >Panel</title>
 
 <para
->&dolphin; memungkinkan sejumlah panel untuk ditempatkan di samping tampilan. Hal itu bisa difungsikan di <menuchoice
+>&ecco; memungkinkan sejumlah panel untuk ditempatkan di samping tampilan. Hal itu bisa difungsikan di <menuchoice
 ><guimenu
 >Tampilan</guimenu
 ><guisubmenu
@@ -911,7 +912,7 @@ context menu Icon Size? No different entries ?-->
 > <guimenuitem
 >Tambah Entri...</guimenuitem
 ></menuchoice
-> dari menu konteks. Prosedur pertama membuat markah lebar sistem, prosedur kedua dapat digunakan untuk menambahkan alur saat ini dari bilah lokasi atau folder atau perangkat yang diinginkan. Sebuah dialog membuka di mana label, lokasi, dan ikon dapatdiedit dan penggunaan entri ini dapat dibatasi untuk &dolphin;. </para>
+> dari menu konteks. Prosedur pertama membuat markah lebar sistem, prosedur kedua dapat digunakan untuk menambahkan alur saat ini dari bilah lokasi atau folder atau perangkat yang diinginkan. Sebuah dialog membuka di mana label, lokasi, dan ikon dapatdiedit dan penggunaan entri ini dapat dibatasi untuk &ecco;. </para>
 
 <para
 >Sebuah klik &RMB; membuka menu konteks untuk mengedit, menambahkan, menyembunyikan, atau menghapus entri dan mengubah ukuran ikon ke salahsatu nilai yang ditentukan atau kunci/lepas-kunci si panel. </para>
@@ -937,7 +938,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Panel <guilabel
 >Folder</guilabel
-> menampilkan struktur tampilan hierarki sistem file. Ini hanya menampilkan folder. Mengklik folder dengan tombol &LMB; maka membuka folder ini di tampilan &dolphin;. </para>
+> menampilkan struktur tampilan hierarki sistem file. Ini hanya menampilkan folder. Mengklik folder dengan tombol &LMB; maka membuka folder ini di tampilan &ecco;. </para>
 <para
 >Gunakan <guilabel
 >Batas untuk Direktori Beranda</guilabel
@@ -951,7 +952,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Panel ini berisi terminal. Terminal akan terbuka di folder yang saat ini ditampilkan di tampilan &dolphin;. Mengubah folder di tampilan &dolphin; yang aktif akan memperbarui folder kerja terminal. Mengubah direktori di terminal akan memperbarui folder kerja di tampilan &dolphin;. Terminal hanya bekerja dengan media lokal. </para>
+>Panel ini berisi terminal. Terminal akan terbuka di folder yang saat ini ditampilkan di tampilan &ecco;. Mengubah folder di tampilan &ecco; yang aktif akan memperbarui folder kerja terminal. Mengubah direktori di terminal akan memperbarui folder kerja di tampilan &ecco;. Terminal hanya bekerja dengan media lokal. </para>
 
 </sect2>
 
@@ -962,7 +963,7 @@ context menu Icon Size? No different entries ?-->
 >Tips Cepat</title>
 
 <para
->Berikut ini adalah sejumlah tips untuk menghemat waktu ketika menggunakan &dolphin;. </para>
+>Berikut ini adalah sejumlah tips untuk menghemat waktu ketika menggunakan &ecco;. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -983,7 +984,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Menemukan File dan Pencarian di dalam File</title>
 <para
->&dolphin; memiliki kemampuan pencarian file dan konten di dalam file. Jika <keycombo action="simul"
+>&ecco; memiliki kemampuan pencarian file dan konten di dalam file. Jika <keycombo action="simul"
 > &Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1015,7 +1016,7 @@ context menu Icon Size? No different entries ?-->
 >File names</guilabel
 > atau <guilabel
 >File contents</guilabel
->. &dolphin; mencari langsung di folder-folder itu sendiri, jadi tidak memerlukan indeks.</para>
+>. &ecco; mencari langsung di folder-folder itu sendiri, jadi tidak memerlukan indeks.</para>
 
 <para
 >Gunakan ikon Simpan untuk menyimpan pencarian ke bagian <guilabel
@@ -1039,7 +1040,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Sebuah cara cepat untuk mengaitkan Media Penyimpanan adalah dengan mengeklik pada perangkat di dalam panel <guilabel
 >Tempat</guilabel
->. Ini akan mengaitkan dan membuka perangkat di &dolphin;. </para>
+>. Ini akan mengaitkan dan membuka perangkat di &ecco;. </para>
 
 </sect2>
 
@@ -1048,7 +1049,7 @@ context menu Icon Size? No different entries ?-->
 >Aksi Urungkan</title>
 
 <para
->&dolphin; mampu untuk mengurungkan perubahan yang kamu perbuat kepada file. Contohnya jika kamu memindahkan file ke Sesampahan, &dolphin; bisa mengurungkan ini dan pindah kembali ke lokasi aslinya. Untuk mengurungkan aksi, tekan <keycombo action="simul"
+>&ecco; mampu untuk mengurungkan perubahan yang kamu perbuat kepada file. Contohnya jika kamu memindahkan file ke Sesampahan, &ecco; bisa mengurungkan ini dan pindah kembali ke lokasi aslinya. Untuk mengurungkan aksi, tekan <keycombo action="simul"
 >&Ctrl;<keycap
 >Z</keycap
 ></keycombo
@@ -1068,7 +1069,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Pengubahan-nama Seabrek File</title>
 <para
->&dolphin; mampu mengubah nama sejumlah file di waktu yang sama. Setiap file akan nemiliki nama file yang ditentukan, termasuk nomor, &eg;, Citra1.jpg, Citra2.jpg, Citra3.jpg. Ini bisa berguna, &eg;, untuk pengambilan gambar dengan kamera digital. </para>
+>&ecco; mampu mengubah nama sejumlah file di waktu yang sama. Setiap file akan nemiliki nama file yang ditentukan, termasuk nomor, &eg;, Citra1.jpg, Citra2.jpg, Citra3.jpg. Ini bisa berguna, &eg;, untuk pengambilan gambar dengan kamera digital. </para>
 <!--double click-->
 <para
 >Jika kamu ingin mengubah-nama seabrek file, pertama pilihlah file yang mau diubahnamanya. Ini bisa dilakukan dengan menekan &LMB; dan menggambar sebuah persegi di sekitar file yang mau diubahnamanya sebelum melepaskannya, atau dengan menahan &Ctrl; dan mengeklik setiap file yang mau diubahnamanya (lihat <link linkend="selection"
@@ -1117,7 +1118,7 @@ context menu Icon Size? No different entries ?-->
 >Memfilter File</title>
 
 <para
->&dolphin; mampu memfilter file, &ie; hanya menampilkan item-item dalam tampilan yang namanya berisi teks yang diberikan. Umpamanya, jika kamu hanya ingin menampilkan file <acronym
+>&ecco; mampu memfilter file, &ie; hanya menampilkan item-item dalam tampilan yang namanya berisi teks yang diberikan. Umpamanya, jika kamu hanya ingin menampilkan file <acronym
 >MP3</acronym
 > dalam folder, kamu bisa memfilter untuk <quote
 >.mp3 </quote
@@ -1148,27 +1149,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->Mengkonfigurasi &dolphin;</title>
+>Mengkonfigurasi &ecco;</title>
 
 <para
->&dolphin; membedakan dua macam pengaturan yang berbeda: <itemizedlist>
+>&ecco; membedakan dua macam pengaturan yang berbeda: <itemizedlist>
 
 <listitem
 ><para
->Pengaturan yang mempengaruhi perilaku umum &dolphin;. Hal itu bisa dikonfigurasi menggunakan <link linkend="preferences-dialog"
+>Pengaturan yang mempengaruhi perilaku umum &ecco;. Hal itu bisa dikonfigurasi menggunakan <link linkend="preferences-dialog"
 >Dialog Preferensi</link
 >. </para
 ></listitem>
 
 <listitem
 ><para
->Pengaturan yang menentukan bagaimana konten folder yang didisplaikan di &dolphin;. Pengaturan tersebut disebut <link linkend="view-properties"
+>Pengaturan yang menentukan bagaimana konten folder yang didisplaikan di &ecco;. Pengaturan tersebut disebut <link linkend="view-properties"
 >Properti Tampilan</link
 > dan bisa dikendalikan dengan tombol bilah-alat, via menu <guimenu
 >Tampilan</guimenu
 >, dan dengan <link linkend="view-properties-dialog"
 >Dialog Properti Tampilan</link
->. Dalam konfigurasi baku, properti tampilan diingat untuk setiap folder, tetapi &dolphin; juga bisa dikonfigurasi menggunakan properti tampilan pada umumnya untuk semua folder di <link linkend="preferences-dialog-general-behavior"
+>. Dalam konfigurasi baku, properti tampilan diingat untuk setiap folder, tetapi &ecco; juga bisa dikonfigurasi menggunakan properti tampilan pada umumnya untuk semua folder di <link linkend="preferences-dialog-general-behavior"
 >bagian <quote
 >Umum</quote
 > pada pengaturan</link
@@ -1181,13 +1182,13 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->Dialog Preferensi &dolphin;</title>
+>Dialog Preferensi &ecco;</title>
 <para
 >Dialog Preferensi adalah dibuka via <menuchoice
 ><guimenu
 >Pengaturan</guimenu
 > <guimenuitem
->Konfigurasikan &dolphin;...</guimenuitem
+>Konfigurasikan &ecco;...</guimenuitem
 ></menuchoice
 > yang bisa diakses dengan mengeklik ikon yang sesuai di sebelah kiri pada dialog. </para>
 
@@ -1205,9 +1206,9 @@ context menu Icon Size? No different entries ?-->
 >Umum</title>
 
 <para
->Kelompok ini berisi pengaturan yang mengendalikan perilaku umum si &dolphin;. Kelompok dibagi ke dalam empat subkelompok yang bisa diakses menggunakan bilah tab di atas. <screenshot>
+>Kelompok ini berisi pengaturan yang mengendalikan perilaku umum si &ecco;. Kelompok dibagi ke dalam empat subkelompok yang bisa diakses menggunakan bilah tab di atas. <screenshot>
 <screeninfo
->Sebuah cuplikan dari pengaturan Umum dalam dialog preferensi &dolphin;</screeninfo>
+>Sebuah cuplikan dari pengaturan Umum dalam dialog preferensi &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1218,7 +1219,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Pengaturan Umum dalam Dialog Preferensi @&dolphin;.</para
+>Pengaturan Umum dalam Dialog Preferensi @&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1357,11 +1358,11 @@ context menu Icon Size? No different entries ?-->
 >Memindah file atau folder ke sesampahan</guilabel
 > dan <guilabel
 >Menghapus file atau folder</guilabel
-> mempengaruhi operasi file di  &dolphin;, &konqueror;, <application
+> mempengaruhi operasi file di  &ecco;, &konqueror;, <application
 >Gwenview</application
 > dan semua aplikasi &kde; menggunakan dialog file &kde; baku, yang mana <guilabel
->Menutup window Dolphin dengan tab yang banyak</guilabel
-> adalah sebuah pengaturan khas &dolphin;.</para
+>Menutup window Ecco dengan tab yang banyak</guilabel
+> adalah sebuah pengaturan khas &ecco;.</para
 ></warning>
 </sect3>
 
@@ -1397,9 +1398,9 @@ context menu Icon Size? No different entries ?-->
 >Pemulaian</title>
 
 <para
->Kelompok ini berisi pengaturan yang mengendalikan penampilan &dolphin; saat pemulaian. <screenshot>
+>Kelompok ini berisi pengaturan yang mengendalikan penampilan &ecco; saat pemulaian. <screenshot>
 <screeninfo
->Sebuah cuplikan dari pengaturan Pemulaian dalam dialog preferensi &dolphin;</screeninfo>
+>Sebuah cuplikan dari pengaturan Pemulaian dalam dialog preferensi &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1410,7 +1411,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Pengaturan Pemulaian dalam Dialog Preferensi &dolphin;.</para
+>Pengaturan Pemulaian dalam Dialog Preferensi &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1431,7 +1432,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >Mode tampilan belah</guilabel
 > mengendalikan apakah <link linkend="dolphin-view"
->tampilan &dolphin;</link
+>tampilan &ecco;</link
 > dibelah atau tidak saat pemulaian. </para
 ></listitem>
 
@@ -1473,7 +1474,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Buka folder baru di tab</guilabel
-> mengendalikan apakah &dolphin; seharusnya membuka folder baru di tab baru pada instansi saat ini ketika secara eksternal dipanggil. Jika tidak difungsikan, folder baru akan dibuka di instansi baru pada &dolphin;. Secara bakunya opsi ini adalah difungsikan. </para
+> mengendalikan apakah &ecco; seharusnya membuka folder baru di tab baru pada instansi saat ini ketika secara eksternal dipanggil. Jika tidak difungsikan, folder baru akan dibuka di instansi baru pada &ecco;. Secara bakunya opsi ini adalah difungsikan. </para
 ></listitem>
 </itemizedlist>
 
@@ -1486,9 +1487,9 @@ context menu Icon Size? No different entries ?-->
 >Mode Tampilan</title>
 
 <para
->Kelompok ini berisi pengaturan yang mengendalikan perilaku mode tampilan &dolphin;. Ketiga mode tampilan (Ikon, Ringkas, Perincian) yang dapatdiakses via bilah tab di atas. <screenshot>
+>Kelompok ini berisi pengaturan yang mengendalikan perilaku mode tampilan &ecco;. Ketiga mode tampilan (Ikon, Ringkas, Perincian) yang dapatdiakses via bilah tab di atas. <screenshot>
 <screeninfo
->Sebuah cuplikan dari pengaturan Tampilan Ikon di dialog preferensi &dolphin;</screeninfo>
+>Sebuah cuplikan dari pengaturan Tampilan Ikon di dialog preferensi &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1499,7 +1500,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Pengaturan Mode Tampilan di Dialog Preferensi &dolphin;.</para
+>Pengaturan Mode Tampilan di Dialog Preferensi &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1604,7 +1605,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Kelompok ini berisi pengaturan yang mengendalikan bagaimana menavigasi dalam struktur folder dan dalam pekerjaan arsip. <screenshot>
 <screeninfo
->Sebuah cuplikan dari pengaturan Navigasi dalam dialog preferensi &dolphin;</screeninfo>
+>Sebuah cuplikan dari pengaturan Navigasi dalam dialog preferensi &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1615,7 +1616,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Pengaturan Navigasi dalam Dialog Preferensi &dolphin;.</para
+>Pengaturan Navigasi dalam Dialog Preferensi &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1635,7 +1636,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Arsip akan dibuka dalam &dolphin;, dan bukan dalam sebuah aplikasi eksternal, jika <guilabel
+>Arsip akan dibuka dalam &ecco;, dan bukan dalam sebuah aplikasi eksternal, jika <guilabel
 >Buka Arsip sebagai folder</guilabel
 > adalah difungsikan. </para
 ></listitem>
@@ -1660,11 +1661,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Kelompok ini menawarkan sebuah pemilihan layanan yang bisa ditampilkan di dalam submenu <guisubmenu
 >Aksi</guisubmenu
-> pada menu konteks &dolphin; yang muncul ketika mengeklik file atau folder dengan &RMB;. </para>
+> pada menu konteks &ecco; yang muncul ketika mengeklik file atau folder dengan &RMB;. </para>
 
 <screenshot>
 <screeninfo
->Sebuah cuplikan dari pengaturan Layanan di dialog preferensi &dolphin;</screeninfo>
+>Sebuah cuplikan dari pengaturan Layanan di dialog preferensi &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-services.png" format="PNG"/>
@@ -1675,7 +1676,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Pengaturan Layanan di Dialog Preferensi &dolphin;.</para
+>Pengaturan Layanan di Dialog Preferensi &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1685,7 +1686,7 @@ context menu Icon Size? No different entries ?-->
 >Unduh Layanan Baru</guibutton
 > kamu bisa mengambil layanan tambahan untuk menu konteks. </para>
 <para
->Jika kamu telah menginstal plugin &dolphin; untuk <guilabel
+>Jika kamu telah menginstal plugin &ecco; untuk <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1703,7 +1704,7 @@ context menu Icon Size? No different entries ?-->
 >Pindah Ke</guimenuitem
 > ditampilkan di menu konteks. </para>
 <para
->&dolphin; harus dimulai-ulang untuk mengaktifkan perubahan pada beberapa pengaturan tersebut. </para>
+>&ecco; harus dimulai-ulang untuk mengaktifkan perubahan pada beberapa pengaturan tersebut. </para>
 
 </sect2>
 
@@ -1714,7 +1715,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Kelompok ini berisi pengaturan yang mengendalikan perilaku terhadap sesampahan. <screenshot>
 <screeninfo
->Sebuah cuplikan dari pengaturan Sesampahan di dialog preferensi &dolphin;</screeninfo>
+>Sebuah cuplikan dari pengaturan Sesampahan di dialog preferensi &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1725,7 +1726,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Pengaturan Sesampahan di Dialog Preferensi &dolphin;.</para
+>Pengaturan Sesampahan di Dialog Preferensi &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1755,7 +1756,7 @@ context menu Icon Size? No different entries ?-->
 >Properti Tampilan Folder</title>
 
 <para
->Pengesetan berikut ini mengendalikan bagaimana konten folder akan ditampilkan di dalam tampilan &dolphin;, dan secara baku akan disimpan pada basis tiap folder: </para>
+>Pengesetan berikut ini mengendalikan bagaimana konten folder akan ditampilkan di dalam tampilan &ecco;, dan secara baku akan disimpan pada basis tiap folder: </para>
 <itemizedlist>
 
 <listitem
@@ -1778,7 +1779,7 @@ context menu Icon Size? No different entries ?-->
 >Pratinjau &ndash; apakah ia ditampilkan alih-alih ikon (berdasarkan pada pengaturan yang dibuat di tab   <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Pratinjau</guilabel
-> pada pengaturan Umum &dolphin;</link
+> pada pengaturan Umum &ecco;</link
 >) atau tidak? </para
 ></listitem>
 
@@ -1855,7 +1856,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->Bilah Menu di Window Utama &dolphin;</title>
+>Bilah Menu di Window Utama &ecco;</title>
 
 <sect2>
 <title
@@ -1902,7 +1903,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Membukakan sebuah window &dolphin;.</action
+>Membukakan sebuah window &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2058,7 +2059,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->Aksi ini menyoroti sebuah tautan target di dalam window &dolphin; baru. </para
+>Aksi ini menyoroti sebuah tautan target di dalam window &ecco; baru. </para
 ></listitem>
 </varlistentry>
 
@@ -2103,7 +2104,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Memberhentikan &dolphin;.</action
+>Memberhentikan &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2136,7 +2137,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Mengurungkan aksi terakhir yang dilakukan oleh &dolphin;.</action
+>Mengurungkan aksi terakhir yang dilakukan oleh &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2918,7 +2919,7 @@ context menu Icon Size? No different entries ?-->
 >Pengaturan dan Menu Bantuan</title
 > 
 <para
->&dolphin; memiliki item-item <guimenu
+>&ecco; memiliki item-item <guimenu
 >Pengaturan</guimenu
 > &kde; pada umumnya dan menu  <guimenu
 >Bantuan</guimenu
@@ -2940,26 +2941,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->Apakah &dolphin; sebagai penggantinya &konqueror;?</para>
+>Apakah &ecco; sebagai penggantinya &konqueror;?</para>
 </question>
 <answer>
 <para
->&dolphin; tidak dimaksudkan untuk menjadi pesaing untuk &konqueror;: &konqueror; bertindak sebagai penampil universal yang dapat menampilkan halaman &HTML;, dokumen teks, folder, dan banyak lagi lainnya, sedangkan &dolphin; berfokus hanya menjadi pengelola file. Pendekatan ini memungkinkan optimalisasi antarmuka pengguna untuk tugas pengelolaan file. </para>
+>&ecco; tidak dimaksudkan untuk menjadi pesaing untuk &konqueror;: &konqueror; bertindak sebagai penampil universal yang dapat menampilkan halaman &HTML;, dokumen teks, folder, dan banyak lagi lainnya, sedangkan &ecco; berfokus hanya menjadi pengelola file. Pendekatan ini memungkinkan optimalisasi antarmuka pengguna untuk tugas pengelolaan file. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Apakah aku bisa terlibat dengan pengembangan &dolphin;?</para>
+>Apakah aku bisa terlibat dengan pengembangan &ecco;?</para>
 </question>
 <answer>
 <para
->Cara termudah untuk terlibat dengan &dolphin; adalah dengan berabonemen milis pengembang <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> dan letakkan email ke milis pengembang. Kirim email tentang apa yang bisa kamu lakukan, berapa banyak waktu yang bisa kamu curahkan &etc;, pengembang akan memberi tahu kamu apa yang bisa kamu lakukan dalam projek. Jika kamu ingin berkontribusi pada dokumentasi, silakan email ke milis <ulink url="mailto:kde-doc-english@kde.org"
->Tim Dokumentasi &kde;</ulink
->.  </para>
+>Cara termudah untuk terlibat dengan &ecco; adalah dengan mengirim pull request ke <ulink url="https://github.com/Sonic-DE/sonic-ecco">repositori &ecco;</ulink> di GitHub. Jika kamu ingin berkontribusi pada dokumentasi, silakan kirim pull request ke <ulink url="https://github.com/Sonic-DE/sonic-docs">repositori dokumentasi SonicDE</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -2970,9 +2967,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Channel resmi untuk mengajukan laporan bug adalah via sistem pelacakan bug &kde;. Pelacak bug &kde; bisa ditemukan di <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
+>Saluran resmi untuk mengajukan laporan bug adalah pelacak masalah &ecco;. Pelacak tersebut bisa ditemukan di <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -2983,10 +2978,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Channel resmi untuk mengajukan permintaan fitur adalah via sistem pelacakan bug &kde;. Pelacak bug &kde; bisa ditemukan di <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
-
+>Saluran resmi untuk mengajukan permintaan fitur adalah pelacak masalah &ecco;. Pelacak tersebut bisa ditemukan di <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 
 </qandaentry>
@@ -2999,7 +2991,7 @@ context menu Icon Size? No different entries ?-->
 >Penghargaan dan Lisensi</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Hakcipta program 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

@@ -1865,7 +1865,7 @@ void DolphinMainWindow::setupActions()
 
     QAction *newWindow = KStandardAction::openNew(this, &DolphinMainWindow::openNewMainWindow, actionCollection());
     newWindow->setText(i18nc("@action:inmenu File", "New &Window"));
-    newWindow->setToolTip(i18nc("@info", "Open a new Dolphin window"));
+    newWindow->setToolTip(i18nc("@info", "Open a new Ecco window"));
     newWindow->setWhatsThis(xi18nc("@info:whatsthis",
                                    "This opens a new "
                                    "window just like this one with the current location."
@@ -3080,9 +3080,9 @@ void DolphinMainWindow::setupWhatsThis()
         "central part of this application where you navigate to the files "
         "you want to use.</para><para>For an elaborate and general "
         "introduction to this application <link "
-        "url='https://userbase.kde.org/Dolphin/File_Management#Introduction_to_Dolphin'>"
+        "url='https://sonicde.org/docs/user/applications/ecco-guide'>"
         "click here</link>. This will open an introductory article from "
-        "the <emphasis>KDE UserBase Wiki</emphasis>.</para><para>For brief "
+        "the <emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
         "explanations of all the features of this <emphasis>view</emphasis> "
         "<link url='help:/dolphin/dolphin-view.html'>click here</link> "
         "instead. This will open a page from the <emphasis>Handbook"
@@ -3102,8 +3102,8 @@ void DolphinMainWindow::setupWhatsThis()
     actionCollection()->action(KStandardAction::name(KStandardAction::Preferences))
         ->setWhatsThis(xi18nc("@info:whatsthis","This opens a window where you can "
         "change a multitude of settings for this application. For an explanation "
-        "of the various settings go to the chapter <emphasis>Configuring Dolphin"
-        "</emphasis> in <interface>Help|Dolphin Handbook</interface>."));
+        "of the various settings go to the chapter <emphasis>Configuring Ecco"
+        "</emphasis> in <interface>Help|Ecco Handbook</interface>."));
 
     // Help menu
 
@@ -3120,7 +3120,7 @@ void DolphinMainWindow::setupWhatsThis()
     // frustrate the user. If there are multiple languages that the user might
     // know with a reasonable chance you might want to have 2 external links.
     // The same might be true for any external link you translate.
-    setStandardActionWhatsThis(KStandardAction::HelpContents, xi18nc("@info:whatsthis handbook", "<para>This opens the Handbook for this application. It provides explanations for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more elaborate introductions to the different features of <emphasis>Dolphin</emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"));
+    setStandardActionWhatsThis(KStandardAction::HelpContents, xi18nc("@info:whatsthis handbook", "<para>This opens the Handbook for this application. It provides explanations for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more elaborate introductions to the different features of <emphasis>Ecco</emphasis> <link url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It will open the dedicated page in the SonicDE documentation.</para>"));
     // (The i18n call should be completely in the line following the i18n: comment without any line breaks within the i18n call or the comment might not be correctly extracted. See: https://commits.kde.org/kxmlgui/a31135046e1b3335b5d7bbbe6aa9a883ce3284c1 )
 
     setStandardActionWhatsThis(KStandardAction::WhatsThis,
@@ -3130,18 +3130,18 @@ void DolphinMainWindow::setupWhatsThis()
         "application to ask \"What's this?\" about it. The mouse cursor "
         "will change appearance if no help is available for a spot.</para>"
         "<para>There are two other ways to get help: "
-        "The <link url='help:/dolphin/index.html'>Dolphin Handbook</link> and "
-        "the <link url='https://userbase.kde.org/Dolphin/File_Management'>KDE "
-        "UserBase Wiki</link>.</para><para>The \"What's this?\" help is "
+        "The <link url='help:/dolphin/index.html'>Ecco Handbook</link> and "
+        "the <link url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+        "documentation</link>.</para><para>The \"What's this?\" help is "
         "missing in most other windows so don't get too used to this.</para>"));
 
     setStandardActionWhatsThis(KStandardAction::ReportBug,
         xi18nc("@info:whatsthis","<para>This opens a "
         "window that will guide you through reporting errors or flaws "
-        "in this application or in other KDE software.</para>"
-        "<para>High-quality bug reports are much appreciated. To learn "
-        "how to make your bug report as effective as possible "
-        "<link url='https://community.kde.org/Get_Involved/Bug_Reporting'>"
+        "in this application.</para>"
+        "<para>High-quality bug reports are much appreciated. To see "
+        "the problems that were already reported "
+        "<link url='https://github.com/Sonic-DE/sonic-ecco/issues'>"
         "click here</link>.</para>"));
 
     setStandardActionWhatsThis(KStandardAction::Donate,

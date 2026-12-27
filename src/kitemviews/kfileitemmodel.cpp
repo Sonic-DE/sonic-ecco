@@ -2958,7 +2958,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             newGroupValue);
                     } else {
                         sonicWarning().nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at https://github.com/Sonic-DE/sonic-ecco/issues";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
                     }
@@ -2990,7 +2990,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             newGroupValue);
                     } else {
                         sonicWarning().nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at https://github.com/Sonic-DE/sonic-ecco/issues";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
                     }
@@ -3011,7 +3011,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             newGroupValue);
                     } else {
                         sonicWarning().nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at https://github.com/Sonic-DE/sonic-ecco/issues";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
                     }
@@ -3032,7 +3032,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             newGroupValue);
                     } else {
                         sonicWarning().nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at https://github.com/Sonic-DE/sonic-ecco/issues";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
                     }
@@ -3053,7 +3053,7 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
                             newGroupValue);
                     } else {
                         sonicWarning().nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at https://github.com/Sonic-DE/sonic-ecco/issues";
                         const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
                         newGroupValue = locale.toString(fileTime, untranslatedFormat);
                     }

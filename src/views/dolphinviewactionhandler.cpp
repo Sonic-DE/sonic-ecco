@@ -383,16 +383,16 @@ void DolphinViewActionHandler::createActions(SelectionMode::ActionTextHelper *ac
     showHiddenFiles->setIcon(QIcon::fromTheme(QStringLiteral("view-visible")));
     showHiddenFiles->setText(i18nc("@action:inmenu View", "Show Hidden Files"));
     showHiddenFiles->setWhatsThis(xi18nc("@info:whatsthis",
-                                         "<para>When "
-                                         "this is enabled, <emphasis>hidden</emphasis> files and folders "
-                                         "are visible. They will be displayed semi-transparent.</para>"
-                                         "<para>Hidden items only differ from normal ones in that their "
-                                         "name starts with a dot (\".\"). Typically, there is no need for "
-                                         "users to access them, which is why they are hidden.</para>"
-                                         "<para>Items can also be hidden if their names are listed in a text file "
-                                         "named \".hidden\". Files with the \"application/x-trash\" MIME type, "
-                                         "such as backup files, can also be hidden by enabling that setting in "
-                                         "Configure Dolphin > View > General.</para>"));
+        "<para>When "
+        "this is enabled, <emphasis>hidden</emphasis> files and folders "
+        "are visible. They will be displayed semi-transparent.</para>"
+        "<para>Hidden items only differ from normal ones in that their "
+        "name starts with a dot (\".\"). Typically, there is no need for "
+        "users to access them, which is why they are hidden.</para>"
+        "<para>Items can also be hidden if their names are listed in a text file "
+        "named \".hidden\". Files with the \"application/x-trash\" MIME type, "
+        "such as backup files, can also be hidden by enabling that setting in "
+        "Configure Ecco > View > General.</para>"));
     m_actionCollection->setDefaultShortcuts(showHiddenFiles, KStandardShortcut::showHideHiddenFiles());
     connect(showHiddenFiles, &KToggleAction::triggered, this, &DolphinViewActionHandler::toggleShowHiddenFiles);
 

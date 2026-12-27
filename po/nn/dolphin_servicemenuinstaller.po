@@ -20,8 +20,8 @@ msgstr ""
 
 #: servicemenuinstaller.cpp:43
 #, kde-format
-msgid "Dolphin service menu installation failed"
-msgstr "Feil ved installering av tenestemeny for Dolphin"
+msgid "Ecco service menu installation failed"
+msgstr "Feil ved installering av tenestemeny for Ecco"
 
 #: servicemenuinstaller.cpp:70
 #, kde-format

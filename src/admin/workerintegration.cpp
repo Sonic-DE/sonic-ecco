@@ -51,11 +51,11 @@ void Admin::guideUserTowardsInstallingAdminWorker()
     if (!isWorkerInstalled()) {
         std::cout << qPrintable(
             xi18nc("@info:shell",
-                   "<application>Dolphin</application> requires <application>%1</application> to manage system-controlled files, but it is not installed.<nl/>"
-                   "Press %2 to install <application>%1</application> or %3 to cancel.",
-                   ADMIN_WORKER_PACKAGE_NAME,
-                   QKeySequence{Qt::Key_Enter}.toString(QKeySequence::NativeText),
-                   QKeySequence{Qt::CTRL | Qt::Key_C}.toString(QKeySequence::NativeText)));
+                "<application>Ecco</application> requires <application>%1</application> to manage system-controlled files, but it is not installed.<nl/>"
+                "Press %2 to install <application>%1</application> or %3 to cancel.",
+                ADMIN_WORKER_PACKAGE_NAME,
+                QKeySequence{Qt::Key_Enter}.toString(QKeySequence::NativeText),
+                QKeySequence{Qt::CTRL | Qt::Key_C}.toString(QKeySequence::NativeText)));
         std::cin.ignore();
 
         /// Installing admin worker
@@ -79,13 +79,13 @@ void Admin::guideUserTowardsUsingAdminWorker()
     KMessageBox::information(
         nullptr,
         xi18nc("@info",
-               "<para>Make use of your administrator rights in Dolphin:<numberedlist>"
-               "<numbereditem>Navigate to the file or folder you want to change.</numbereditem>"
-               "<numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>"
-               "Default shortcut: <shortcut>%2</shortcut></numbereditem>"
-               "<numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>",
-               actionName(),
-               actionDefaultShortcut().toString(QKeySequence::NativeText)),
+            "<para>Make use of your administrator rights in Ecco:<numberedlist>"
+            "<numbereditem>Navigate to the file or folder you want to change.</numbereditem>"
+            "<numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>"
+            "Default shortcut: <shortcut>%2</shortcut></numbereditem>"
+            "<numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>",
+            actionName(),
+            actionDefaultShortcut().toString(QKeySequence::NativeText)),
         i18nc("@title:window", "How to Administrate"),
         "",
         KMessageBox::WindowModal);

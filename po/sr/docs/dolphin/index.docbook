@@ -10,7 +10,7 @@
 <bookinfo>
 <title
 >Приручник за <application
->Делфин</application
+>Еко</application
 ></title>
 
 <authorgroup>
@@ -128,15 +128,15 @@
 <abstract>
 <para
 ><application
->Делфин</application
-> је КДЕ‑ов подразумевани менаџер фајлова, којем је главна пројектна водиља употребљивост. </para>
+>Еко</application
+> је SonicDE‑ов подразумевани менаџер фајлова, којем је главна пројектна водиља употребљивост. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >КДЕ</keyword>
 <keyword
->Делфин</keyword>
+>Еко</keyword>
 <keyword
 >менаџер фајлова</keyword>
 <keyword
@@ -153,9 +153,9 @@
 
 <para
 ><application
->Делфин</application
-> је подразумевани менаџер фајлова у Плазми, који тежи побољшању употребљивости корисничког сучеља. <application
->Делфин</application
+>Еко</application
+> је подразумевани менаџер фајлова у SonicDE, који тежи побољшању употребљивости корисничког сучеља. <application
+>Еко</application
 > се ограничава само на управљање фајловима, док је <application
 >К‑освајач</application
 > (подразумевани менаџер фајлова у КДЕ‑у 3) универзални прегледач и приказивач многих типова фајлова који се може користити и за управљање фајловима. </para>
@@ -177,24 +177,24 @@
 <chapter id="using-dolphin">
 <title
 >Употреба <application
->Делфина</application
+>Ека</application
 ></title>
 
 <sect1 id="dolphin-user-interface">
 <title
 >Корисничко сучеље <application
->Делфина</application
+>Ека</application
 ></title>
 
 <para
 >Наредни снимак екрана приказује <application
->Делфиново</application
+>Еково</application
 > подразумевано корисничко сучеље: </para>
 
 <screenshot>
 <screeninfo
 >Снимак екрана <application
->Делфиновог</application
+>Ековог</application
 > подразумеваног корисничког сучеља.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -203,13 +203,13 @@
 <textobject>
 <phrase
 ><application
->Делфиново</application
+>Еково</application
 > подразумевано корисничко сучеље.</phrase>
 </textobject>
 <caption
 ><para
 ><application
->Делфиново</application
+>Еково</application
 > подразумевано корисничко сучеље.</para
 ></caption>
 </mediaobject>
@@ -236,7 +236,7 @@
 <screenshot>
 <screeninfo
 >Снимак екрана <application
->Делфинове</application
+>Екове</application
 > траке алатки.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -321,7 +321,7 @@
 <sect1 id="dolphin-view">
 <title
 ><application
->Делфинов</application
+>Еков</application
 > приказ</title>
 
 <sect2 id="dolphin-view-using">
@@ -353,22 +353,22 @@
 <listitem
 ><para
 >Ако се лево дугме притисне над ставком и задржи, ставка се може превући у другу фасциклу у текућем приказу или у други <application
->Делфинов</application
+>Еков</application
 > приказ (у другом прозору <application
->Делфина</application
+>Ека</application
 > или у истом прозору када је приказ подељен, в. ниже), ради премештања, копирања или стварања симболичке везе. Ставке се могу превући чак и у други програм како би се отвориле у њему. </para
 ></listitem>
 
 </itemizedlist>
 <para
 ><application
->Делфин</application
+>Еко</application
 > памти историјат посећених фасцикли. За кретање уназад и унапред кроз историјат можете користити дугмад на траци алатки: </para>
 
 <screenshot>
 <screeninfo
 >Снимак екрана <application
->Делфинове</application
+>Екове</application
 > траке алатки.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -390,7 +390,7 @@
 <sect2 id="dolphin-view-appearance">
 <title
 >Изгледа <application
->Делфиновог</application
+>Ековог</application
 > приказа</title>
 
 <para
@@ -399,7 +399,7 @@
 <screenshot>
 <screeninfo
 >Снимак екрана <application
->Делфинове</application
+>Екове</application
 > траке алатки.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -433,7 +433,7 @@
 
 <para
 >Прва три дугмета на горњем снимку екрана мењају <application
->Делфинове</application
+>Екове</application
 > режиме приказа. <itemizedlist>
 
 <listitem
@@ -515,7 +515,7 @@
 >Подаци у приказу</title>
 <para
 >У свим режимима приказа, <application
->Делфин</application
+>Еко</application
 > приказује бар иконицу и име за сваку ставку. Преко <guisubmenu
 >Допунски подаци</guisubmenu
 > из менија <guimenu
@@ -757,7 +757,7 @@ has all features from dolphin ?-->
 
 <para
 >Трака локације, која се простире изнад <application
->Делфиновог</application
+>Ековог</application
 > приказа, наводи путању до текуће фасцикле. Трака локације нуди два режима. </para>
 
 <sect2 id="location-bar-bread-crumb">
@@ -818,13 +818,13 @@ has all features from dolphin ?-->
 
 <para
 >Када се трака локације у уредивом режиму испразни, испред ње се појављује падајући списак са свим доступним У/И захватима на систему. У/И захвати су програми уграђени у КДЕ који додају подршку за многе протоколе, у <application
->Делфину</application
+>Еку</application
 > и другим КДЕ програмима.</para
 > 
 
 <para
 >На пример, <application
->Делфин</application
+>Еко</application
 > се уз У/И захват ФИСХ‑а може користити за управљање фајловима и фасциклама на удаљеном домаћину који дозвољава ССХ приступ. Само унесите <userinput
 >fish://korisnik@domacin</userinput
 > у траку локације. Слично управљање удаљеним фајловима могуће је и на домаћинима доступним преко протокола ФТП, НФС, СФТП, СМБ (ЦИФС) и вебДАВ.</para>
@@ -906,7 +906,7 @@ has all features from dolphin ?-->
 
 <para
 ><application
->Делфин</application
+>Еко</application
 > омогућава постављање неколико панела покрај приказа. Могу се укључити кроз <menuchoice
 ><guimenu
 >Приказ</guimenu
@@ -931,7 +931,7 @@ context menu Icon Size? No different entries ?-->
 >Додај ставку...</guimenuitem
 ></menuchoice
 > из контекстног менија. Први начин ствара обележивач широм система, а други се може употребити за додавање тренутне путање из траке локације или било које жељене фасцикле или уређаја. Појављује се дијалог у коме можете уредити етикету, локацију и иконицу, или ограничити да се ставка види само у <application
->Делфину</application
+>Еку</application
 >. </para>
 
 <para
@@ -959,7 +959,7 @@ context menu Icon Size? No different entries ?-->
 >Панел <guilabel
 >Фасцикле</guilabel
 > приказује структуру фајл система у облику стабла; приказ садржи само фасцикле. Левим кликом на фасциклу отварате је у <application
->Делфиновом</application
+>Ековом</application
 > приказу. </para>
 
 </sect2>
@@ -970,7 +970,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Овај панел садржи терминал, који ће бити отворен на фасцикли тренутно приказаној у <application
->Делфину</application
+>Еку</application
 >. При промени фасцикле у активном приказу ажурираће се и радна фасцикла терминала, и обрнуто. Терминал ради само над локалним медијумима. </para>
 
 </sect2>
@@ -983,7 +983,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Следе неки савети за ефикасније коришћење <application
->Делфина</application
+>Ека</application
 >. </para>
 
 <sect2 id="quick-bookmarking">
@@ -1006,7 +1006,7 @@ context menu Icon Size? No different entries ?-->
 >Тражење фајлова и претрага у фајловима</title>
 <para
 ><application
->Делфином</application
+>Еком</application
 > се могу тражити фајлови и претраживати њихов садржај. Ако притиснете <keycombo action="simul"
 ><keycap
 >Ctrl</keycap
@@ -1040,7 +1040,7 @@ context menu Icon Size? No different entries ?-->
 > или по <guilabel
 >File contents</guilabel
 >. <application
->Делфин</application
+>Еко</application
 > претражује саме фасцикле, па индекс није потребан.</para>
 
 <para
@@ -1059,7 +1059,7 @@ context menu Icon Size? No different entries ?-->
 >Складишни медијум се брзо монтира кликом на уређај у панелу <guilabel
 >Места</guilabel
 >. Тада ће се монтирати и отворити у <application
->Делфину</application
+>Еку</application
 >. </para>
 
 </sect2>
@@ -1070,7 +1070,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 ><application
->Делфин</application
+>Еко</application
 > уме да опозива измене учињене фајловима. На пример, ако пошаљете фајл у смеће, то се може опозвати и фајл вратити на првобитну локацију. Радњу опозивате притиском <keycombo action="simul"
 ><keycap
 >Ctrl</keycap
@@ -1094,7 +1094,7 @@ context menu Icon Size? No different entries ?-->
 >Пакетно преименовање фајлова</title>
 <para
 ><application
->Делфином</application
+>Еком</application
 > је могуће преименовати више фајлова истовремено. Сваки фајл ће добити задато име, укључујући број, нпр. <literal
 >слика‑1.jpg</literal
 >, <literal
@@ -1155,7 +1155,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 ><application
->Делфин</application
+>Еко</application
 > може да филтрира фајлове, тј. да прикаже само оне ставке чије име садржи задати текст. На пример, ако желите да видите само МП3 фајлове у фасцикли, можете унети филтер <literal
 >.mp3</literal
 >; тада ће из приказа нестати сви фајлови чија имена не садрже <literal
@@ -1190,18 +1190,18 @@ context menu Icon Size? No different entries ?-->
 <chapter id="configuring-dolphin">
 <title
 >Подешавање <application
->Делфина</application
+>Ека</application
 ></title>
 
 <para
 >Поставке <application
->Делфина</application
+>Ека</application
 > могу се сврстати у две групе: <itemizedlist>
 
 <listitem
 ><para
 >Поставке које одређују опште понашање <application
->Делфина</application
+>Ека</application
 >. Могу се мењати у <link linkend="preferences-dialog"
 >дијалогу за подешавање</link
 >. </para
@@ -1210,7 +1210,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 >Поставке које одређују како <application
->Делфин</application
+>Еко</application
 > приказује садржај фасцикле. Ове поставке се називају <link linkend="view-properties"
 >својствима приказа</link
 > и задају се помоћу дугмади траке алатке, менија <guimenu
@@ -1220,7 +1220,7 @@ context menu Icon Size? No different entries ?-->
 >Својства приказа</guilabel
 ></link
 >. У подразумеваној постави, својства приказа се памте по свакој фасцикли, али се <application
->Делфин</application
+>Еко</application
 > може подесити и да користи заједничка својства приказа за све фасцикле, кроз <link linkend="preferences-dialog-general-behavior"
 >одељак <guilabel
 >Опште</guilabel
@@ -1235,17 +1235,17 @@ context menu Icon Size? No different entries ?-->
 <sect1 id="preferences-dialog">
 <title
 ><application
->Делфинов</application
+>Еков</application
 > дијалог за подешавање</title>
 <para
 >Дијалог за подешавање отварате помоћу <menuchoice
 ><guimenu
 >Поставке</guimenu
 > <guimenuitem
->Подеси Делфин...</guimenuitem
+>Подеси Еко...</guimenuitem
 ></menuchoice
 > у менију у главном прозору <application
->Делфина</application
+>Ека</application
 >. Поставке су подељене у неколико група, којима приступате кликтањем на одговарајућу иконицу на левој страни дијалога. </para>
 
 <para
@@ -1265,11 +1265,11 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ова група садржи поставке које одређују изглед <application
->Делфина</application
+>Ека</application
 > на покретању. <screenshot>
 <screeninfo
 >Снимак екрана са опцијама покретања у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1282,7 +1282,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Опције покретања у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</para
 ></caption>
 </mediaobject>
@@ -1303,7 +1303,7 @@ context menu Icon Size? No different entries ?-->
 >Подељени приказ</guilabel
 > одређује да ли је <link linkend="dolphin-view"
 ><application
->Делфинов</application
+>Еков</application
 > приказ</link
 > подељен по покретању или не. </para
 ></listitem>
@@ -1347,7 +1347,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ова група садржи поставке којима се утиче на понашање <application
->Делфинових</application
+>Екових</application
 > режима приказа. Трима режимима приказа приступа се преко траке језичака на врху (<guilabel
 >иконице</guilabel
 >, <guilabel
@@ -1357,7 +1357,7 @@ context menu Icon Size? No different entries ?-->
 >). <screenshot>
 <screeninfo
 >Снимак екрана са поставкама приказа у иконицама у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1370,7 +1370,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Поставке режима приказа у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</para
 ></caption>
 </mediaobject>
@@ -1477,7 +1477,7 @@ context menu Icon Size? No different entries ?-->
 >Ова група поставки одређује како ради кретање кроз структуру фасцикли и кроз архиве. <screenshot>
 <screeninfo
 >Снимак екрана са поставкама кретања у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1490,7 +1490,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Поставке кретања у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</para
 ></caption>
 </mediaobject>
@@ -1514,7 +1514,7 @@ context menu Icon Size? No different entries ?-->
 >Ако је укључено <guilabel
 >Отварај архиве као фасцикле</guilabel
 >, архиве ће бити отваране унутар <application
->Делфина</application
+>Ека</application
 > уместо у спољашњим програмима. </para
 ></listitem>
 
@@ -1539,13 +1539,13 @@ context menu Icon Size? No different entries ?-->
 >Ова група нуди избор сервиса који се дају у подменију <guisubmenu
 >Радње</guisubmenu
 > <application
->Делфиновог</application
+>Ековог</application
 > контекстног менија (који се добија десним кликом на фајл или фасциклу). </para>
 
 <screenshot>
 <screeninfo
 >Снимак екрана са поставкама сервиса у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1558,7 +1558,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Поставке сервиса у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</para
 ></caption>
 </mediaobject>
@@ -1570,7 +1570,7 @@ context menu Icon Size? No different entries ?-->
 > можете добавити још сервиса за контекстни мени. </para>
 <para
 >Ако сте инсталирали <application
->Делфинов</application
+>Еков</application
 > прикључак за Базар, Меркјуријал, <application
 >Гит</application
 > или Субверзију (из модула <literal
@@ -1586,7 +1586,7 @@ context menu Icon Size? No different entries ?-->
 > јављају у контекстном менију који се добија десним кликом на фајл или фасциклу. </para>
 <para
 ><application
->Делфин</application
+>Еко</application
 > се мора поново покренути да би се активирале измене за неке од ових поставки. </para>
 
 </sect2>
@@ -1599,7 +1599,7 @@ context menu Icon Size? No different entries ?-->
 >Ова група поставки одређује понашање смећа. <screenshot>
 <screeninfo
 >Снимак екрана са поставкама смећа у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1612,7 +1612,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Поставке смећа у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</para
 ></caption>
 </mediaobject>
@@ -1642,11 +1642,11 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Ова група поставки одређује опште понашање <application
->Делфина</application
+>Ека</application
 >. Подељена је у четири подгрупе, којима се приступа преко траке језичака на врху. <screenshot>
 <screeninfo
 >Снимак екрана са општим поставкама у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</screeninfo>
 <mediaobject>
 <imageobject>
@@ -1659,7 +1659,7 @@ context menu Icon Size? No different entries ?-->
 <caption
 ><para
 >Опште поставке у <application
->Делфиновом</application
+>Ековом</application
 > дијалогу за подешавање.</para
 ></caption>
 </mediaobject>
@@ -1776,15 +1776,15 @@ context menu Icon Size? No different entries ?-->
 <warning
 ><para
 >Поставке потврда за премештање фајлова у смеће и брисање фајлова и фасцикли одређују понашање у <application
->Делфину</application
+>Еку</application
 >, <application
 >К‑освајачу</application
 >, <application
 >Гвенвјуу</application
 >, као и свим КДЕ програмима који користе подразумеване КДЕ фајл дијалоге. Поставка потврде при затварању <application
->Делфина</application
+>Ека</application
 > кад има више језичака важи само у <application
->Делфину</application
+>Еку</application
 >.</para
 ></warning>
 </sect3>
@@ -1824,7 +1824,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 >Наредне поставке одређују како се садржај фасцикле приказује у <application
->Делфину</application
+>Еку</application
 >, и подразумевано се складиште засебно за сваку фасциклу: </para>
 <itemizedlist>
 
@@ -1849,7 +1849,7 @@ context menu Icon Size? No different entries ?-->
 >језичком <guilabel
 >Прегледи</guilabel
 > у <application
->Делфиновом</application
+>Ековом</application
 > општим поставкама</link
 >)? </para
 ></listitem>
@@ -1924,7 +1924,7 @@ context menu Icon Size? No different entries ?-->
 <sect1 id="commands-menubar">
 <title
 >Трака менија у главном прозору <application
->Делфина</application
+>Ека</application
 ></title>
 
 <sect2>
@@ -1979,7 +1979,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><action
 >Отвара нови прозор <application
->Делфина</application
+>Ека</application
 >.</action
 ></para
 ></listitem>
@@ -2182,7 +2182,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Напушта Делфин.</action
+>Напушта Еко.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2219,7 +2219,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Опозива последњу радњу изведену Делфином.</action
+>Опозива последњу радњу изведену Еком.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3023,7 +3023,7 @@ context menu Icon Size? No different entries ?-->
 > 
 <para
 ><application
->Делфин</application
+>Еко</application
 > има уобичајене КДЕ меније <guimenu
 >Поставке</guimenu
 > и <guimenu
@@ -3047,7 +3047,7 @@ context menu Icon Size? No different entries ?-->
 <question>
 <para
 >Да ли је <application
->Делфин</application
+>Еко</application
 > заменио <application
 >К‑освајач</application
 >?</para>
@@ -3055,13 +3055,13 @@ context menu Icon Size? No different entries ?-->
 <answer>
 <para
 ><application
->Делфин</application
+>Еко</application
 > није замишљен као супарник <application
 >К‑освајачу</application
 >. Док је <application
 >К‑освајач</application
 > универзални прегледач, који може да приказује ХТМЛ странице, текстуалне документе, фасцикле и још пуно тога, <application
->Делфин</application
+>Еко</application
 > се усредсређује на функцију менаџера фајлова. Овакав приступ омогућава оптимизацију корисничког сучеља за ту једну намену. </para>
 </answer>
 </qandaentry>
@@ -3070,20 +3070,12 @@ context menu Icon Size? No different entries ?-->
 <question>
 <para
 >Како могу да се укључим у развој <application
->Делфина</application
+>Ека</application
 >?</para>
 </question>
 <answer>
 <para
->Најлакши начин је да се претплатите на <application
->Делфинову</application
-> развојну поштанску листу <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
-><literal
->kfm-devel</literal
-></ulink
-> и пошаљете поруку на њу. Напишите у чему мислите да можете помоћи, колико времена можете посветити, итд, и неко ће вам одговорити шта бисте могли да урадите у пројекту. За побољшавање документације, пишите на листу <ulink url="mailto:kde-doc-english@kde.org"
->КДЕ‑овог документационог тима</ulink
->. </para>
+>Најлакши начин да се укључите у развој <application>Ека</application> јесте да пошаљете захтев за повлачење у <ulink url="https://github.com/Sonic-DE/sonic-ecco">ризницу <application>Ека</application></ulink> на GitHub-у. Ако желите да допринесете документацији, пошаљите захтев за повлачење у <ulink url="https://github.com/Sonic-DE/sonic-docs">ризницу документације SonicDE-а</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -3094,9 +3086,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Званични канал за подношење извештаја о грешкама је КДЕ‑ов систем за праћење грешака, коме се приступа преко <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
+>Званични канал за подношење извештаја о грешкама је систем за праћење проблема <application>Ека</application>. Налази се на адреси <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 </qandaentry>
 
@@ -3107,10 +3097,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Званични канал за подношење захтева за могућностима је КДЕ‑ов систем за праћење грешака, коме се приступа преко <ulink url="http://bugs.kde.org"
->http://bugs.kde.org</ulink
->. </para>
-
+>Званични канал за подношење захтева за могућностима је систем за праћење проблема <application>Ека</application>. Налази се на адреси <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.</para>
 </answer>
 
 </qandaentry>
@@ -3124,7 +3111,7 @@ context menu Icon Size? No different entries ?-->
 
 <para
 ><application
->Делфин</application
+>Еко</application
 > </para>
 <para
 >(програм) © 2006–2014, Петер Пенц <email

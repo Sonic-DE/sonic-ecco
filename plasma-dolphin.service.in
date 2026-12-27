@@ -1,5 +1,5 @@
 [Unit]
-Description=Dolphin file manager
+Description=Ecco file manager
 PartOf=graphical-session.target
 
 [Service]

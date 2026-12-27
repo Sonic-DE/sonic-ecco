@@ -74,14 +74,14 @@ msgstr "관리자로 작업"
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"<application>Dolphin</application>에서 시스템에서 제어하는 파일을 관리하려면 "
-"<application>%1</application> 프로그램이 필요하지만 설치되어 있지 않습니다."
-"<nl/><application>%1</application> 프로그램을 설치하려면 %2을(를) 누르거나, "
-"%3을(를) 누르면 취소합니다."
+"<application>Ecco</application>에서 시스템에서 제어하는 파일을 관리하려면 "
+"<application>%1</application> 프로그램이 필요하지만 설치되어 있지 "
+"않습니다.<nl/><application>%1</application> 프로그램을 설치하려면 %2을(를) 누르거나, %3을(를) 누르면 "
+"취소합니다."
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -99,20 +99,19 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para>Dolphin에서 관리자 권한 사용하기:<numberedlist><numbereditem>변경하려"
-"고 하는 파일이나 폴더를 탐색하십시오.</numbereditem><numbereditem><interface>"
-"메뉴 열기|더 보기|보기</interface> 또는 <interface>메뉴 표시줄|보기</"
-"interface>에서 \"%1\" 동작을 활성화하십시오.<nl/>기본 단축키: <shortcut>%2</"
-"shortcut></numbereditem><numbereditem>인증 후 관리자 권한으로 파일을 관리할 "
-"수 있습니다.</numbereditem></numberedlist></para>"
+"<para>Ecco에서 관리자 권한 사용하기:<numberedlist><numbereditem>변경하려고 하는 파일이나 폴더를 "
+"탐색하십시오.</numbereditem><numbereditem><interface>메뉴 열기|더 보기|보기</interface> 또는 "
+"<interface>메뉴 표시줄|보기</interface>에서 \"%1\" 동작을 활성화하십시오.<nl/>기본 단축키: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>인증 후 관리자 권한으로 파일을 관리할 수 "
+"있습니다.</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -393,8 +392,8 @@ msgstr "새 창(&W)"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "새 Dolphin 창 열기"
+msgid "Open a new Ecco window"
+msgstr "새 Ecco 창 열기"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1500,26 +1499,27 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
-"<para>위쪽에 있는 <interface>위치 표시줄</interface>에 표시된 경로의 "
-"<emphasis>파일</emphasis>과 <emphasis>폴더</emphasis>를 볼 수 있습니다. 사용"
-"할 파일을 탐색할 수 있는 이 앱의 주 작업 영역입니다.</para><para>이 앱의 자세"
-"한 소개를 알아 보려면 <link url='https://userbase.kde.org/Dolphin/"
-"File_Management#Introduction_to_Dolphin'>여기</link>를 클릭하십시오. "
-"<emphasis>KDE 사용자 센터</emphasis> 위키의 소개글을 표시합니다.</para><para>"
-"이 <emphasis>보기</emphasis>에 대한 간략한 설명을 보려면 <link url='help:/"
-"dolphin/dolphin-view.html'>여기</link>를 클릭하십시오. 기본 기능을 설명하는 "
+"<para>위쪽에 있는 <interface>위치 표시줄</interface>에 표시된 경로의 <emphasis>파일</emphasis>과 "
+"<emphasis>폴더</emphasis>를 볼 수 있습니다. 사용할 파일을 탐색할 수 있는 이 앱의 주 작업 "
+"영역입니다.</para><para>이 앱의 자세한 소개를 알아 보려면 <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>여기</link>를 "
+"클릭하십시오. <emphasis>SonicDE 문서</emphasis>의 소개글을 표시합니다.</para><para>이 "
+"<emphasis>보기</emphasis>에 대한 간략한 설명을 보려면 <link "
+"url='help:/dolphin/dolphin-view.html'>여기</link>를 클릭하십시오. 기본 기능을 설명하는 "
 "<emphasis>도움말</emphasis> 페이지를 표시합니다.</para>"
 
 #: dolphinmainwindow.cpp:3018
@@ -1553,12 +1553,11 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
-"이 앱의 다양한 설정을 변경할 수 있는 창을 엽니다. 각각 설정에 대해서 더 알아"
-"보려면 <emphasis>도움말|Dolphin 도움말</emphasis>의 <interface>Dolphin 설정하"
-"기</interface> 장을 참조하십시오."
+"이 앱의 다양한 설정을 변경할 수 있는 창을 엽니다. 각각 설정에 대해서 더 알아보려면 <emphasis>도움말|Ecco "
+"도움말</emphasis>의 <interface>Ecco 설정하기</interface> 장을 참조하십시오."
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1570,15 +1569,16 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
-"<para>앱의 도움말을 엽니다. <emphasis>Dolphin</emphasis>의 모든 부분에 대한 "
-"설명을 확인할 수 있습니다.</para><para>다른 기능에 대한 더 자세한 소개를 보려"
-"면 <link url='https://userbase.kde.org/Dolphin/File_Management'>여기</link>"
-"를 클릭하십시오. KDE 사용자 센터 위키의 해당 페이지를 엽니다.</para>"
+"<para>앱의 도움말을 엽니다. <emphasis>Ecco</emphasis>의 모든 부분에 대한 설명을 확인할 수 "
+"있습니다.</para><para>다른 기능에 대한 더 자세한 소개를 보려면 <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>여기</link>를 클릭하십시오. "
+"SonicDE 문서의 해당 페이지를 엽니다.</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1588,33 +1588,30 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
-"<para>지금 보고 있는 도움말을 호출하는 단추입니다! 클릭한 다음 도움말을 보고"
-"자 하는 앱의 구성 요소를 클릭하십시오. 도움말을 사용할 수 없으면 마우스 커서"
-"의 형태가 변경됩니다.</para><para>도움말을 볼 수 있는 방법은 두 가지가 있습니"
-"다. <link url='help:/dolphin/index.html'>Dolphin 도움말</link> 및 <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE 사용자 센터</"
-"link> 위키를 참조할 수 있습니다.</para><para>다른 대부분 창에는 \"이것에 대"
-"한 설명\"을 제공하지 않으므로 이 방식에만 너무 의존하지는 마십시오.</para>"
+"<para>지금 보고 있는 도움말을 호출하는 단추입니다! 클릭한 다음 도움말을 보고자 하는 앱의 구성 요소를 클릭하십시오. 도움말을 사용할 "
+"수 없으면 마우스 커서의 형태가 변경됩니다.</para><para>도움말을 볼 수 있는 방법은 두 가지가 있습니다. <link "
+"url='help:/dolphin/index.html'>Ecco 도움말</link> 및 <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE 문서</link>를 참조할 "
+"수 있습니다.</para><para>다른 대부분 창에는 \"이것에 대한 설명\"을 제공하지 않으므로 이 방식에만 너무 의존하지는 "
+"마십시오.</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>이 앱이나 다른 KDE 소프트웨어의 오류를 보고하는 과정을 안내하는 창을 엽"
-"니다.</para><para>명확한 버그 보고서를 작성해 주시면 도움이 됩니다. 효과적인 "
-"버그 보고 방법을 알아 보려면 <link url='https://community.kde.org/"
-"Get_Involved/Bug_Reporting'>여기</link>를 클릭하십시오.</para>"
+"<para>이 앱의 오류나 결함을 보고하는 과정을 안내하는 창을 엽니다.</para><para>명확한 버그 보고서를 작성해 주시면 도움이 "
+"됩니다. 이미 보고된 문제를 보려면 <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>여기</link>를 클릭하십시오.</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1858,8 +1855,8 @@ msgstr "도구"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "Dolphin 도구 모음"
+msgid "Ecco Toolbar"
+msgstr "Ecco 도구 모음"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -1981,9 +1978,8 @@ msgstr "이 폴더에 쓰기 권한이 없습니다."
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
-msgstr ""
-"Dolphin을 루트 권한으로 실행하면 위험할 수도 있습니다. 사용에 주의하십시오."
+msgid "Running Ecco as root can be dangerous. Please be careful."
+msgstr "Ecco를 루트 권한으로 실행하면 위험할 수도 있습니다. 사용에 주의하십시오."
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2024,15 +2020,14 @@ msgstr "파일을 폴더로 열려고 하는 중: <filename>%1</filename>"
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "Dolphin은 웹 페이지를 지원하지 않으므로 웹 브라우저가 실행되었습니다"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "Ecco는 웹 페이지를 지원하지 않으므로 웹 브라우저가 실행되었습니다"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
-msgstr "Dolphin이 지원하지 않는 프로토콜이므로 기본 앱이 실행되었습니다"
+msgid "Protocol not supported by Ecco, default application has been launched"
+msgstr "Ecco가 지원하지 않는 프로토콜이므로 기본 앱이 실행되었습니다"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -2973,11 +2968,11 @@ msgstr[0] "별표 %1개"
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"<application>Dolphin</application>을 <command>sudo</command>를 통해서 실행하"
-"는 것은 권장하지 않습니다.<icode>%1</icode>을(를) 대신 사용하십시오."
+"<application>Ecco</application>를 <command>sudo</command>를 통해서 실행하는 것은 권장하지 "
+"않습니다.<icode>%1</icode>을(를) 대신 사용하십시오."
 
 #: main.cpp:95
 #, kde-format
@@ -3149,26 +3144,26 @@ msgstr "인자로 주어진 파일과 디렉터리를 선택합니다."
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "Dolphin을 나누어 보기로 시작합니다."
+msgid "Ecco will get started with a split view."
+msgstr "Ecco를 나누어 보기로 시작합니다."
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "Dolphin에서 새 창을 명시적으로 엽니다."
+msgid "Ecco will explicitly open in a new window."
+msgstr "Ecco에서 새 창을 명시적으로 엽니다."
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr "Dolphin에서 관리자 작업을 할 수 있도록 설정합니다."
+msgid "Set up Ecco for administrative tasks."
+msgstr "Ecco에서 관리자 작업을 할 수 있도록 설정합니다."
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Dolphin 데몬을 시작합니다(DBus 인터페이스에만 필요함)."
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "Ecco 데몬을 시작합니다(DBus 인터페이스에만 필요함)."
 
 #: main.cpp:145
 #, kde-format
@@ -4103,8 +4098,8 @@ msgstr "삭제"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr "내장 Dolphin"
+msgid "Built-in Ecco"
+msgstr "내장 Ecco"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4505,11 +4500,9 @@ msgstr "제목 표시줄에 전체 경로를 보여줄지 여부입니다"
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
-msgstr ""
-"외부에서 폴더를 새 탭으로 여는 것을 요청했을 때 존재하는 Dolphin 인스턴스를 "
-"사용할지 여부입니다"
+msgstr "외부에서 폴더를 새 탭으로 여는 것을 요청했을 때 존재하는 Ecco 인스턴스를 사용할지 여부입니다"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4533,12 +4526,11 @@ msgstr "탭 스타일"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"Dolphin의 내부 설정 버전입니다. Dolphin의 업데이트된 버전이 실행 중인지 확인"
-"하고 이름이 변경되었거나 삭제된 설정 항목을 이전합니다"
+"Ecco의 내부 설정 버전입니다. Ecco의 업데이트된 버전이 실행 중인지 확인하고 이름이 변경되었거나 삭제된 설정 항목을 이전합니다"
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
 #: settings/dolphin_generalsettings.kcfg:70
@@ -4815,7 +4807,7 @@ msgstr "파일이나 폴더를 삭제할 때"
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
+msgid "Ask for confirmation in Ecco when:"
 msgstr "다음 경우에 사용자에게 묻기:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
@@ -4927,8 +4919,8 @@ msgstr "폴더 열기:"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "Dolphin 창을 한 개만 열어 두고 새 폴더를 탭으로 열기"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "Ecco 창을 한 개만 열어 두고 새 폴더를 탭으로 열기"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5189,12 +5181,12 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
-"<para>원격 폴더의 <emphasis>미리 보기</emphasis>를 생성하는 것은 네트워크 자"
-"원을 대량으로 사용합니다.</para><para>Dolphin에서 원격 폴더를 탐색하는 것이 "
-"느리거나 종량제 연결을 사용할 때는 이 옵션을 비활성화하십시오.</para>"
+"<para>원격 폴더의 <emphasis>미리 보기</emphasis>를 생성하는 것은 네트워크 자원을 대량으로 "
+"사용합니다.</para><para>Ecco에서 원격 폴더를 탐색하는 것이 느리거나 종량제 연결을 사용할 때는 이 옵션을 "
+"비활성화하십시오.</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
 #, kde-format
@@ -5442,11 +5434,10 @@ msgstr "각 폴더의 표시 스타일 기억"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"Dolphin에서 폴더 보기 설정을 변경하면 파일시스템 메타데이터를 추가합니다. 불"
-"가능한 경우 .directory 숨김 파일을 생성합니다."
+"Ecco에서 폴더 보기 설정을 변경하면 파일시스템 메타데이터를 추가합니다. 불가능한 경우 .directory 숨김 파일을 생성합니다."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5614,8 +5605,8 @@ msgstr "이름표 글꼴:"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
-msgstr "일부 글꼴 스타일은 Dolphin에서 예약되어 있으며 재정의될 수도 있습니다."
+msgid "Some font styles are reserved by Ecco and may be overridden."
+msgstr "일부 글꼴 스타일은 Ecco에서 예약되어 있으며 재정의될 수도 있습니다."
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6076,8 +6067,8 @@ msgstr "설정"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "Dolphin 설정의 서브셋입니다."
+msgid "A subset of Ecco settings."
+msgstr "Ecco 설정의 서브셋입니다."
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -6608,22 +6599,20 @@ msgstr "숨겨진 파일 표시"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>이 옵션을 사용하면 <emphasis>숨김</emphasis> 파일과 폴더를 표시합니다. "
-"해당 항목은 반투명하게 표시됩니다.</para><para>숨김 파일이나 폴더의 이름은 "
-"\".\"으로 시작합니다. 일반적으로 해당 파일에 접근할 필요는 없으므로 숨김 속성"
-"이 지정되어 있습니다.</para><para>\".hidden\"이라는 파일 내에 일반 파일 이름"
-"이 포함되어 있다면 해당 파일도 숨김 처리됩니다. 백업 파일과 같은 "
-"\"application/x-trash\" MIME 형식을 갖는 파일 역시 Dolphin 설정 > 보기 > 일반"
-"에서 숨길 수 있습니다.</para>"
+"<para>이 옵션을 사용하면 <emphasis>숨김</emphasis> 파일과 폴더를 표시합니다. 해당 항목은 반투명하게 "
+"표시됩니다.</para><para>숨김 파일이나 폴더의 이름은 \".\"으로 시작합니다. 일반적으로 해당 파일에 접근할 필요는 없으므로 "
+"숨김 속성이 지정되어 있습니다.</para><para>\".hidden\"이라는 파일 내에 일반 파일 이름이 포함되어 있다면 해당 파일도 "
+"숨김 처리됩니다. 백업 파일과 같은 \"application/x-trash\" MIME 형식을 갖는 파일 역시 Ecco 설정 > 보기 > "
+"일반에서 숨길 수 있습니다.</para>"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, kde-format

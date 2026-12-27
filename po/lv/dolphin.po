@@ -83,14 +83,14 @@ msgstr "Rīkoties kā administratoram"
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"„<application>Dolphin</application>“ nepieciešama „<application>%1</"
-"application>“ programma, lai pārvaldītu sistēmas kontrolētās datnes, bet tā "
-"nav instalēta.<nl/>Spiediet %2, lai instalētu „<application>%1</"
-"application>“ vai %3, lai atceltu."
+"„<application>Ecco</application>“ nepieciešama "
+"„<application>%1</application>“ programma, lai pārvaldītu sistēmas "
+"kontrolētās datnes, bet tā nav instalēta.<nl/>Spiediet %2, lai instalētu "
+"„<application>%1</application>“ vai %3, lai atceltu."
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -108,21 +108,22 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para>Pārliecinieties, ka jums „Dolphin“ programmā ir administratora "
+"<para>Pārliecinieties, ka jums „Ecco“ programmā ir administratora "
 "tiesības.<numberedlist><numbereditem>Ejiet uz datni vai mapi, kuru vēlaties "
 "mainīt.</numbereditem><numbereditem>Palaidiet „%1“ darbību zem "
 "<interface>Atvērt izvēlni|Vairāk|Skats</interface> vai <interface>Izvēļņu "
-"josla|Skats</interface>.<nl/>Noklusējuma saīsne: „<shortcut>%2</shortcut>“</"
-"numbereditem><numbereditem>Pēc autorizācijas varēsiet pārvaldīt datnes ar "
-"administratora tiesībām.</numbereditem></numberedlist></para>"
+"josla|Skats</interface>.<nl/>Noklusējuma saīsne: "
+"„<shortcut>%2</shortcut>“</numbereditem><numbereditem>Pēc autorizācijas "
+"varēsiet pārvaldīt datnes ar administratora "
+"tiesībām.</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -416,8 +417,8 @@ msgstr "Jauns &logs"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "Atvērt jaunu „Dolphin“ logu"
+msgid "Open a new Ecco window"
+msgstr "Atvērt jaunu „Ecco“ logu"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1565,29 +1566,32 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
-"<para>Te varat redzēt <emphasis>mapes</emphasis> un <emphasis>datnes</"
-"emphasis>, kas ir vietā, kuru apraksta augšā esošā <interface>Vietas josla</"
-"interface>. Šī zona ir programmas centrālā daļa — tajā jūs atrodat datnes, "
-"kuras vēlaties izmantot.</para><para>Lai iegūtu izsmeļošāku un vispārīgāku "
-"informāciju par šo programmu <link url='https://userbase.kde.org/Dolphin/"
-"File_Management#Introduction_to_Dolphin'>spiediet te</link>. Šī saite satur "
-"iepazīstinošu rakstu no <emphasis>KDE Lietotāju vikilapas</emphasis>.</"
-"para><para>Tomēr īsiem visu šī <emphasis>skata</emphasis> iespēju "
-"skaidrojumiem <link url='help:/dolphin/dolphin-view.html'>klikšķiniet te</"
-"link> . Tas atvērs <emphasis>Rokasgrāmatu</emphasis>, kur ir aprakstīti "
-"programmas lietošanas pamati.</para>"
+"<para>Te varat redzēt <emphasis>mapes</emphasis> un "
+"<emphasis>datnes</emphasis>, kas ir vietā, kuru apraksta augšā esošā "
+"<interface>Vietas josla</interface>. Šī zona ir programmas centrālā daļa: "
+"tajā jūs atrodat datnes, kuras vēlaties izmantot.</para><para>Lai iegūtu "
+"izsmeļošāku un vispārīgāku informāciju par šo programmu, <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>spiediet "
+"te</link>. Šī saite atvērs iepazīstinošu rakstu no <emphasis>„SonicDE“ "
+"dokumentācijas</emphasis>.</para><para>Savukārt īsiem visu šī "
+"<emphasis>skata</emphasis> iespēju skaidrojumiem <link "
+"url='help:/dolphin/dolphin-view.html'>klikšķiniet te</link>. Tas atvērs "
+"<emphasis>Rokasgrāmatas</emphasis> lapu, kur ir aprakstīti programmas "
+"lietošanas pamati.</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1621,13 +1625,13 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
-"Šī darbība atver logu, kurā varat mainīt dažādus šīs programmas "
-"iestatījumus. Lai iegūtu dažādo iestatījumu skaidrojumus, dodieties uz "
-"nodaļu <emphasis>„Dolphin“ konfigurēšana</emphasis>, ko varat atrast "
-"<interface>Palīdzība|„Dolphin“ rokasgrāmata</interface>."
+"Šī darbība atver logu, kurā varat mainīt dažādus šīs programmas iestatījumus. "
+"Lai iegūtu dažādo iestatījumu skaidrojumus, dodieties uz nodaļu "
+"<emphasis>„Ecco“ konfigurēšana</emphasis>, ko varat atrast "
+"<interface>Palīdzība|„Ecco“ rokasgrāmata</interface>."
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1639,16 +1643,17 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
 "<para>Šī darbība atver programmas rokasgrāmatu. Tā sniedz skaidrojumus visām "
-"<emphasis>„Dolphin“</emphasis> daļām.</para><para>Ja vēlaties sīkākus "
-"skaidrojumos par dažādām <emphasis>„Dolphin“</emphasis> iespējām <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>spiediet te</link>. "
-"Atvērsies atsevišķa lapa KDE Lietotāju vikilapā.</para>"
+"<emphasis>„Ecco“</emphasis> daļām.</para><para>Ja vēlaties sīkākus "
+"skaidrojumos par dažādām <emphasis>„Ecco“</emphasis> iespējām <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>spiediet te</link>. "
+"Atvērsies atsevišķa lapa „SonicDE“ dokumentācijā.</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1658,18 +1663,18 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
 "<para>Šī poga ieslēdz palīdzības iespēju, kuru šobrīd jau lietojat! Spiediet "
 "uz tās, bet pēc tam spiediet uz jebkuras programmas daļas, lai uzzinātu "
 "atbildi uz „Kas tas ir?“. Peles kursors mainīs izskatu, ja šajā vietā "
 "palīdzība nav pieejama.</para><para>Palīdzību varat iegūt vēl divos veidos: "
-"<link url='help:/dolphin/index.html'>„Dolphin“ rokasgrāmatā</link> un <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE Lietotāju "
-"vikilapā</link>.</para><para>„Kas tas ir?“ palīdzība daudzos logos nav "
+"<link url='help:/dolphin/index.html'>„Ecco“ rokasgrāmatā</link> un <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>„SonicDE“ "
+"dokumentācijā</link>.</para><para>„Kas tas ir?“ palīdzība daudzos logos nav "
 "pieejama, tāpēc pie tās pārāk nepierodiet.</para>"
 
 #: dolphinmainwindow.cpp:3064
@@ -1677,16 +1682,15 @@ msgstr ""
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>Šī darbība atver logu, kas jūs izvadīs cauri šīs programmas vai citu "
-"KDE programmu kļūdu un nepilnību ziņošanas procesam.</"
-"para><para>Izstrādātāji ir ļoti pateicīgi par augstvērtīgiem kļūdu "
-"ziņojumiem. Lai uzzinātu, kā iesniegt labus kļūdu ziņojumus, spiediet<link "
-"url='https://community.kde.org/Get_Involved/Bug_Reporting'>te</link>.</para>"
+"<para>Šī darbība atver logu, kas jūs izvadīs cauri šīs programmas kļūdu un "
+"nepilnību ziņošanas procesam.</para><para>Izstrādātāji ir ļoti pateicīgi par "
+"augstvērtīgiem kļūdu ziņojumiem. Lai redzētu problēmas, par kurām jau ir "
+"ziņots, <link url='https://github.com/Sonic-DE/sonic-ecco/issues'>spiediet "
+"te</link>.</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1937,8 +1941,8 @@ msgstr "Rīki"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "„Dolphin“ rīkjosla"
+msgid "Ecco Toolbar"
+msgstr "„Ecco“ rīkjosla"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -2061,9 +2065,9 @@ msgstr "Jums nav tiesību rakstīt šajā datnē."
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
+msgid "Running Ecco as root can be dangerous. Please be careful."
 msgstr ""
-"„Dolphin“ palaišana kā saknes lietotājam var būt bīstama. Esiet uzmanīgi."
+"„Ecco“ palaišana kā saknes lietotājam var būt bīstama. Esiet uzmanīgi."
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2109,16 +2113,15 @@ msgstr "Neizdevās ierakstīt <filename>%1</filename>."
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "„Dolphin“ neatbalsta tīmekļa lapas, tāpēc ir atvērts tīmekļa pārlūks"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "„Ecco“ neatbalsta tīmekļa lapas, tāpēc ir atvērts tīmekļa pārlūks"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
+msgid "Protocol not supported by Ecco, default application has been launched"
 msgstr ""
-"„Dolphin“ neatbalsta šo protokolu, tāpēc ir atvērta noklusējuma programma"
+"„Ecco“ neatbalsta šo protokolu, tāpēc ir atvērta noklusējuma programma"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -3093,10 +3096,10 @@ msgstr[2] "%1 zvaigžņu"
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"„<application>Dolphin</application>“ lietošana ar„<command>sudo</command>“ "
+"„<application>Ecco</application>“ lietošana ar„<command>sudo</command>“ "
 "komandu nav ieteicama. Lūdzam tā vietā palaist „<icode>%1</icode>“."
 
 #: main.cpp:95
@@ -3269,26 +3272,26 @@ msgstr "Atlasītas tiks datnes un mapes, kas ir norādītas kā argumenti."
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "„Dolphin“ ieslēgsies sadalītā skatā."
+msgid "Ecco will get started with a split view."
+msgstr "„Ecco“ ieslēgsies sadalītā skatā."
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "„Dolphin“ atvērsies jaunā logā."
+msgid "Ecco will explicitly open in a new window."
+msgstr "„Ecco“ atvērsies jaunā logā."
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr "Iestatīt „Dolphin“ administratīviem uzdevumiem."
+msgid "Set up Ecco for administrative tasks."
+msgstr "Iestatīt „Ecco“ administratīviem uzdevumiem."
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Palaist „Dolphin“ dēmonu (nepieciešams tikai „DBus“ saskarnei)."
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "Palaist „Ecco“ dēmonu (nepieciešams tikai „DBus“ saskarnei)."
 
 #: main.cpp:145
 #, kde-format
@@ -4253,8 +4256,8 @@ msgstr "Dzēst"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr "Iebūvētais „Dolphin“"
+msgid "Built-in Ecco"
+msgstr "Iebūvētais „Ecco“"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4661,10 +4664,9 @@ msgstr "Vai nosaukuma joslā rādīt pilnu ceļu"
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
-msgstr ""
-"Vai ārēji izsauktu mapi atvērta eksistējoša „Dolphin“ loga jaunā cilnē."
+msgstr "Vai ārēji izsauktu mapi atvērta eksistējoša „Ecco“ loga jaunā cilnē."
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4691,13 +4693,13 @@ msgstr "Datumu stils:"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"„Dolphin“ konfigurācijas versija, kas pamatā tiek izmantota, lai noteiktu, "
-"vai darbojas atjaunināta „Dolphin“ versija un lai migrētu noņemtus/"
-"pārdēvētus u.c. konfigurācijas ierakstus."
+"„Ecco“ konfigurācijas versija, kas pamatā tiek izmantota, lai noteiktu, vai "
+"darbojas atjaunināta „Ecco“ versija un lai migrētu noņemtus/pārdēvētus u.c. "
+"konfigurācijas ierakstus."
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
 #: settings/dolphin_generalsettings.kcfg:70
@@ -4980,8 +4982,8 @@ msgstr "Dzēš datnes vai mapes"
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "Prasīt apstiprinājumu „Dolphin“ programmā, kad:"
+msgid "Ask for confirmation in Ecco when:"
+msgstr "Prasīt apstiprinājumu „Ecco“ programmā, kad:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -5092,8 +5094,8 @@ msgstr "Mapju atvēršana:"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "Paturēt vienu „Dolphin“ logu, atverot jaunas mapes un cilnes"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "Paturēt vienu „Ecco“ logu, atverot jaunas mapes un cilnes"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5369,12 +5371,12 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
 "<para><emphasis>Priekšskatījumu</emphasis> izveidošana attālinātām mapēm "
 "prasa ļoti daudz tīkla resursu.</para><para>Izslēdziet šo iespēju, ja "
-"navigācija ar„Dolphin“ attālinātās mapēs ir lēna vai ja mēdzat izmantot "
+"navigācija ar„Ecco“ attālinātās mapēs ir lēna vai ja mēdzat izmantot "
 "interneta savienojumu ar ierobežotiem datiem.</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
@@ -5625,12 +5627,12 @@ msgstr "Atcerēties katras mapes attēlošanas stilu"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"„Dolphin“ pievienos sistēmas metadatus mapēm, kurām mainījāt skata "
-"rekvizītus. Ja tas nav iespējams, tā vietā programma mapē izveidos slēptu „."
-"directory“ datni."
+"„Ecco“ pievienos sistēmas metadatus mapēm, kurām mainījāt skata rekvizītus. "
+"Ja tas nav iespējams, tā vietā programma mapē izveidos slēptu „.directory“ "
+"datni."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5805,8 +5807,8 @@ msgstr "Datnes/mapes nosaukuma fonts:"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
-msgstr ""
+msgid "Some font styles are reserved by Ecco and may be overridden."
+msgstr "Daži fontu stili ir rezervēti programmai „Ecco“ un var tikt aizstāti."
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6270,8 +6272,8 @@ msgstr "Iestatījumi"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "„Dolphin“ iestatījumu apakškopā"
+msgid "A subset of Ecco settings."
+msgstr "„Ecco“ iestatījumu apakškopā"
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -6817,23 +6819,24 @@ msgstr "Rādīt slēptās datnes"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
 "<para>Ieslēdzot šo iespēju, kļūst redzamas <emphasis>slēptās</emphasis> "
 "datnes un mapes. Tās parādīsies puscaurspīdīgas.</para><para>Slēptie vienumi "
 "no citiem atšķiras ar to, ka to nosaukumu sākas ar punktu (.). Parasti "
 "lietotājam nav nepieciešamības tiem piekļūt, tāpēc šādi vienumi tiek "
 "paslēpti.</para><para>Vienumus var paslēpt arī tad, ja to nosaukumus "
-"uzskaitāt teksta datnē ar nosaukumu „.hidden“. Datnes ar „application/x-"
-"trash“ MIME tipu, piemēram, dublējumkopijas, arī varat paslēpt, ieslēdzot šo "
-"iestatījumu „Konfigurēt „Dolphin““ > „Skaits“ > „Pamata“.</para>"
+"uzskaitāt teksta datnē ar nosaukumu „.hidden“. Datnes ar "
+"„application/x-trash“ MIME tipu, piemēram, dublējumkopijas, arī varat "
+"paslēpt, ieslēdzot šo iestatījumu „Konfigurēt „Ecco““ > „Skaits“ > "
+"„Pamata“.</para>"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, kde-format

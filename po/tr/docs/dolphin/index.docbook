@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Turkish "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->&dolphin; El Kitabı</title>
+>&ecco; El Kitabı</title>
 
 <authorgroup>
 <author
@@ -155,14 +156,14 @@
 
 <abstract>
 <para
->&dolphin;, &kde; için kullanışlılığa odaklanan, öntanımlı dosya yöneticisidir. </para>
+>&ecco;, SonicDE için kullanışlılığa odaklanan, öntanımlı dosya yöneticisidir. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Dosya Yöneticisi</keyword>
 <keyword
@@ -178,13 +179,13 @@
 >Giriş</title>
 
 <para
->&dolphin;, &plasma;’nın öntanımlı dosya yöneticisidir ve kullanıcı arayüzünde kullanışlılığı geliştirmeyi amaçlar. &dolphin;, &kde; 3 sürümündeki &konqueror; gibi bir dosya yöneticisi olmaya odaklanmıştır. Konqueror, hâlâ bir dosya yöneticisi olarak ve birçok dosya türü için genel bir görüntüleyici olarak kullanılmaktadır. </para>
+>&ecco;, SonicDE’nin öntanımlı dosya yöneticisidir ve kullanıcı arayüzünde kullanışlılığı geliştirmeyi amaçlar. &ecco;, &kde; 3 sürümündeki &konqueror; gibi bir dosya yöneticisi olmaya odaklanmıştır. Konqueror, hâlâ bir dosya yöneticisi olarak ve birçok dosya türü için genel bir görüntüleyici olarak kullanılmaktadır. </para>
 
 <para
 >Bu tasarım yaklaşımı, geliştiricilerin dosya yönetiminin özel görevi için kullanıcı arabirimini en iyi duruma getirmeye odaklanmalarına olanak tanır. </para>
 
 <para
->Lütfen &dolphin; ile ilgili sorunları ve özellik isteklerinizi hata raporlama penceresini kullanarak gönderin. Bu pencereye, menü çubuğu bulunmayan öntanımlı kipte araç çubuğunun en sağında bulunan <guibutton
+>Lütfen &ecco; ile ilgili sorunları ve özellik isteklerinizi hata raporlama penceresini kullanarak gönderin. Bu pencereye, menü çubuğu bulunmayan öntanımlı kipte araç çubuğunun en sağında bulunan <guibutton
 >Denetle</guibutton
 > düğmesiyle veya etkinleştirilmiş durumdaki menü çubuğunda bulunan <menuchoice
 ><guimenu
@@ -198,29 +199,29 @@
 
 <chapter id="using-dolphin">
 <title
->&dolphin; Kullanımı</title>
+>&ecco; Kullanımı</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->&dolphin; Kullanıcı Arayüzü</title>
+>&ecco; Kullanıcı Arayüzü</title>
 
 <para
->Aşağıdaki ekran görüntüleri, &dolphin;’in öntanımlı görünümünü gösterir. </para>
+>Aşağıdaki ekran görüntüleri, &ecco;’nun öntanımlı görünümünü gösterir. </para>
 
 <screenshot>
 <screeninfo
->&dolphin;’in öntanımlı kullanıcı arayüzü</screeninfo>
+>&ecco;’nun öntanımlı kullanıcı arayüzü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->&dolphin;’in öntanımlı kullanıcı arayüzü.</phrase>
+>&ecco;’nun öntanımlı kullanıcı arayüzü.</phrase>
 </textobject>
 <caption
 ><para
->&dolphin;’in öntanımlı kullanıcı arayüzü.</para
+>&ecco;’nun öntanımlı kullanıcı arayüzü.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -247,7 +248,7 @@
 > ile özelleştirilebilir. </para>
 <screenshot>
 <screeninfo
->&dolphin;’in araç çubuğunun ekran görüntüsü</screeninfo>
+>&ecco;’nun araç çubuğunun ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -340,7 +341,7 @@
 
 <sect1 id="dolphin-view">
 <title
->&dolphin; Görünümü</title>
+>&ecco; Görünümü</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -370,16 +371,16 @@
 
 <listitem
 ><para
->&LMB;, bir öge üzerinde basılır; ancak hemen serbest bırakılmazsa öge geçerli görünümdeki başka bir klasöre taşımak veya kopyalamak veya sembolik bir bağlantı oluşturmak için sürüklenip bırakılabilir (başka bir &dolphin; penceresinde veya görünüm bölünmüşse aynı pencerede, aşağıya bakın). Ögeler, o uygulamada açılmaları için başka bir uygulamanın üzerine bile bırakılabilir. </para
+>&LMB;, bir öge üzerinde basılır; ancak hemen serbest bırakılmazsa öge geçerli görünümdeki başka bir klasöre taşımak veya kopyalamak veya sembolik bir bağlantı oluşturmak için sürüklenip bırakılabilir (başka bir &ecco; penceresinde veya görünüm bölünmüşse aynı pencerede, aşağıya bakın). Ögeler, o uygulamada açılmaları için başka bir uygulamanın üzerine bile bırakılabilir. </para
 ></listitem>
 
 </itemizedlist>
 <para
->&dolphin; ziyaret edilen klasörlerin geçmişini anımsar. Geçmişte ileri veya geri gitmek için araç çubuğundaki ilgili düğmeler kullanılabilir: </para>
+>&ecco; ziyaret edilen klasörlerin geçmişini anımsar. Geçmişte ileri veya geri gitmek için araç çubuğundaki ilgili düğmeler kullanılabilir: </para>
 
 <screenshot>
 <screeninfo
->&dolphin;’in araç çubuğunun ekran görüntüsü</screeninfo>
+>&ecco;’nun araç çubuğunun ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -405,14 +406,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->&dolphin; Görünüşü</title>
+>&ecco; Görünüşü</title>
 
 <para
 >Araç çubuğu, görünümün görünüşünü denetlemek için düğmeler içerir: </para>
 
 <screenshot>
 <screeninfo
->&dolphin;’in araç çubuğunun ekran görüntüsü</screeninfo>
+>&ecco;’nun araç çubuğunun ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -444,7 +445,7 @@
 >Görünüm Kipleri</title>
 
 <para
->Yukarıdaki ekran görüntüsünde bulunan ilk üç düğme &dolphin;’in görünüm kipini değiştirir. <itemizedlist>
+>Yukarıdaki ekran görüntüsünde bulunan ilk üç düğme &ecco;’nun görünüm kipini değiştirir. <itemizedlist>
 
 <listitem
 ><para
@@ -538,7 +539,7 @@
 <title
 >Görünümdeki Bilgiler</title>
 <para
->Tüm görünüm kiplerinde &dolphin;, her öge için en az bir simge ve bir ad gösterir. </para>
+>Tüm görünüm kiplerinde &ecco;, her öge için en az bir simge ve bir ad gösterir. </para>
 
 <para
 ><guimenuitem
@@ -752,7 +753,7 @@ has all features from dolphin ?-->
 >Konum Çubuğu</title>
 
 <para
->Konum çubuğu, &dolphin; görünümünün üst kısmında bulunur ve geçerli klasörün adresini gösterir. Konum çubuğunun iki kipi vardır. </para>
+>Konum çubuğu, &ecco; görünümünün üst kısmında bulunur ve geçerli klasörün adresini gösterir. Konum çubuğunun iki kipi vardır. </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -817,13 +818,13 @@ has all features from dolphin ?-->
 >Kioslaves’i Kullanma</title>
 
 <para
->Düzenlenebilir kipte konum çubuğu boşsa çubuğun önünde sisteminizdeki tüm kioslaves’leri listeleyen bir açılır kutu görünür. Kioslave’ler, &dolphin;’e ve diğer &kde; uygulamalarına pek çok farklı protokol için destek ekleyen, &kde;’ye yerleşik programlardır.</para
+>Düzenlenebilir kipte konum çubuğu boşsa çubuğun önünde sisteminizdeki tüm kioslaves’leri listeleyen bir açılır kutu görünür. Kioslave’ler, &ecco;’ya ve diğer &kde; uygulamalarına pek çok farklı protokol için destek ekleyen, &kde;’ye yerleşik programlardır.</para
 > 
 
 <para
 >Örneğin <quote
 >fish</quote
-> kioslave’i ile &dolphin;, <acronym
+> kioslave’i ile &ecco;, <acronym
 >SSH</acronym
 > aracılığıyla erişilebilen uzak bir ana bilgisayardaki dosya ve klasörleri yönetmek için kullanılabilir. Bunu yapmak için konum çubuğuna <userinput
 >fish://kullanıcıadı@uzakmakine</userinput
@@ -905,7 +906,7 @@ has all features from dolphin ?-->
 >Paneller</title>
 
 <para
->&dolphin;, birkaç panelin görünümün yanında olmasına izin verir. Bunlar, <menuchoice
+>&ecco;, birkaç panelin görünümün yanında olmasına izin verir. Bunlar, <menuchoice
 ><guimenu
 >Görünüm</guimenu
 ><guisubmenu
@@ -932,7 +933,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Girdi Ekle</guimenuitem
 ></menuchoice
-> seçilebilir. İlk yöntem sistem genelinde yer imi oluşturur, ikinci yöntem ise yer çubuğunun geçerli yolunu veya herhangi bir istenen klasörü veya aygıtı eklemek için kullanılabilir. Etiket, yer ve simgenin düzenlenebildiği gibi bu girişin kullanımını &dolphin; ile sınırlandırılabilecek bir iletişim kutusu açılır. </para>
+> seçilebilir. İlk yöntem sistem genelinde yer imi oluşturur, ikinci yöntem ise yer çubuğunun geçerli yolunu veya herhangi bir istenen klasörü veya aygıtı eklemek için kullanılabilir. Etiket, yer ve simgenin düzenlenebildiği gibi bu girişin kullanımını &ecco; ile sınırlandırılabilecek bir iletişim kutusu açılır. </para>
 
 <para
 >&RMB; ile girdileri düzenlemek, eklemek, gizlemek veya kaldırmak, simge boyutunu önceden tanımlanmış değerlerden birine değiştirmek için bağlam menüsünü tıklayın veya panelleri kilitleyin/kilidini açın. </para>
@@ -958,7 +959,7 @@ context menu Icon Size? No different entries ?-->
 <para
 ><guilabel
 >Klasörler</guilabel
-> paneli, dosya sisteminin ağaç görünümü yapısını gösterir. Yalnızca klasörleri gösterir. &LMB; ile bir klasöre tıklayarak; bu klasörü &dolphin;’in görünümünde açar. </para>
+> paneli, dosya sisteminin ağaç görünümü yapısını gösterir. Yalnızca klasörleri gösterir. &LMB; ile bir klasöre tıklayarak; bu klasörü &ecco;’nun görünümünde açar. </para>
 <para
 ><guilabel
 >Ana Dizine Sınırla</guilabel
@@ -972,7 +973,7 @@ context menu Icon Size? No different entries ?-->
 >Uçbirim</title>
 
 <para
->Bu panel bir uçbirim içerir. Uçbirim, şu anda &dolphin; içinde gösterilen klasörde açılacaktır. Etkin &dolphin; görünümündeki klasörü değiştirmek, uçbirimin çalışma klasörünü güncelleyecektir. Uçbirimdeki dizini değiştirmek, &dolphin; içindeki çalışma klasörünü de güncelleyecektir. Uçbirim yalnızca yerel ortamlar ile çalışır. </para>
+>Bu panel bir uçbirim içerir. Uçbirim, şu anda &ecco; içinde gösterilen klasörde açılacaktır. Etkin &ecco; görünümündeki klasörü değiştirmek, uçbirimin çalışma klasörünü güncelleyecektir. Uçbirimdeki dizini değiştirmek, &ecco; içindeki çalışma klasörünü de güncelleyecektir. Uçbirim yalnızca yerel ortamlar ile çalışır. </para>
 
 </sect2>
 
@@ -983,7 +984,7 @@ context menu Icon Size? No different entries ?-->
 >Tez İpuçları</title>
 
 <para
->&dolphin; kullanırken zamandan kazanmanızı sağlayacak birkaç ipucu. </para>
+>&ecco; kullanırken zamandan kazanmanızı sağlayacak birkaç ipucu. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -1001,7 +1002,7 @@ context menu Icon Size? No different entries ?-->
 <note>
     <para
 >Karşılık gelen menü ögesi görünürlüğü, <link linkend="preferences-dialog-context-menu"
->&dolphin; bağlam menüsü ayarlarından</link
+>&ecco; bağlam menüsü ayarlarından</link
 > açılıp kapatılabilir. </para>
 </note>
 
@@ -1012,7 +1013,7 @@ context menu Icon Size? No different entries ?-->
 >Dosyaları Süzme</title>
 
 <para
->&dolphin;, dosyaları süzebilir; örneğin, bir listede yalnızca adı verilen metinle eşleşen ögeleri gösterebilir. Başka bir örnekte, yalnızca bir klasördeki <acronym
+>&ecco;, dosyaları süzebilir; örneğin, bir listede yalnızca adı verilen metinle eşleşen ögeleri gösterebilir. Başka bir örnekte, yalnızca bir klasördeki <acronym
 >MP3</acronym
 > dosyalarını göstermek istiyorsanız <quote
 >.mp3</quote
@@ -1041,7 +1042,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Dosyaları Bulma ve Dosyalar İçinde Arama</title>
 <para
->&dolphin;, dosyaları ve dosya içeriğini arama yeteneğine sahiptir. <keycombo action="simul"
+>&ecco;, dosyaları ve dosya içeriğini arama yeteneğine sahiptir. <keycombo action="simul"
 > &Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1073,7 +1074,7 @@ context menu Icon Size? No different entries ?-->
 >Dosya adları</guilabel
 > içinde mi yoksa <guilabel
 >Dosya içeriği</guilabel
-> içinde mi yapılacağını seçer. &dolphin; klasörlerin kendisinde arama yapar; bu nedenle bir indekse gerek yoktur.</para>
+> içinde mi yapılacağını seçer. &ecco; klasörlerin kendisinde arama yapar; bu nedenle bir indekse gerek yoktur.</para>
 
 <para
 >Bir aramaya gelecekte yeniden tez erişmek üzere <guilabel
@@ -1097,7 +1098,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Depolama ortamlarını tez bağlamanın yolu <guilabel
 >Yerler</guilabel
-> panelinde ögenin üzerine tıklamaktır. Bu eylem, aygıtı bağlar ve &dolphin; içinde açar. </para>
+> panelinde ögenin üzerine tıklamaktır. Bu eylem, aygıtı bağlar ve &ecco; içinde açar. </para>
 
 </sect2>
 
@@ -1106,7 +1107,7 @@ context menu Icon Size? No different entries ?-->
 >Geri Al Eylemleri</title>
 
 <para
->&dolphin; dosyalarda yaptığınız değişiklikleri geri alma yeteneğine sahiptir. Örneğin, bir dosyayı Çöp Kutusu’na taşıdıysanız &dolphin; bunu geri alabilir ve özgün konumuna geri taşıyabilir. Bir eylemi geri almak için <keycombo action="simul"
+>&ecco; dosyalarda yaptığınız değişiklikleri geri alma yeteneğine sahiptir. Örneğin, bir dosyayı Çöp Kutusu’na taşıdıysanız &ecco; bunu geri alabilir ve özgün konumuna geri taşıyabilir. Bir eylemi geri almak için <keycombo action="simul"
 >&Ctrl;<keycap
 >Z</keycap
 ></keycombo
@@ -1126,7 +1127,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Dosyaları Toplu Olarak Yeniden Adlandırma</title>
 <para
->&dolphin;, aynı anda birkaç dosyayı yeniden adlandırma yeteneğine sahiptir. Her dosya; örneğin, Görsel1.jpg, Görsel2.jpg, Görsel3.jpg gibi bir sayı dahil olmak üzere belirtilen dosya adına sahip olacaktır. Bu, örneğin bir sayısal fotoğraf makinesiyle çekilen resimler için yararlı olabilir. </para>
+>&ecco;, aynı anda birkaç dosyayı yeniden adlandırma yeteneğine sahiptir. Her dosya; örneğin, Görsel1.jpg, Görsel2.jpg, Görsel3.jpg gibi bir sayı dahil olmak üzere belirtilen dosya adına sahip olacaktır. Bu, örneğin bir sayısal fotoğraf makinesiyle çekilen resimler için yararlı olabilir. </para>
 <!--double click-->
 <para
 >Bir grup dosyayı yeniden adlandırmak istiyorsanız önce yeniden adlandırılacak dosyaları seçin. Bu, &LMB;’ne basılı tutup yeniden adlandırmak istediğiniz dosyaları seçmek için bir dörtgen çizerek veya &Ctrl; ve yeniden adlandırılacak her dosyaya tıklayarak yapılabilir (öge seçimi hakkında daha fazla ayrıntı için bkz. <link linkend="selection"
@@ -1176,27 +1177,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->&dolphin; Yapılandırması</title>
+>&ecco; Yapılandırması</title>
 
 <para
->&dolphin;’in iki çeşit ayarı vardır: <itemizedlist>
+>&ecco;’nun iki çeşit ayarı vardır: <itemizedlist>
 
 <listitem
 ><para
->&dolphin;’in genel davranışlarını düzenleyen ayarlar. Bu ayarlar, <link linkend="preferences-dialog"
+>&ecco;’nun genel davranışlarını düzenleyen ayarlar. Bu ayarlar, <link linkend="preferences-dialog"
 >Tercihler</link
 > iletişim kutusundan yapılandırılabilir. </para
 ></listitem>
 
 <listitem
 ><para
->&dolphin; içinde klasör içeriğinin nasıl görüntülendiğini belirleyen ayarlar. Bu ayarlar, <link linkend="view-properties"
+>&ecco; içinde klasör içeriğinin nasıl görüntülendiğini belirleyen ayarlar. Bu ayarlar, <link linkend="view-properties"
 >Görünüm Gösterim Biçemi</link
 > olarak adlandırılırlar ve araç çubuğu düğmeleriyle, <guimenu
 >Görünüm</guimenu
 > menüsüyle ve <link linkend="view-properties-dialog"
 >Görünüm Özellikleri iletişim kutusuyla</link
-> değiştirilebilirler. Öntanımlı yapılandırmada tüm klasörler aynı gösterim biçemini kullanır; ancak &dolphin; her bir klasörün gösterim biçemini ayrı ayrı anımsaması için ayarların <link linkend="preferences-dialog-general-behavior"
+> değiştirilebilirler. Öntanımlı yapılandırmada tüm klasörler aynı gösterim biçemini kullanır; ancak &ecco; her bir klasörün gösterim biçemini ayrı ayrı anımsaması için ayarların <link linkend="preferences-dialog-general-behavior"
 ><quote
 >Genel</quote
 ></link
@@ -1209,13 +1210,13 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->&dolphin; Tercihleri Penceresi</title>
+>&ecco; Tercihleri Penceresi</title>
 <para
->Tercihler iletişim kutusuna, &dolphin;’in ana penceresindeki <menuchoice
+>Tercihler iletişim kutusuna, &ecco;’nun ana penceresindeki <menuchoice
 ><guimenu
 >Ayarlar</guimenu
 > <guimenuitem
->&dolphin; Uygulamasını Yapılandır…</guimenuitem
+>&ecco; Uygulamasını Yapılandır…</guimenuitem
 ></menuchoice
 >menü ögesinden erişilebilir. Ayarlar, pencerenin sol tarafındaki ilgili simgeye tıklanarak erişilebilen birden çok bölüme ayrılmıştır. </para>
 
@@ -1233,9 +1234,9 @@ context menu Icon Size? No different entries ?-->
 >Genel</title>
 
 <para
->Bu grup, &dolphin;’in genel davranışını denetleyen ayarları içerir. Grup daha üstte sekme çubuğunu kullanarak erişilebilen dört alt gruba ayrılmıştır. <screenshot>
+>Bu grup, &ecco;’nun genel davranışını denetleyen ayarları içerir. Grup daha üstte sekme çubuğunu kullanarak erişilebilen dört alt gruba ayrılmıştır. <screenshot>
 <screeninfo
->&dolphin; tercihleri penceresindeki Genel ayarların ekran görüntüsü</screeninfo>
+>&ecco; tercihleri penceresindeki Genel ayarların ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1246,7 +1247,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin; Tercihleri Penceresindeki Genel Ayarlar.</para
+>&ecco; Tercihleri Penceresindeki Genel Ayarlar.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1385,9 +1386,9 @@ context menu Icon Size? No different entries ?-->
 >Dosya veya klasörleri çöp kutusuna taşıma</guilabel
 > ve <guilabel
 >Dosyaları veya klasörleri silme</guilabel
-> için olan onay ayarları, &dolphin;, &konqueror;, &gwenview; ve öntanımlı &kde; dosya iletişim kutusunu kullanan tüm &kde; uygulamalarını etkilerken, <guilabel
->Birden çok sekmeli Dolphin pencerelerini kapatma</guilabel
->, &dolphin;’e özel bir ayardır.</para
+> için olan onay ayarları, &ecco;, &konqueror;, &gwenview; ve öntanımlı &kde; dosya iletişim kutusunu kullanan tüm &kde; uygulamalarını etkilerken, <guilabel
+>Birden çok sekmeli Ecco pencerelerini kapatma</guilabel
+>, &ecco;’ya özel bir ayardır.</para
 ></warning>
 </sect3>
 
@@ -1432,9 +1433,9 @@ context menu Icon Size? No different entries ?-->
 >Başlangıç</title>
 
 <para
->Bu grup, &dolphin;’in başlangıç görünümünü belirleyen ayarları içerir. <screenshot>
+>Bu grup, &ecco;’nun başlangıç görünümünü belirleyen ayarları içerir. <screenshot>
 <screeninfo
->&dolphin; tercihleri penceresindeki Başlangıç ayarlarının ekran görüntüsü</screeninfo>
+>&ecco; tercihleri penceresindeki Başlangıç ayarlarının ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1445,7 +1446,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin; Tercihleri Penceresindeki Başlangıç Ayarları.</para
+>&ecco; Tercihleri Penceresindeki Başlangıç Ayarları.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1464,19 +1465,19 @@ context menu Icon Size? No different entries ?-->
 <itemizedlist>
     <listitem>
         <para
->&GUI;’den veya komut satırından herhangi bir &URL; olmadan başlatıldıysa &dolphin; oturumu geri yükler</para>
+>&GUI;’den veya komut satırından herhangi bir &URL; olmadan başlatıldıysa &ecco; oturumu geri yükler</para>
     </listitem>
     <listitem>
         <para
->&dolphin; açıkken sistem yeniden başlatılırsa sistem geri geldiğinde olağan durumu geri yükler</para>
+>&ecco; açıkken sistem yeniden başlatılırsa sistem geri geldiğinde olağan durumu geri yükler</para>
     </listitem>
     <listitem>
         <para
->&URL;’ler ile başlatıldığında &dolphin;,oturumu geri yüklemek yerine o &URL;’leri gösteren pencereler açılır</para>
+>&URL;’ler ile başlatıldığında &ecco;,oturumu geri yüklemek yerine o &URL;’leri gösteren pencereler açılır</para>
     </listitem>
     <listitem>
         <para
->&dolphin; halihazırda çalışıyor ve yeni bir pencere açılmışsa o yeni pencere bir önceki açık olan &dolphin; örneğindeki &URL;’yi gösteren tek bir sekme ile açılır</para>
+>&ecco; halihazırda çalışıyor ve yeni bir pencere açılmışsa o yeni pencere bir önceki açık olan &ecco; örneğindeki &URL;’yi gösteren tek bir sekme ile açılır</para>
     </listitem>
 </itemizedlist>
 <para
@@ -1490,7 +1491,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >Bölünmüş görünüm kipinde başla</guilabel
 >, <link linkend="dolphin-view"
->&dolphin; görünümünün</link
+>&ecco; görünümünün</link
 > başlangıçta yeni pencereler için bölünüp bölünmeyeceğini denetler. </para
 ></listitem>
 
@@ -1516,7 +1517,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Yeni klasörleri sekmelerde aç</guilabel
->, &dolphin; dışarıdan çağrıldığında var olan örneğin yeni bir sekmesinde yeni bir klasör açmalıdır. Etkinleştirilmemişse yeni klasörler yeni &dolphin; örneklerinde açılacaktır. Öntanımlı olarak bu seçenek etkindir. </para
+>, &ecco; dışarıdan çağrıldığında var olan örneğin yeni bir sekmesinde yeni bir klasör açmalıdır. Etkinleştirilmemişse yeni klasörler yeni &ecco; örneklerinde açılacaktır. Öntanımlı olarak bu seçenek etkindir. </para
 ></listitem>
 
 <listitem
@@ -1546,9 +1547,9 @@ context menu Icon Size? No different entries ?-->
 >Görünüm Kipleri</title>
 
 <para
->Bu grup, &dolphin;’in görüntüleme kiplerinin davranışını denetleyen ayarları içerir. Üç görünüm kipine (Simgeler, Sıkışık ve Ayrıntılar) üstteki sekme çubuğundan erişilebilir. <screenshot>
+>Bu grup, &ecco;’nun görüntüleme kiplerinin davranışını denetleyen ayarları içerir. Üç görünüm kipine (Simgeler, Sıkışık ve Ayrıntılar) üstteki sekme çubuğundan erişilebilir. <screenshot>
 <screeninfo
->&dolphin; tercihleri penceresindeki Simge Görünümü ayarlarının ekran görüntüsü</screeninfo>
+>&ecco; tercihleri penceresindeki Simge Görünümü ayarlarının ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1559,7 +1560,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin; Tercihleri Penceresindeki Görünüm Kipi Ayarları.</para
+>&ecco; Tercihleri Penceresindeki Görünüm Kipi Ayarları.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1663,7 +1664,7 @@ context menu Icon Size? No different entries ?-->
 <para
 ><guilabel
 >Tarih biçemi</guilabel
-> seçeneği, &dolphin;’de tarihleri gösterme biçimi kipini yapılandırmak için kullanılabilir. <guilabel
+> seçeneği, &ecco;’da tarihleri gösterme biçimi kipini yapılandırmak için kullanılabilir. <guilabel
 >Göreceli</guilabel
 > (&eg;, <quote
 >Dün, 15:00</quote
@@ -1686,7 +1687,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Bu grup, klasör yapısında ve arşivlerde gezinmeyi denetleyen ayarları içerir. <screenshot>
 <screeninfo
->&dolphin; tercihleri penceresindeki Dolaşım ayarlarının ekran görüntüsü</screeninfo>
+>&ecco; tercihleri penceresindeki Dolaşım ayarlarının ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1697,7 +1698,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin; Tercihleri Penceresindeki Dolaşım Ayarları.</para
+>&ecco; Tercihleri Penceresindeki Dolaşım Ayarları.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1719,7 +1720,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Arşivleri klasör gibi aç</guilabel
-> etkinse arşivler, dış bir uygulama kullanmadan, &dolphin; içinde açılabilirler. </para
+> etkinse arşivler, dış bir uygulama kullanmadan, &ecco; içinde açılabilirler. </para
 ></listitem>
 
 <listitem
@@ -1740,13 +1741,13 @@ context menu Icon Size? No different entries ?-->
 >Hizmetler</title>
 
 <para
->Bu grup, &dolphin;’in &RMB; ile bir dosya veya klasöre tıklandığında görünen bağlam menüsünün <guisubmenu
+>Bu grup, &ecco;’nun &RMB; ile bir dosya veya klasöre tıklandığında görünen bağlam menüsünün <guisubmenu
 >Eylemler</guisubmenu
 > alt menüsünde gösterilebilen çeşitli hizmetler sunar. </para>
 
 <screenshot>
 <screeninfo
->&dolphin;’in tercihler iletişim kutusundaki Hizmetler Menüsü ayarlarının ekran görüntüsü</screeninfo>
+>&ecco;’nun tercihler iletişim kutusundaki Hizmetler Menüsü ayarlarının ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1757,7 +1758,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin; Tercihleri Penceresindeki Hizmetler Ayarları.</para
+>&ecco; Tercihleri Penceresindeki Hizmetler Ayarları.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1767,7 +1768,7 @@ context menu Icon Size? No different entries ?-->
 >Yeni Hizmetler İndir</guibutton
 > düğmesini kullanarak bağlam menüsü için ek hizmetler indirebilirsiniz. </para>
 <para
->&dolphin;’in <guilabel
+>&ecco;’nun <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1797,7 +1798,7 @@ context menu Icon Size? No different entries ?-->
 >Burada Çoğalt</guimenuitem
 > komutlarının bağlam menüsünde gösterilip gösterilmeyeceğini seçebilirsiniz. </para>
 <para
->Bu ayarların etkinleştirilebilmesi için &dolphin;’in yeniden başlatılması gerekir. </para>
+>Bu ayarların etkinleştirilebilmesi için &ecco;’nun yeniden başlatılması gerekir. </para>
 
 </sect2>
 
@@ -1808,7 +1809,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Bu grup, çöp kutusunun davranışlarını denetleyen ayarları içerir. <screenshot>
 <screeninfo
->&dolphin;’in tercihler iletişim kutusundaki Çöp Kutusu ayarlarının ekran görüntüsü</screeninfo>
+>&ecco;’nun tercihler iletişim kutusundaki Çöp Kutusu ayarlarının ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1819,7 +1820,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin;’in Tercihler iletişim kutusundaki Çöp Kutusu ayarları.</para
+>&ecco;’nun Tercihler iletişim kutusundaki Çöp Kutusu ayarları.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1847,9 +1848,9 @@ context menu Icon Size? No different entries ?-->
 >Kullanıcı Geri Bildirimi</title>
 
 <para
->Bu grup, &dolphin; kullanımı hakkında hangi istatistiklerin geliştiricilere iletileceğini denetleyen ayarları içerir. <screenshot>
+>Bu grup, &ecco; kullanımı hakkında hangi istatistiklerin geliştiricilere iletileceğini denetleyen ayarları içerir. <screenshot>
 <screeninfo
->&dolphin;’in tercihler iletişim kutusundaki Kullanıcı Geri Bildirimi ayarlarının ekran görüntüsü</screeninfo>
+>&ecco;’nun tercihler iletişim kutusundaki Kullanıcı Geri Bildirimi ayarlarının ekran görüntüsü</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1860,7 +1861,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->&dolphin; Tercihleri Penceresindeki Kullanıcı Geri Bildirimi Ayarları.</para
+>&ecco; Tercihleri Penceresindeki Kullanıcı Geri Bildirimi Ayarları.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1869,7 +1870,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->İsterseniz &dolphin; kullanımı hakkındaki geri bildirimlerinizi buradan iletebilirsiniz. Katılma düzeyinizi ayarlamak için sürgüleri kullanın. </para
+>İsterseniz &ecco; kullanımı hakkındaki geri bildirimlerinizi buradan iletebilirsiniz. Katılma düzeyinizi ayarlamak için sürgüleri kullanın. </para
 ></listitem>
 
 </itemizedlist>
@@ -1885,7 +1886,7 @@ context menu Icon Size? No different entries ?-->
 >Klasör Görünümü Gösterim Biçemi</title>
 
 <para
->Aşağıdaki ayarlar, bir klasörün içeriğinin &dolphin;’de nasıl görüntüleneceğini denetler ve öntanımlı olarak klasör bazında saklanır: </para>
+>Aşağıdaki ayarlar, bir klasörün içeriğinin &ecco;’da nasıl görüntüleneceğini denetler ve öntanımlı olarak klasör bazında saklanır: </para>
 <itemizedlist>
 
 <listitem
@@ -1905,7 +1906,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Önizlemeler &mdash; simgelerin yerine mi gösteriliyorlar (&dolphin;’in <link linkend="preferences-dialog-general-previews"
+>Önizlemeler &mdash; simgelerin yerine mi gösteriliyorlar (&ecco;’nun <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Önizlemeler</guilabel
 > sekmesindeki ayarlara göre</link
@@ -1985,7 +1986,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->&dolphin;’in ana penceresindeki Menü Çubuğu</title>
+>&ecco;’nun ana penceresindeki Menü Çubuğu</title>
 
 <sect2>
 <title
@@ -2015,7 +2016,7 @@ context menu Icon Size? No different entries ?-->
     <para
 >Kendi <guisubmenu
 >Yeni Oluştur…</guisubmenu
-> alt menü ögelerinizi oluşturmanız olanaklıdır. Başvuru olarak <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates"
+> alt menü ögelerinizi oluşturmanız olanaklıdır. Başvuru olarak <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates"
 >KIO kaynak deposu</ulink
 > dosyalarını kullanın ve sonuçta ortaya çıkan <filename role="extension"
 >.desktop</filename
@@ -2023,7 +2024,7 @@ context menu Icon Size? No different entries ?-->
 >.local/share/templates</filename
 > içine kopyalayın (adres, &konsole;’de <userinput
 >kf5-config kullanılarak belirlenebilir) --path templates</userinput
-> kullanılarak belirlenebilir), ardından &dolphin;’i yeniden başlatın. </para>
+> kullanılarak belirlenebilir), ardından &ecco;’yu yeniden başlatın. </para>
 </note>
 </listitem>
 </varlistentry>
@@ -2046,7 +2047,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Yeni bir &dolphin; penceresi açar.</action
+>Yeni bir &ecco; penceresi açar.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2202,7 +2203,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->Bu eylem, yeni bir &dolphin; penceresi içinde bir bağlantı hedefini vurgular. </para
+>Bu eylem, yeni bir &ecco; penceresi içinde bir bağlantı hedefini vurgular. </para
 ></listitem>
 </varlistentry>
 
@@ -2272,7 +2273,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->&dolphin; uygulamasından çıkar.</action
+>&ecco; uygulamasından çıkar.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2305,7 +2306,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->&dolphin; tarafından yapılan son işlemi geri alır.</action
+>&ecco; tarafından yapılan son işlemi geri alır.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3156,7 +3157,7 @@ context menu Icon Size? No different entries ?-->
 >Ayarlar ve Yardım Menüsü</title
 > 
 <para
->&dolphin;’deki <guimenu
+>&ecco;’daki <guimenu
 >Ayarlar</guimenu
 > ve <guimenu
 >Yardım</guimenu
@@ -3178,26 +3179,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->&dolphin;, &konqueror;’un yerini mi aldı?</para>
+>&ecco;, &konqueror;’un yerini mi aldı?</para>
 </question>
 <answer>
 <para
->&dolphin;’in &konqueror;’a rakip olması amaçlanmamıştır: &konqueror; &HTML;, sayfalar, metin belgeleri, klasörler ve çok daha fazlasını görüntüleyebilen evrensel bir görüntüleyici görevi görür. &dolphin; yalnızca bir dosya yöneticisi olmaya odaklanır. Bu yaklaşım, dosya yönetimi görevi için kullanıcı arayüzünün eniyilenmesine izin verir. </para>
+>&ecco;’nun &konqueror;’a rakip olması amaçlanmamıştır: &konqueror; &HTML;, sayfalar, metin belgeleri, klasörler ve çok daha fazlasını görüntüleyebilen evrensel bir görüntüleyici görevi görür. &ecco; yalnızca bir dosya yöneticisi olmaya odaklanır. Bu yaklaşım, dosya yönetimi görevi için kullanıcı arayüzünün eniyilenmesine izin verir. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->&dolphin; geliştirme sürecine nasıl dahil olabilirim?</para>
+>&ecco; geliştirme sürecine nasıl dahil olabilirim?</para>
 </question>
 <answer>
 <para
->&dolphin; ile ilgilenmenin en kolay yolu; <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
->geliştirici posta listesine abone olmak ve listeye bir posta atmaktır. Ne yapabileceğinizi ve ne kadar zamanınızın olduğunu da içerirseniz geliştiricilerimiz size uygun bir görev bulacaklardır. Belgelendirmeye katkıda bulunmak isterseniz, lütfen <ulink url="mailto:kde-doc-english@kde.org"
->&kde; Belgelendirme Ekibi</ulink
-> listesine e-posta gönderin. </para>
+>&ecco; ile ilgilenmenin en kolay yolu, GitHub’daki <ulink url="https://github.com/Sonic-DE/sonic-ecco">&ecco; deposuna</ulink> bir çekme isteği (<quote>pull request</quote>) göndermektir. Belgelendirmeye katkıda bulunmak isterseniz lütfen <ulink url="https://github.com/Sonic-DE/sonic-docs">SonicDE belgelendirme deposuna</ulink> bir çekme isteği gönderin. </para>
 </answer>
 </qandaentry>
 
@@ -3208,9 +3205,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Hata bildirimi için kullanılan resmi kanal. &kde; hata izleyicisidir. &kde; izleyicisi, <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
-> adresinde bulunabilir. </para>
+>Hata bildirimi için kullanılan resmi kanal, &ecco; sorun izleyicisidir. İzleyiciyi <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink> adresinde bulabilirsiniz. </para>
 </answer>
 </qandaentry>
 
@@ -3221,10 +3216,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Özellik istekleri için kullanılan resmi kanal. &kde; hata izleyicisidir. &kde; izleyicisi, <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
-> adresinde bulunabilir. </para>
-
+>Özellik istekleri için kullanılan resmi kanal, &ecco; sorun izleyicisidir. İzleyiciyi <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink> adresinde bulabilirsiniz. </para>
 </answer>
 
 </qandaentry>
@@ -3237,7 +3229,7 @@ context menu Icon Size? No different entries ?-->
 >Emeği Geçenler ve Lisans</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Program telif hakkı © 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

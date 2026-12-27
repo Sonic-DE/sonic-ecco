@@ -19,8 +19,8 @@ msgstr ""
 
 #: servicemenuinstaller.cpp:43
 #, kde-format
-msgid "Dolphin service menu installation failed"
-msgstr "डॉल्फिन सेवा मेनू संस्थापनं विफलम्"
+msgid "Ecco service menu installation failed"
+msgstr "एको सेवा मेनू संस्थापनं विफलम्"
 
 #: servicemenuinstaller.cpp:70
 #, kde-format

@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Dutch "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->Het handboek van &dolphin;</title>
+>Het handboek van &ecco;</title>
 
 <authorgroup>
 <author
@@ -113,14 +114,14 @@
 
 <abstract>
 <para
->&dolphin; is de standaard-bestandsbeheerder door &kde;, ontwikkeld met gebruiksvriendelijkheid als primair doel. </para>
+>&ecco; is de standaard-bestandsbeheerder door SonicDE, ontwikkeld met gebruiksvriendelijkheid als primair doel. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Bestandsbeheer</keyword>
 <keyword
@@ -136,13 +137,13 @@
 >Inleiding</title>
 
 <para
->&dolphin; is de standaard-bestandsbeheerder voor &plasma;, ontwikkeld met als doel de gebruiksvriendelijkheid te verbeteren op gebruikersniveau. De focus van &dolphin; ligt alleen op bestandsbeheer, terwijl &konqueror;, de standaard-bestandsbeheerder voor &kde; 3 die nog altijd te gebruiken is voor bestandsbeheer, een universele viewer voor veel bestandstypen is.  </para>
+>&ecco; is de standaard-bestandsbeheerder voor SonicDE, ontwikkeld met als doel de gebruiksvriendelijkheid te verbeteren op gebruikersniveau. De focus van &ecco; ligt alleen op bestandsbeheer, terwijl &konqueror;, de standaard-bestandsbeheerder voor &kde; 3 die nog altijd te gebruiken is voor bestandsbeheer, een universele viewer voor veel bestandstypen is.  </para>
 
 <para
 >Met deze ontwerpbenadering kunnen de ontwikkelaars zich concentreren op het optimaliseren van de gebruikersinterface voor de specifieke taak van bestandsbeheer. </para>
 
 <para
->Meld eventuele problemen of verzoeken voor nieuwe functionaliteit bij de auteur van &dolphin; via het dialoogvenster voor bugrapportage. Dit is toegankelijk ofwel via de knop <guibutton
+>Meld eventuele problemen of verzoeken voor nieuwe functionaliteit bij de auteur van &ecco; via het dialoogvenster voor bugrapportage. Dit is toegankelijk ofwel via de knop <guibutton
 >Besturen</guibutton
 >, rechts van de werkbalk in de standaard modus zonder menubalk; of via de menu-optie <menuchoice
 ><guimenu
@@ -156,29 +157,29 @@
 
 <chapter id="using-dolphin">
 <title
->&dolphin; gebruiken</title>
+>&ecco; gebruiken</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->De gebruikersinterface van &dolphin;</title>
+>De gebruikersinterface van &ecco;</title>
 
 <para
->In de onderstaande schermafdruk ziet u de standaard gebruikersinterface van &dolphin;:  </para>
+>In de onderstaande schermafdruk ziet u de standaard gebruikersinterface van &ecco;:  </para>
 
 <screenshot>
 <screeninfo
->Schermafdruk van de standaard-gebruikersinterface van &dolphin;</screeninfo>
+>Schermafdruk van de standaard-gebruikersinterface van &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->De standaard-gebruikersinterface van &dolphin;.</phrase>
+>De standaard-gebruikersinterface van &ecco;.</phrase>
 </textobject>
 <caption
 ><para
->De standaard-gebruikersinterface van &dolphin;.</para
+>De standaard-gebruikersinterface van &ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -205,7 +206,7 @@
 > uit het hoofdmenu. </para>
 <screenshot>
 <screeninfo
->Schermafdruk van de &dolphin;-werkbalk.</screeninfo>
+>Schermafdruk van de &ecco;-werkbalk.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -298,7 +299,7 @@
 
 <sect1 id="dolphin-view">
 <title
->De weergave van &dolphin;</title>
+>De weergave van &ecco;</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -328,16 +329,16 @@
 
 <listitem
 ><para
->Als de &LMB; wordt ingedrukt op een item, maar niet onmiddellijk wordt losgelaten, kan het item versleept worden en in een andere map in de huidige weergave worden losgelaten of in een ander &dolphin;-weergave (in een ander &dolphin;-venster of in hetzelfde venster als de weergave is gesplitst, zie onder) om het te verplaatsen of te kopiëren of om een symbolische koppeling te maken. Items kunnen zelfs losgelaten worden in een andere toepassing om deze te openen in deze toepassing. </para
+>Als de &LMB; wordt ingedrukt op een item, maar niet onmiddellijk wordt losgelaten, kan het item versleept worden en in een andere map in de huidige weergave worden losgelaten of in een ander &ecco;-weergave (in een ander &ecco;-venster of in hetzelfde venster als de weergave is gesplitst, zie onder) om het te verplaatsen of te kopiëren of om een symbolische koppeling te maken. Items kunnen zelfs losgelaten worden in een andere toepassing om deze te openen in deze toepassing. </para
 ></listitem>
 
 </itemizedlist>
 <para
->&dolphin; herinnert zich de geschiedenis van bezochte mappen. Om achterwaarts of voorwaarts in de geschiedenis te navigeren kunnen de bijbehorende knoppen in de werkbalk worden gebruikt: </para>
+>&ecco; herinnert zich de geschiedenis van bezochte mappen. Om achterwaarts of voorwaarts in de geschiedenis te navigeren kunnen de bijbehorende knoppen in de werkbalk worden gebruikt: </para>
 
 <screenshot>
 <screeninfo
->Schermafdruk van de &dolphin;-werkbalk.</screeninfo>
+>Schermafdruk van de &ecco;-werkbalk.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -363,14 +364,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->Het uiterlijk van de &dolphin;-weergave.</title>
+>Het uiterlijk van de &ecco;-weergave.</title>
 
 <para
 >De werkbalk bevat knoppen waarmee u het uiterlijk van de weergave kunt wijzigen: </para>
 
 <screenshot>
 <screeninfo
->Schermafdruk van de &dolphin;-werkbalk.</screeninfo>
+>Schermafdruk van de &ecco;-werkbalk.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -402,7 +403,7 @@
 >Weergavemodi</title>
 
 <para
->Met de eerste drie knoppen in bovenstaande schermafdruk wisselt u tussen de weergavemodi van &dolphin;. <itemizedlist>
+>Met de eerste drie knoppen in bovenstaande schermafdruk wisselt u tussen de weergavemodi van &ecco;. <itemizedlist>
 
 <listitem
 ><para
@@ -497,7 +498,7 @@
 <title
 >Informatie in de weergave</title>
 <para
->In alle weergavemodi toont &dolphin; minstens een pictogram en een naam voor elk item. Met <guisubmenu
+>In alle weergavemodi toont &ecco; minstens een pictogram en een naam voor elk item. Met <guisubmenu
 >Extra informatie</guisubmenu
 > in het menu <guimenu
 >Beeld</guimenu
@@ -717,7 +718,7 @@ has all features from dolphin ?-->
 >Locatiebalk</title>
 
 <para
->De locatiebalk, boven de &dolphin;-weergave, toont het pad naar de huidige map. De locatiebalk heeft twee modi. </para>
+>De locatiebalk, boven de &ecco;-weergave, toont het pad naar de huidige map. De locatiebalk heeft twee modi. </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -782,13 +783,13 @@ has all features from dolphin ?-->
 >Kioslaves gebruiken</title>
 
 <para
->Als de locatiebalk leeg is in bewerkbare modus, verschijnt er een afrolvak voor de balk met een lijst van alle beschikbare kioslaves op uw systeem. Kioslaves zijn in &kde; ingebouwde programma's, die ondersteuning bieden voor veel verschillende protocollen aan &dolphin; en andere toepassingen in &kde;.</para
+>Als de locatiebalk leeg is in bewerkbare modus, verschijnt er een afrolvak voor de balk met een lijst van alle beschikbare kioslaves op uw systeem. Kioslaves zijn in &kde; ingebouwde programma's, die ondersteuning bieden voor veel verschillende protocollen aan &ecco; en andere toepassingen in &kde;.</para
 > 
 
 <para
 >Met de kioslave <quote
 >fish</quote
-> bijvoorbeeld kan &dolphin; gebruikt worden om bestanden en mappen op een host op afstand, die toegankelijk is via <acronym
+> bijvoorbeeld kan &ecco; gebruikt worden om bestanden en mappen op een host op afstand, die toegankelijk is via <acronym
 >SSH</acronym
 >, te beheren. Om die te doen typt u <userinput
 >fish://gebruikersnaam@remotehost</userinput
@@ -870,13 +871,13 @@ has all features from dolphin ?-->
 >Panelen</title>
 
 <para
->U kunt een aantal panelen in het werkgebied van &dolphin; plaatsen. U kunt die activeren via de menu-optie <menuchoice
+>U kunt een aantal panelen in het werkgebied van &ecco; plaatsen. U kunt die activeren via de menu-optie <menuchoice
 ><guimenu
 >Beeld</guimenu
 ><guisubmenu
 >Panelen tonen</guisubmenu
 ></menuchoice
->. Door de panelen te ontgrendelen, kunnen deze binnen &dolphin; worden verplaatst door op de paneeltitel te klikken en deze te verslepen, zelfs tot buiten het venster.  </para>
+>. Door de panelen te ontgrendelen, kunnen deze binnen &ecco; worden verplaatst door op de paneeltitel te klikken en deze te verslepen, zelfs tot buiten het venster.  </para>
 
 <sect2 id="places-panel">
 <title
@@ -897,7 +898,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Item toevoegen...</guimenuitem
 ></menuchoice
-> kiezen. De eerste procedure maakt een systeembrede bladwijzer, de tweede procedure kan worden gebruikt om het huidige pad van de locatiebalk of elke gewenste map of apparaat toe te voegen. Er opent zich een dialoogvenster waar label, locatie en pictogram kunnen worden bewerkt en het gebruik van dit item kan worden beperkt tot &dolphin;. </para>
+> kiezen. De eerste procedure maakt een systeembrede bladwijzer, de tweede procedure kan worden gebruikt om het huidige pad van de locatiebalk of elke gewenste map of apparaat toe te voegen. Er opent zich een dialoogvenster waar label, locatie en pictogram kunnen worden bewerkt en het gebruik van dit item kan worden beperkt tot &ecco;. </para>
 
 <para
 >Een &RMB;-klik opent het contextmenu om items te bewerken, toe te voegen, te verbergen of te verwijderen en wijzigt de grootte van het pictogram naar een een voorgedefinieerde waarde of vergrendeld of ontgrendeld de panelen. </para>
@@ -923,7 +924,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Het <guilabel
 >Mappen</guilabel
->-paneel toont een boomstructuur van het bestandssysteem. Het toont alleen mappen. Door met de &LMB; op een map te klikken wordt de inhoud van die map in de &dolphin;-weergave getoond. </para>
+>-paneel toont een boomstructuur van het bestandssysteem. Het toont alleen mappen. Door met de &LMB; op een map te klikken wordt de inhoud van die map in de &ecco;-weergave getoond. </para>
 <para
 >Gebruik <guilabel
 >Tot persoonlijke map beperken</guilabel
@@ -937,7 +938,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Dit paneel bevat een terminal. De terminal zal openen in de map die in de &dolphin;-weergave wordt getoond. Wijziging van de map in de weergave van &dolphin; zal ook de werkmap van de bijbehorende terminal wijzigen. Wijzigen van de map in de terminal zal ook de werkmap in de &dolphin; weergave veranderen. De terminal werkt alleen met lokale media. </para>
+>Dit paneel bevat een terminal. De terminal zal openen in de map die in de &ecco;-weergave wordt getoond. Wijziging van de map in de weergave van &ecco; zal ook de werkmap van de bijbehorende terminal wijzigen. Wijzigen van de map in de terminal zal ook de werkmap in de &ecco; weergave veranderen. De terminal werkt alleen met lokale media. </para>
 
 </sect2>
 
@@ -948,7 +949,7 @@ context menu Icon Size? No different entries ?-->
 >Tijdbesparende tips</title>
 
 <para
->Hier volgen een aantal tijdbesparende tips bij het gebruik van &dolphin;. </para>
+>Hier volgen een aantal tijdbesparende tips bij het gebruik van &ecco;. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -966,7 +967,7 @@ context menu Icon Size? No different entries ?-->
 <note>
     <para
 >De zichtbaarheid van het overeenkomstig menu-item kan omgeschakeld worden via de <link linkend="preferences-dialog-context-menu"
->instellingen van het contextmenu van &dolphin;</link
+>instellingen van het contextmenu van &ecco;</link
 >. </para>
 </note>
 
@@ -977,7 +978,7 @@ context menu Icon Size? No different entries ?-->
 >Bestanden filteren</title>
 
 <para
->&dolphin; kan bestanden filteren, &ie; alleen die items in de weergave tonend waarvan de naam een bepaalde tekst bevat. Als u bijvoorbeeld alleen de <acronym
+>&ecco; kan bestanden filteren, &ie; alleen die items in de weergave tonend waarvan de naam een bepaalde tekst bevat. Als u bijvoorbeeld alleen de <acronym
 >MP3</acronym
 >-bestanden in een map wil zien, kunt u filteren op <quote
 >.mp3</quote
@@ -1006,7 +1007,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Bestanden zoeken en in bestanden zoeken</title>
 <para
->U kunt in &dolphin; naar bestanden zoeken en naar inhoud in bestanden. Als u op <keycombo action="simul"
+>U kunt in &ecco; naar bestanden zoeken en naar inhoud in bestanden. Als u op <keycombo action="simul"
 >&Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1038,7 +1039,7 @@ context menu Icon Size? No different entries ?-->
 >Bestandsnamen</guilabel
 > of in <guilabel
 >Bestandsinhoud</guilabel
-> wordt gezocht. &dolphin; zoekt rechtstreeks in de mappen, dus er is geen index nodig.</para>
+> wordt gezocht. &ecco; zoekt rechtstreeks in de mappen, dus er is geen index nodig.</para>
 
 <para
 >Gebruik het pictogram Opslaan om een zoekopdracht op te slaan in de sectie <guilabel
@@ -1062,7 +1063,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Een snelle manier om opslagmedia te koppelen is door op het apparaat te klikken in het <guilabel
 >Plaatsen</guilabel
->-paneel. Hiermee wordt het apparaat gekoppeld en geopend in &dolphin;. </para>
+>-paneel. Hiermee wordt het apparaat gekoppeld en geopend in &ecco;. </para>
 
 </sect2>
 
@@ -1071,7 +1072,7 @@ context menu Icon Size? No different entries ?-->
 >Acties ongedaan maken</title>
 
 <para
->In &dolphin; kunt u wijzigingen die u aan bestanden hebt aangebracht ongedaan maken. Als u bijvoorbeeld een bestand naar de prullenbak hebt gestuurd, kan &dolphin; dit ongedaan maken en het terugzetten op de oorspronkelijke locatie. Om een actie ongedaan te maken drukt u op <keycombo action="simul"
+>In &ecco; kunt u wijzigingen die u aan bestanden hebt aangebracht ongedaan maken. Als u bijvoorbeeld een bestand naar de prullenbak hebt gestuurd, kan &ecco; dit ongedaan maken en het terugzetten op de oorspronkelijke locatie. Om een actie ongedaan te maken drukt u op <keycombo action="simul"
 >&Ctrl;<keycap
 >Z</keycap
 ></keycombo
@@ -1091,7 +1092,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Een groep bestanden hernoemen</title>
 <para
->&dolphin; kan een aantal bestanden tegelijk hernoemen. Elk bestand krijgt een bestandsnaam en een getal, &eg;, Image1.jpg, Image2.jpg, Image3.jpg. Dit kan handig zijn, &eg;, voor foto's genomen met een digitale camera. </para>
+>&ecco; kan een aantal bestanden tegelijk hernoemen. Elk bestand krijgt een bestandsnaam en een getal, &eg;, Image1.jpg, Image2.jpg, Image3.jpg. Dit kan handig zijn, &eg;, voor foto's genomen met een digitale camera. </para>
 <!--double click-->
 <para
 >Om een groep bestanden te hernoemen selecteert u eerst de te hernoemen bestanden. U kunt dit doen door op de &LMB; te drukken en deze vast te houden terwijl u een rechthoek rond de te hernoemen bestanden trekt, of door, met de &Ctrl;-toets ingedrukt, te klikken op elk te hernoemen bestand (zie voor meer informatie over het selecteren van een item: <link linkend="selection"
@@ -1141,27 +1142,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->&dolphin; aanpassen</title>
+>&ecco; aanpassen</title>
 
 <para
->&dolphin; kent twee verschillende soorten instellingen: <itemizedlist>
+>&ecco; kent twee verschillende soorten instellingen: <itemizedlist>
 
 <listitem
 ><para
->Instellingen met betrekking tot het algemene gedrag van &dolphin;. Deze kunnen worden aangepast via het <link linkend="preferences-dialog"
+>Instellingen met betrekking tot het algemene gedrag van &ecco;. Deze kunnen worden aangepast via het <link linkend="preferences-dialog"
 >Voorkeuren-dialoogvenster</link
 >. </para
 ></listitem>
 
 <listitem
 ><para
->Instellingen waarmee bepaald wordt hoe de inhoud van een map getoond wordt in &dolphin;. Deze instellingen worden <link linkend="view-properties"
+>Instellingen waarmee bepaald wordt hoe de inhoud van een map getoond wordt in &ecco;. Deze instellingen worden <link linkend="view-properties"
 >Weergavestijl</link
 > genoemd en kunnen worden gewijzigd via werkbalkknoppen via het menu <guimenu
 >Beeld</guimenu
 > en met <link linkend="view-properties-dialog"
 >De dialoog Weergavestijl</link
->. In de standaard configuratie gebruiken de mappen dezelfde weergavestijl, maar &dolphin; kan ook geconfigureerd worden om de weergavestijl van elke map te herinneren in de sectie <link linkend="preferences-dialog-general-behavior"
+>. In de standaard configuratie gebruiken de mappen dezelfde weergavestijl, maar &ecco; kan ook geconfigureerd worden om de weergavestijl van elke map te herinneren in de sectie <link linkend="preferences-dialog-general-behavior"
 ><quote
 >Algemeen</quote
 > van de instellingen</link
@@ -1174,15 +1175,15 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->Het &dolphin;-voorkeuren dialoogvenster</title>
+>Het &ecco;-voorkeuren dialoogvenster</title>
 <para
 >U opent het voorkeuren-dialoogvenster via het menu <menuchoice
 ><guimenu
 >Instellingen</guimenu
 > <guimenuitem
->&dolphin; instellen...</guimenuitem
+>&ecco; instellen...</guimenuitem
 ></menuchoice
-> in het hoofdvenster van &dolphin;. De instellingen zijn verdeeld in verschillende groepen die u kunt openen door te klikken op het overeenkomstige pictogram links van het dialoogvenster. </para>
+> in het hoofdvenster van &ecco;. De instellingen zijn verdeeld in verschillende groepen die u kunt openen door te klikken op het overeenkomstige pictogram links van het dialoogvenster. </para>
 
 <para
 >Alle instellingen behalve uit de pagina <guilabel
@@ -1198,9 +1199,9 @@ context menu Icon Size? No different entries ?-->
 >Algemeen</title>
 
 <para
->Deze groep bevat instellingen die betrekking hebben op het algemene gedrag van &dolphin;. De groep is onderverdeeld in vier subgroepen die u kunt bereiken via de tabbladen bovenin. <screenshot>
+>Deze groep bevat instellingen die betrekking hebben op het algemene gedrag van &ecco;. De groep is onderverdeeld in vier subgroepen die u kunt bereiken via de tabbladen bovenin. <screenshot>
 <screeninfo
->Schermafdruk van de Algemene instellingen in het venster &dolphin;-voorkeuren.</screeninfo>
+>Schermafdruk van de Algemene instellingen in het venster &ecco;-voorkeuren.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1211,7 +1212,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Algemene instellingen in het venster &dolphin;-voorkeuren.</para
+>Algemene instellingen in het venster &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1350,9 +1351,9 @@ context menu Icon Size? No different entries ?-->
 >Bestanden of mappen naar de prullenbak verplaatsen</guilabel
 > en <guilabel
 >Bestanden of mappen verwijderen</guilabel
-> hebben invloed op bewerkingen in &dolphin;, &konqueror;, &gwenview; en alle &kde; toepassingen die de standaard bestandsdialoog van &kde; gebruiken, terwijl <guilabel
->Dolphin met meerdere tabbladen sluiten</guilabel
-> een instelling specifiek voor &dolphin; is.</para
+> hebben invloed op bewerkingen in &ecco;, &konqueror;, &gwenview; en alle &kde; toepassingen die de standaard bestandsdialoog van &kde; gebruiken, terwijl <guilabel
+>Ecco met meerdere tabbladen sluiten</guilabel
+> een instelling specifiek voor &ecco; is.</para
 ></warning>
 </sect3>
 
@@ -1397,9 +1398,9 @@ context menu Icon Size? No different entries ?-->
 >Opstarten</title>
 
 <para
->Deze groep bevat instellingen die betrekking hebben op het uiterlijk van &dolphin; bij het opstarten. <screenshot>
+>Deze groep bevat instellingen die betrekking hebben op het uiterlijk van &ecco; bij het opstarten. <screenshot>
 <screeninfo
->Schermafdruk van de opstartinstellingen in het dialoogvenster &dolphin;-voorkeuren</screeninfo>
+>Schermafdruk van de opstartinstellingen in het dialoogvenster &ecco;-voorkeuren</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1410,7 +1411,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Opstartinstellingen in het dialoogvenster &dolphin;-voorkeuren.</para
+>Opstartinstellingen in het dialoogvenster &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1429,19 +1430,19 @@ context menu Icon Size? No different entries ?-->
 <itemizedlist>
     <listitem>
         <para
->Indien gestart vanuit de &GUI; of CLI zonder een &URL;'s, za; &dolphin; de sessie herstellen</para>
+>Indien gestart vanuit de &GUI; of CLI zonder een &URL;'s, za; &ecco; de sessie herstellen</para>
     </listitem>
     <listitem>
         <para
->Bij systeemherstart met &dolphin; open, wordt de sessie normaal hersteld nadat het systeem terug is gekomen</para>
+>Bij systeemherstart met &ecco; open, wordt de sessie normaal hersteld nadat het systeem terug is gekomen</para>
     </listitem>
     <listitem>
         <para
->Wanneer gestart met &URL;'s, zal het venster van &dolphin; worden geopend met die &URL;'s in plaats van de sessie te herstellen</para>
+>Wanneer gestart met &URL;'s, zal het venster van &ecco; worden geopend met die &URL;'s in plaats van de sessie te herstellen</para>
     </listitem>
     <listitem>
         <para
->Wanneer &dolphin; al actief is en een nieuw venster wordt geopend, zal dat nieuwe venster een enkel tabblad tonen met dezelfde &URL; als zichtbaar was in het eerder geopende exemplaar van &dolphin;</para>
+>Wanneer &ecco; al actief is en een nieuw venster wordt geopend, zal dat nieuwe venster een enkel tabblad tonen met dezelfde &URL; als zichtbaar was in het eerder geopende exemplaar van &ecco;</para>
     </listitem>
 </itemizedlist>
 <para
@@ -1455,7 +1456,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >In modus gesplitste weergave beginnen</guilabel
 > bepaalt of de <link linkend="dolphin-view"
->&dolphin;-weergave</link
+>&ecco;-weergave</link
 > bij het opstarten van nieuwe vensters wel of niet gesplitst is. </para
 ></listitem>
 
@@ -1481,7 +1482,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Nieuwe mappen in tabbladen openen</guilabel
-> bestuurt of &dolphin; een nieuwe map in een nieuw tabblad van het huidige exemplaar zou moeten openen wanneer het extern wordt aangeroepen. Indien niet ingeschakeld zullen de nieuwe mappen geopend worden in nieuwe exemplaren van &dolphin;. Standaard is deze optie ingeschakeld. </para
+> bestuurt of &ecco; een nieuwe map in een nieuw tabblad van het huidige exemplaar zou moeten openen wanneer het extern wordt aangeroepen. Indien niet ingeschakeld zullen de nieuwe mappen geopend worden in nieuwe exemplaren van &ecco;. Standaard is deze optie ingeschakeld. </para
 ></listitem>
 
 <listitem
@@ -1511,9 +1512,9 @@ context menu Icon Size? No different entries ?-->
 >Weergavemodi</title>
 
 <para
->Deze groep bevat instellingen waarmee u het gedrag van de weergavemodi van &dolphin; aanpast. De drie weergavemodi zijn toegankelijk via de tabs Pictogrammen, Compact en Details bovenin het venster Weergavemodi. <screenshot>
+>Deze groep bevat instellingen waarmee u het gedrag van de weergavemodi van &ecco; aanpast. De drie weergavemodi zijn toegankelijk via de tabs Pictogrammen, Compact en Details bovenin het venster Weergavemodi. <screenshot>
 <screeninfo
->Schermafdruk van de Pictogrammenweergave-instellingen in het venster &dolphin;-voorkeuren.</screeninfo>
+>Schermafdruk van de Pictogrammenweergave-instellingen in het venster &ecco;-voorkeuren.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1524,7 +1525,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Weergavemodi-instellingen in het venster &dolphin;-voorkeuren.</para
+>Weergavemodi-instellingen in het venster &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1628,7 +1629,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >De optie <guilabel
 >Datumstijl</guilabel
-> kan gebruikt worden om de modus van het tonen van datums in &dolphin; te configureren. Het is mogelijk te kiezen tussen <guilabel
+> kan gebruikt worden om de modus van het tonen van datums in &ecco; te configureren. Het is mogelijk te kiezen tussen <guilabel
 >Relatief</guilabel
 > (&eg;, <quote
 >Gisteren, 15:00</quote
@@ -1646,12 +1647,12 @@ context menu Icon Size? No different entries ?-->
 
 <sect2 id="preferences-dialog-navigation">
 <title
->&dolphin;-navigatie</title>
+>&ecco;-navigatie</title>
 
 <para
 >Deze groep bevat instellingen die bepalen hoe navigeren in de mapstructuur en in archieven werkt. <screenshot>
 <screeninfo
->Schermafdruk van de navigatie-instellingen in het venster &dolphin;-voorkeuren.</screeninfo>
+>Schermafdruk van de navigatie-instellingen in het venster &ecco;-voorkeuren.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1662,7 +1663,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Navigatie-instellingen in het venster &dolphin;-voorkeuren.</para
+>Navigatie-instellingen in het venster &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1684,7 +1685,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 >Wanneer <guilabel
 >Open Archief als map</guilabel
-> aangevinkt is, zullen archieven geopend worden in &dolphin;, en niet in een externe toepassing. </para
+> aangevinkt is, zullen archieven geopend worden in &ecco;, en niet in een externe toepassing. </para
 ></listitem>
 
 <listitem
@@ -1707,11 +1708,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Deze groep biedt een keuze aan diensten die getoond kunnen worden in het submenu <guisubmenu
 >Acties</guisubmenu
-> van het &dolphin;-contextmenu dat verschijnt wanneer u op een bestand of map klikt met de &RMB;. </para>
+> van het &ecco;-contextmenu dat verschijnt wanneer u op een bestand of map klikt met de &RMB;. </para>
 
 <screenshot>
 <screeninfo
->Schermafdruk van de Services-menu-instellingen in de dialoog &dolphin;-voorkeuren.</screeninfo>
+>Schermafdruk van de Services-menu-instellingen in de dialoog &ecco;-voorkeuren.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1722,7 +1723,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Services-instellingen in het venster &dolphin;-voorkeuren.</para
+>Services-instellingen in het venster &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1732,7 +1733,7 @@ context menu Icon Size? No different entries ?-->
 >Nieuwe services downloaden</guibutton
 > te gebruiken kunt u extra services voor het contextmenu ophalen. </para>
 <para
->Als u de plug-ins van &dolphin; voor <guilabel
+>Als u de plug-ins van &ecco; voor <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1762,7 +1763,7 @@ context menu Icon Size? No different entries ?-->
 >Hier dupliceren</guimenuitem
 > getoond worden in het het contextmenu. </para>
 <para
->&dolphin; moet opnieuw gestart worden om de wijzigingen voor enige van deze instellingen te activeren. </para>
+>&ecco; moet opnieuw gestart worden om de wijzigingen voor enige van deze instellingen te activeren. </para>
 
 </sect2>
 
@@ -1773,7 +1774,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Deze groep bevat instellingen waarmee u het gedrag van de prullenbak aanpast. <screenshot>
 <screeninfo
->Schermafdruk van de prullenbak-instellingen in het venster &dolphin;-voorkeuren.</screeninfo>
+>Schermafdruk van de prullenbak-instellingen in het venster &ecco;-voorkeuren.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1784,7 +1785,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Prullenbak-instellingen in het venster &dolphin;-voorkeuren.</para
+>Prullenbak-instellingen in het venster &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1812,9 +1813,9 @@ context menu Icon Size? No different entries ?-->
 >Terugkoppeling van gebruiker</title>
 
 <para
->Deze groep bevat instellingen die bepalen welke informatie u bijdraagt aan het gebruik van &dolphin; aan zijn ontwikkelaars. <screenshot>
+>Deze groep bevat instellingen die bepalen welke informatie u bijdraagt aan het gebruik van &ecco; aan zijn ontwikkelaars. <screenshot>
 <screeninfo
->Schermafdruk van de instellingen voor terugkoppeling van gebruik in de dialoog &dolphin;-voorkeuren.</screeninfo>
+>Schermafdruk van de instellingen voor terugkoppeling van gebruik in de dialoog &ecco;-voorkeuren.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1825,7 +1826,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Instellingen voor terugkoppeling van gebruik in de dialoog &dolphin;-voorkeuren.</para
+>Instellingen voor terugkoppeling van gebruik in de dialoog &ecco;-voorkeuren.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1834,7 +1835,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->U kunt enige terugkoppeling bijdragen, als u dat wilt, over &dolphin;. Gebruik schuifregelaars om uw niveau van deelnemen te configureren. </para
+>U kunt enige terugkoppeling bijdragen, als u dat wilt, over &ecco;. Gebruik schuifregelaars om uw niveau van deelnemen te configureren. </para
 ></listitem>
 
 </itemizedlist>
@@ -1850,7 +1851,7 @@ context menu Icon Size? No different entries ?-->
 >Weergavestijl van map</title>
 
 <para
->De volgende instellingen besturen hoe de inhoud van een map wordt getoond in de weergave van &dolphin; en als standaard per map worden opgeslagen: </para>
+>De volgende instellingen besturen hoe de inhoud van een map wordt getoond in de weergave van &ecco; en als standaard per map worden opgeslagen: </para>
 <itemizedlist>
 
 <listitem
@@ -1873,7 +1874,7 @@ context menu Icon Size? No different entries ?-->
 >Voorbeelden &ndash; worden ze getoond in plaats van pictogrammen (gebaseerd op de instellingen gemaakt in het tabblad <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Voorbeelden</guilabel
-> van de Algemene instellingen van &dolphin;</link
+> van de Algemene instellingen van &ecco;</link
 >) of niet? </para
 ></listitem>
 
@@ -1950,7 +1951,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->De menubalk in het hoofdvenster van &dolphin;</title>
+>De menubalk in het hoofdvenster van &ecco;</title>
 
 <sect2>
 <title
@@ -1980,7 +1981,7 @@ context menu Icon Size? No different entries ?-->
     <para
 >Het is mogelijk om uw eigen submenu-items <guisubmenu
 >Nieuw aanmaken...</guisubmenu
-> aan te maken. U kunt bestanden uit <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates"
+> aan te maken. U kunt bestanden uit <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates"
 >KIO opslagruimte met broncode</ulink
 > als referentie te gebruiken an het resultaatbestand <filename role="extension"
 >.desktop</filename
@@ -1988,7 +1989,7 @@ context menu Icon Size? No different entries ?-->
 >.local/share/templates</filename
 > in uw persoonlijke map (het adres kan verkregen worden met de opdracht <userinput
 >kf5-config --path templates</userinput
-> in een &konsole;), herstart daarna &dolphin;. </para>
+> in een &konsole;), herstart daarna &ecco;. </para>
 </note>
 </listitem>
 </varlistentry>
@@ -2011,7 +2012,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Opent een nieuw &dolphin;-venster.</action
+>Opent een nieuw &ecco;-venster.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2167,7 +2168,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->Deze actie accentueert een koppelingsdoel in een nieuw dolphin-venster. </para
+>Deze actie accentueert een koppelingsdoel in een nieuw Ecco-venster. </para
 ></listitem>
 </varlistentry>
 
@@ -2237,7 +2238,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Sluit &dolphin; af.</action
+>Sluit &ecco; af.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2270,7 +2271,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Maakt de laatste handeling uitgevoerd door &dolphin; ongedaan.</action
+>Maakt de laatste handeling uitgevoerd door &ecco; ongedaan.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3121,7 +3122,7 @@ context menu Icon Size? No different entries ?-->
 >De menu's Instellingen en Help</title
 > 
 <para
->&dolphin; heeft de gezamenlijke &kde; <guimenu
+>&ecco; heeft de gezamenlijke &kde; <guimenu
 >Instellingen</guimenu
 > en <guimenu
 >Help</guimenu
@@ -3143,26 +3144,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->Is &konqueror; vervangen door &dolphin;?</para>
+>Is &konqueror; vervangen door &ecco;?</para>
 </question>
 <answer>
 <para
->&dolphin; is niet bedoeld als concurrent van &konqueror;: &konqueror; fungeert als algemene viewer waarin &HTML;-pagina's, tekstdocumenten, mappen en nog veel meer getoond kunnen worden, terwijl &dolphin; alleen dient als bestandsbeheerder. Door deze benadering kan de gebruikersinterface geoptimaliseerd worden voor de taak van bestandsbeheer. </para>
+>&ecco; is niet bedoeld als concurrent van &konqueror;: &konqueror; fungeert als algemene viewer waarin &HTML;-pagina's, tekstdocumenten, mappen en nog veel meer getoond kunnen worden, terwijl &ecco; alleen dient als bestandsbeheerder. Door deze benadering kan de gebruikersinterface geoptimaliseerd worden voor de taak van bestandsbeheer. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Hoe kan ik meedoen aan de ontwikkeling van &dolphin;?</para>
+>Hoe kan ik meedoen aan de ontwikkeling van &ecco;?</para>
 </question>
 <answer>
 <para
->De makkelijkste manier om betrokken te raken bij &dolphin; is door zich in te schrijven op de e-maillijst van de ontwikkelaars <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> en een e-mailbericht naar die lijst te sturen. Geef hierin aan wat u kunt doen, hoeveel tijd u kunt besteden &etc;, de ontwikkelaars laten u weten wat u in het project kunt doen. Als u een bijdrage wilt leveren aan de documentatie stuur dan een e-mailbericht aan de lijst van het <ulink url="mailto:kde-doc-english@kde.org"
->&kde;-documentatieteam</ulink
->. </para>
+>De makkelijkste manier om betrokken te raken bij &ecco; is een pull-request te sturen naar de <ulink url="https://github.com/Sonic-DE/sonic-ecco">opslagruimte van &ecco;</ulink> op GitHub. Als u een bijdrage wilt leveren aan de documentatie, stuur dan een pull-request naar de <ulink url="https://github.com/Sonic-DE/sonic-docs">opslagruimte van de SonicDE-documentatie</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3173,9 +3170,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Het officiële kanaal voor het rapporteren van fouten is via het &kde; bugvolgsysteem. U vindt het &kde; bugvolgsysteem op <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
+>Het officiële kanaal voor het rapporteren van fouten is de issue-tracker van &ecco;. U vindt deze op <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3186,10 +3181,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Het officiële kanaal voor het verzoek om nieuwe functionaliteit is via het &kde; bugvolgsysteem. U vindt het &kde; bugvolgsysteem op <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
-
+>Het officiële kanaal voor het verzoek om nieuwe functionaliteit is de issue-tracker van &ecco;. U vindt deze op <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 
 </qandaentry>
@@ -3202,7 +3194,7 @@ context menu Icon Size? No different entries ?-->
 >Dankbetuigingen en licentie</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Programma copyright 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

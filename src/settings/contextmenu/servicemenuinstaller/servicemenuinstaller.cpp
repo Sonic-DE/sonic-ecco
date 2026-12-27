@@ -42,7 +42,7 @@ enum PackageOperation { Install, Uninstall };
 Q_NORETURN static void fail(const QString &str)
 {
     sonicCritical() << str;
-    const QStringList args = {"--detailederror", i18n("Dolphin service menu installation failed"), str};
+    const QStringList args = {"--detailederror", i18n("Ecco service menu installation failed"), str};
     QProcess::startDetached("kdialog", args);
 
     exit(1);

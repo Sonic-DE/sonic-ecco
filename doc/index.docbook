@@ -2,12 +2,13 @@
 <!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % English "INCLUDE"><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
-<title>The &dolphin; Handbook</title>
+<title>The &ecco; Handbook</title>
 
 <authorgroup>
 <author>
@@ -86,13 +87,13 @@
 
 <abstract>
 <para>
-&dolphin; is the default file manager by &kde;, designed with usability as a primary focus.
+&ecco; is the default file manager by SonicDE, designed with usability as a primary focus.
 </para>
 </abstract>
 
 <keywordset>
 <keyword>KDE</keyword>
-<keyword>Dolphin</keyword>
+<keyword>Ecco</keyword>
 <keyword>Filemanager</keyword>
 <keyword>file</keyword>
 <keyword>management</keyword>
@@ -104,8 +105,8 @@
 <title>Introduction</title>
 
 <para>
-&dolphin; is &plasma;'s default file manager. It aims to improve usability at the
-user interface level. &dolphin; focuses only on being a file manager whereas
+&ecco; is SonicDE's default file manager. It aims to improve usability at the
+user interface level. &ecco; focuses only on being a file manager whereas
 &konqueror;, which was &kde;'s default file manager in &kde; 3 and can still be
 used for file management, is a universal viewer for many file types.
 </para>
@@ -116,7 +117,7 @@ interface for the specific task of file management.
 </para>
 
 <para>
-Please report any problems or feature requests to the &dolphin; author via the
+Please report any problems or feature requests to the &ecco; author via the
 bug report dialog. This is accessible from
 <menuchoice><guibutton>Open Menu</guibutton><guisubmenu>Help</guisubmenu>
 <guimenuitem>Report Bug...</guimenuitem></menuchoice>
@@ -130,25 +131,25 @@ if the menubar is shown.
 </chapter>
 
 <chapter id="using-dolphin">
-<title>Using &dolphin;</title>
+<title>Using &ecco;</title>
 
 <sect1 id="dolphin-user-interface">
-<title>&dolphin; User Interface</title>
+<title>&ecco; User Interface</title>
 
 <para>
-The screenshot below shows &dolphin;'s default user interface:
+The screenshot below shows &ecco;'s default user interface:
 </para>
 
 <screenshot>
-<screeninfo>Screenshot of &dolphin;'s default user interface</screeninfo>
+<screeninfo>Screenshot of &ecco;'s default user interface</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
-<phrase>&dolphin;'s default user interface.</phrase>
+<phrase>&ecco;'s default user interface.</phrase>
 </textobject>
-<caption><para>&dolphin;'s default user interface.</para></caption>
+<caption><para>&ecco;'s default user interface.</para></caption>
 </mediaobject>
 </screenshot>
 
@@ -171,7 +172,7 @@ or via <menuchoice><guimenu>Settings</guimenu>
 from the menubar.
 </para>
 <screenshot>
-<screeninfo>Screenshot of &dolphin;'s toolbar</screeninfo>
+<screeninfo>Screenshot of &ecco;'s toolbar</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -245,7 +246,7 @@ by default, for more information see <link linkend="panels"><guilabel>Panels</gu
 </sect1>
 
 <sect1 id="dolphin-view">
-<title>The &dolphin; View</title>
+<title>The &ecco; View</title>
 
 <sect2 id="dolphin-view-using">
 <title>Using the View</title>
@@ -273,19 +274,19 @@ or the current folder, respectively.
 <listitem><para>
 If the &LMB; is pressed on an item, but not immediately released, the item can
 be dragged and dropped in another folder in the current view or in another
-&dolphin; view (in another &dolphin; window or in the same window if the
+&ecco; view (in another &ecco; window or in the same window if the
 view is split, see below) to move or copy it or to create a symbolic link.
 Items can even be dropped in another application to open them in that application.
 </para></listitem>
 
 </itemizedlist>
 <para>
-&dolphin; remembers the history of visited folders. To navigate backward or
+&ecco; remembers the history of visited folders. To navigate backward or
 forward in the history, the corresponding buttons in the toolbar can be used:
 </para>
 
 <screenshot>
-<screeninfo>Screenshot of &dolphin;'s toolbar</screeninfo>
+<screeninfo>Screenshot of &ecco;'s toolbar</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -308,7 +309,7 @@ thus keeping the current tab with its content.
 </sect2>
 
 <sect2 id="dolphin-view-appearance">
-<title>&dolphin; View Appearance</title>
+<title>&ecco; View Appearance</title>
 
 <para>
 The <guibutton>View Settings</guibutton> button in the toolbar controls the
@@ -322,7 +323,7 @@ and <guimenuitem>Adjust View Display Style...</guimenuitem> items:
 </para>
 
 <screenshot>
-<screeninfo>Screenshot of &dolphin;'s View Settings menu</screeninfo>
+<screeninfo>Screenshot of &ecco;'s View Settings menu</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-settings.png" format="PNG"/>
@@ -351,7 +352,7 @@ tab of the <guilabel>View</guilabel> settings</link>.
 <title>View Modes</title>
 
 <para>
-&dolphin; has three view modes, which can be selected with the
+&ecco; has three view modes, which can be selected with the
 <guibutton>View Settings</guibutton> button or in
 <menuchoice><guimenu>View</guimenu><guisubmenu>Change View Mode</guisubmenu></menuchoice>.
 <!-- begin copy to konqueror filemanager.docbook -->
@@ -407,7 +408,7 @@ can be selected in <menuchoice><guimenu>View</guimenu><guisubmenu>Group By</guis
 <sect3 id="dolphin-view-information">
 <title>Information in the View</title>
 <para>
-In all view modes &dolphin; shows at least an icon and a name for each item.
+In all view modes &ecco; shows at least an icon and a name for each item.
 Using <guisubmenu>Show Additional Information</guisubmenu> in the <guimenu>View</guimenu>
 menu or the context menu of the header in <guilabel>Details</guilabel> mode, you can select
 more information for each item to be shown:
@@ -582,7 +583,7 @@ has all features from dolphin ?-->
 The location bar displays the path to the current folder. By default it is part
 of the toolbar. If you remove the <guilabel>Location Bar</guilabel> item from the
 toolbar in the <guilabel>Configure Toolbars</guilabel> dialog, it is shown above
-&dolphin;'s view instead. If the view is split, each view has its own location bar.
+&ecco;'s view instead. If the view is split, each view has its own location bar.
 The location bar has two modes.
 </para>
 
@@ -640,9 +641,9 @@ crumb mode, click the check mark at the right of the location bar with the &LMB;
 <para>If the location bar is empty in editable mode, a drop down box appears in
 front of the bar listing all available KIO workers on your system. KIO workers are
 programs built into &kde; which add support for many different protocols to
-&dolphin; and other &kde; applications.</para>
+&ecco; and other &kde; applications.</para>
 
-<para>For example with the <quote>fish</quote> KIO worker &dolphin; can be
+<para>For example with the <quote>fish</quote> KIO worker &ecco; can be
 used to manage files and folders on a remote host that is accessible
 via <acronym>SSH</acronym>. To do this you would type <userinput>fish://username@remotehost</userinput>
 into the location bar. Similar remote file management can be done on
@@ -717,7 +718,7 @@ the root folder of the file system instead of the path starting with the current
 <title>Panels</title>
 
 <para>
-&dolphin; allows a number of panels to be placed next to the view. These can
+&ecco; allows a number of panels to be placed next to the view. These can
 be enabled in <menuchoice><guimenu>View</guimenu><guisubmenu>Show Panels</guisubmenu></menuchoice>.
 By unlocking the panels and clicking and dragging a panel title, the panel can be moved 
 to a different position, even outside the window.
@@ -742,7 +743,7 @@ the &RMB; and choose <menuchoice><guimenuitem>Add Entry...</guimenuitem></menuch
 from the context menu. The first procedure creates a system wide bookmark, the second
 procedure can be used to add the current path of the location bar or any desired folder or device.
 A dialog opens where label, location and icon can be edited and the usage of this entry 
-can be restricted to &dolphin;. 
+can be restricted to &ecco;. 
 </para>
 
 <para>A &RMB; click opens the context menu to edit, add, hide or remove entries
@@ -772,7 +773,7 @@ tags, and comments to it.
 <para>
 The <guilabel>Folders</guilabel> panel shows a tree view structure of the file
 system. It only shows folders. Clicking a folder with the &LMB; opens this folder
-in the &dolphin; view.
+in the &ecco; view.
 </para>
 <para>Use <guimenuitem>Limit to Home Directory</guimenuitem> in the context menu
 of the panel to hide all folders from the tree view except your <guilabel>Home</guilabel>
@@ -785,9 +786,9 @@ while you are inside it.
 
 <para>
 This panel contains a terminal. The terminal will open at the folder currently
-shown in the &dolphin; view. Changing the folder in the active &dolphin;
+shown in the &ecco; view. Changing the folder in the active &ecco;
 view will update the working folder of the terminal. Changing the directory in
-the terminal will update the working folder in the &dolphin; view.  The
+the terminal will update the working folder in the &ecco; view.  The
 terminal only works with local media.
 </para>
 
@@ -799,7 +800,7 @@ terminal only works with local media.
 <title>Quick Tips</title>
 
 <para>
-The following are a number of tips to save time when using &dolphin;.
+The following are a number of tips to save time when using &ecco;.
 </para>
 
 <sect2 id="quick-bookmarking">
@@ -814,7 +815,7 @@ current folder, &RMB; click in the work space and click
 <note>
     <para>
         The corresponding menu item visibility can be toggled via the
-        <link linkend="preferences-dialog-context-menu">&dolphin; context menu settings</link>.
+        <link linkend="preferences-dialog-context-menu">&ecco; context menu settings</link>.
     </para>
 </note>
 
@@ -824,7 +825,7 @@ current folder, &RMB; click in the work space and click
 <title>Filtering Files</title>
 
 <para>
-&dolphin; is capable of filtering files, &ie; showing only those items in the
+&ecco; is capable of filtering files, &ie; showing only those items in the
 view whose name contains a given text. For example, if you wish to show
 only the <acronym>MP3</acronym> files within a folder, you could filter for <quote>.mp3</quote>.
 This would then filter out all files whose name does not contain <quote>.mp3</quote>.
@@ -852,14 +853,14 @@ active when you open another folder.
 <sect2 id="finding-searching-in-file">
 <title>Finding Files and Searching in Files</title>
 <para>
-&dolphin; is capable of searching for files and for content in files. If <keycombo action="simul">
+&ecco; is capable of searching for files and for content in files. If <keycombo action="simul">
 &Ctrl;<keycap>F</keycap></keycombo> is pressed, <menuchoice> <guimenu>Edit</guimenu>
 <guimenuitem>Search...</guimenuitem> </menuchoice> is used, or the <guibutton>Search</guibutton>
 button in the toolbar is clicked, the search bar will open already set up to search for
 files within the current folder and any sub-folders.
 Start to type into the input box and the search starts immediately.
 <screenshot>
-<screeninfo>Screenshot of &dolphin;'s search bar</screeninfo>
+<screeninfo>Screenshot of &ecco;'s search bar</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="search-bar.png" format="PNG"/>
@@ -881,7 +882,7 @@ any number of characters: <userinput>report.*2026</userinput> finds files whose 
 <para><guilabel>Here</guilabel> limits the search to the current folder and its sub-folders, and
 <guilabel>Everywhere</guilabel> searches all folders from the root up. The <guilabel>Filter</guilabel>
 button chooses whether to search <guilabel>File names</guilabel> or <guilabel>File contents</guilabel>.
-&dolphin; searches the folders themselves, so no index is needed.</para>
+&ecco; searches the folders themselves, so no index is needed.</para>
 
 <para>Use the Save icon at the right end of the input box to save a search to the
 <guilabel>Places</guilabel> panel to quickly access it again in the future.
@@ -898,7 +899,7 @@ If it isn't installed yet, the menu offers to install it.
 
 <para>
 A quick way to mount Storage Media is to click on the device in the
-<guilabel>Places</guilabel> panel. This will mount and open the device in &dolphin;.
+<guilabel>Places</guilabel> panel. This will mount and open the device in &ecco;.
 </para>
 
 </sect2>
@@ -907,8 +908,8 @@ A quick way to mount Storage Media is to click on the device in the
 <title>Undo Actions</title>
 
 <para>
-&dolphin; is capable of undoing changes you have made to files. For example if
-you moved a file to the Trash, &dolphin; can undo this and move it back to its
+&ecco; is capable of undoing changes you have made to files. For example if
+you moved a file to the Trash, &ecco; can undo this and move it back to its
 original location. To undo an action, press <keycombo action="simul">&Ctrl;<keycap>Z</keycap></keycombo>
 or select <menuchoice> <guimenu>Edit</guimenu> <guimenuitem>Undo: (action name)</guimenuitem> </menuchoice>
 in the menu, &eg; <guimenuitem>Undo: Rename</guimenuitem>.
@@ -919,7 +920,7 @@ in the menu, &eg; <guimenuitem>Undo: Rename</guimenuitem>.
 <sect2 id="batch-rename">
 <title>Renaming A Batch Of Files</title>
 <para>
-&dolphin; is capable of renaming a number of files at the same time. Each file
+&ecco; is capable of renaming a number of files at the same time. Each file
 will have the file name specified, including a number, &eg;, Image1.jpg,
 Image2.jpg, Image3.jpg. This can be useful, &eg;, for pictures taken with a digital camera.
 </para>
@@ -968,25 +969,25 @@ via the Tools menu: <menuchoice> <guimenu>Tools</guimenu> <guimenuitem>Compare F
 </chapter>
 
 <chapter id="configuring-dolphin">
-<title>Configuring &dolphin;</title>
+<title>Configuring &ecco;</title>
 
 <para>
-&dolphin; distinguishes two different kinds of settings:
+&ecco; distinguishes two different kinds of settings:
 
 <itemizedlist>
 
 <listitem><para>
-Settings which affect the general behavior of &dolphin;. These can be configured
+Settings which affect the general behavior of &ecco;. These can be configured
 using the <link linkend="preferences-dialog">Preferences Dialog</link>.
 </para></listitem>
 
 <listitem><para>
-Settings which determine how the contents of a folder are displayed in &dolphin;.
+Settings which determine how the contents of a folder are displayed in &ecco;.
 These settings are called <link linkend="view-properties">View Display Styles</link>
 and can be controlled with toolbar buttons, via the <guimenu>View</guimenu> menu,
 and with the <link linkend="view-properties-dialog">View Display Style dialog</link>.
 In the default configuration, all folders use the same display style,
-but &dolphin; can also be configured to remember each folder's display style separately
+but &ecco; can also be configured to remember each folder's display style separately
 in the <link linkend="preferences-dialog-view-general"><guilabel>General</guilabel>
 tab of the <guilabel>View</guilabel> settings</link>.
 </para></listitem>
@@ -996,12 +997,12 @@ tab of the <guilabel>View</guilabel> settings</link>.
 </para>
 
 <sect1 id="preferences-dialog">
-<title>The &dolphin; Preferences Dialog</title>
+<title>The &ecco; Preferences Dialog</title>
 <para>
 The Preferences Dialog is opened via
 <menuchoice><guibutton>Open Menu</guibutton><guisubmenu>Configure</guisubmenu>
-<guimenuitem>Configure &dolphin;...</guimenuitem></menuchoice>, or via
-<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure &dolphin;...</guimenuitem></menuchoice>
+<guimenuitem>Configure &ecco;...</guimenuitem></menuchoice>, or via
+<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure &ecco;...</guimenuitem></menuchoice>
 if the menubar is shown. The settings are divided into several groups which can
 be accessed by clicking the corresponding icon on the left of the dialog. The
 search field above the icons can be used to find a setting quickly.
@@ -1016,11 +1017,11 @@ are shared with &konqueror; in filemanager mode.
 
 <para>
 This group contains settings which control the general behavior and appearance of
-&dolphin;'s window. The group is divided further into five subgroups which can be
+&ecco;'s window. The group is divided further into five subgroups which can be
 accessed using the tab bar at the top.
 
 <screenshot>
-<screeninfo>Screenshot of the Interface settings in &dolphin;'s preferences dialog</screeninfo>
+<screeninfo>Screenshot of the Interface settings in &ecco;'s preferences dialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-interface-folders-and-tabs.png" format="PNG"/>
@@ -1028,7 +1029,7 @@ accessed using the tab bar at the top.
 <textobject>
 <phrase>Interface Settings.</phrase>
 </textobject>
-<caption><para>Interface Settings in &dolphin;'s Preferences Dialog.</para></caption>
+<caption><para>Interface Settings in &ecco;'s Preferences Dialog.</para></caption>
 </mediaobject>
 </screenshot>
 
@@ -1041,23 +1042,23 @@ accessed using the tab bar at the top.
 
 <listitem><para>
 The <guilabel>Show on startup</guilabel> option allows choosing what is shown when
-&dolphin; is started.
+&ecco; is started.
 </para>
 <para>
 If the <guilabel>Folders, tabs, and window state from last time</guilabel> item is selected then
 </para>
 <itemizedlist>
 <listitem>
-<para>When launched from the &GUI; or CLI without any &URL;s, &dolphin; restores session</para>
+<para>When launched from the &GUI; or CLI without any &URL;s, &ecco; restores session</para>
 </listitem>
 <listitem>
-<para>When rebooting with &dolphin; open, it restores session normally after the system comes back</para>
+<para>When rebooting with &ecco; open, it restores session normally after the system comes back</para>
 </listitem>
 <listitem>
-<para>When launched with &URL;s, &dolphin; window is opened showing those &URL;s instead of restoring session</para>
+<para>When launched with &URL;s, &ecco; window is opened showing those &URL;s instead of restoring session</para>
 </listitem>
 <listitem>
-<para>When &dolphin; is already running and a new window is opened, that new window shows a single tab with the same &URL; as was visible in the previously-open &dolphin; instance</para>
+<para>When &ecco; is already running and a new window is opened, that new window shows a single tab with the same &URL; as was visible in the previously-open &ecco; instance</para>
 </listitem>
 </itemizedlist>
 <para>
@@ -1070,10 +1071,10 @@ or <guibutton>Use Default Location</guibutton> button.
 </para></listitem>
 
 <listitem><para>
-<guilabel>Keep a single Dolphin window, opening new folders in tabs</guilabel> controls
-whether &dolphin; should open a new folder in a new tab of the current instance when
+<guilabel>Keep a single Ecco window, opening new folders in tabs</guilabel> controls
+whether &ecco; should open a new folder in a new tab of the current instance when
 called externally. If not enabled, the new folders will be opened in new instances of
-&dolphin;. By default this option is disabled.
+&ecco;. By default this option is disabled.
 </para></listitem>
 
 <listitem><para>
@@ -1113,7 +1114,7 @@ or <guilabel>Close the right pane</guilabel>.
 
 <listitem><para>
 <guilabel>Open new windows in split view mode</guilabel> controls if the
-<link linkend="split-view">&dolphin; view</link> is split in new windows or not.
+<link linkend="split-view">&ecco; view</link> is split in new windows or not.
 </para></listitem>
 
 </itemizedlist>
@@ -1147,9 +1148,9 @@ emptying the trash, or closing windows with multiple tabs.
 It is also possible to choose the default action <guilabel>When opening an executable file</guilabel>. There are three options, namely <guilabel>Always ask</guilabel>, <guilabel>Open in application</guilabel>, and <guilabel>Run script</guilabel>.
 </para>
 <warning><para>The settings in the <guilabel>Ask for confirmation in KDE applications when</guilabel>
-section affect file operations in &dolphin;, &konqueror;, &gwenview; and all &kde;
+section affect file operations in &ecco;, &konqueror;, &gwenview; and all &kde;
 applications using the default &kde; file dialog, whereas the settings in the
-<guilabel>Ask for confirmation in Dolphin when</guilabel> section are &dolphin;
+<guilabel>Ask for confirmation in Ecco when</guilabel> section are &ecco;
 specific settings.</para></warning>
 </sect3>
 
@@ -1204,13 +1205,13 @@ one of the places in the <guilabel>Places</guilabel> panel.
 <title>View</title>
 
 <para>
-This group contains settings which control the behavior of &dolphin;'s view.
+This group contains settings which control the behavior of &ecco;'s view.
 The group is divided further into five subgroups which can be accessed using the
 tab bar at the top. The <guilabel>Icons</guilabel>, <guilabel>Compact</guilabel>
 and <guilabel>Details</guilabel> tabs contain the settings of the three view modes.
 
 <screenshot>
-<screeninfo>Screenshot of the View settings in &dolphin;'s preferences dialog</screeninfo>
+<screeninfo>Screenshot of the View settings in &ecco;'s preferences dialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-view-general.png" format="PNG"/>
@@ -1218,7 +1219,7 @@ and <guilabel>Details</guilabel> tabs contain the settings of the three view mod
 <textobject>
 <phrase>View Settings.</phrase>
 </textobject>
-<caption><para>View Settings in &dolphin;'s Preferences Dialog.</para></caption>
+<caption><para>View Settings in &ecco;'s Preferences Dialog.</para></caption>
 </mediaobject>
 </screenshot>
 
@@ -1245,7 +1246,7 @@ is enabled, folders which mostly contain images or videos are shown in the
 </para></listitem>
 
 <listitem><para>
-Compressed files (archives) will be opened inside &dolphin;, and not in an external
+Compressed files (archives) will be opened inside &ecco;, and not in an external
 application, if <guilabel>Browse compressed files as folders</guilabel> is enabled.
 </para></listitem>
 
@@ -1328,7 +1329,7 @@ It is also possible to disable displaying folder size by choosing <guilabel>Show
 </para></listitem>
 
 <listitem><para>
-The <guilabel>Date style</guilabel> option can be used to configure the mode to display dates in &dolphin;. It is possible to choose between <guilabel>Relative</guilabel> (&eg;, <quote>Yesterday, 3:00pm</quote>) or <guilabel>Absolute</guilabel> (&eg;, <quote>2020-12-23 15:00</quote>).
+The <guilabel>Date style</guilabel> option can be used to configure the mode to display dates in &ecco;. It is possible to choose between <guilabel>Relative</guilabel> (&eg;, <quote>Yesterday, 3:00pm</quote>) or <guilabel>Absolute</guilabel> (&eg;, <quote>2020-12-23 15:00</quote>).
 </para></listitem>
 
 <listitem><para>
@@ -1433,13 +1434,13 @@ are displayed in a tree view, where the sub items can be expanded by &LMB; click
 <title>Context Menu</title>
 
 <para>
-This group offers a selection of services and built-in &dolphin; actions that can
-be shown in &dolphin;'s context menu which appears when clicking a file or folder
+This group offers a selection of services and built-in &ecco; actions that can
+be shown in &ecco;'s context menu which appears when clicking a file or folder
 with the &RMB;. Use the search field at the top to find an entry in the list.
 </para>
 
 <screenshot>
-<screeninfo>Screenshot of the Context Menu settings in &dolphin;'s preferences dialog</screeninfo>
+<screeninfo>Screenshot of the Context Menu settings in &ecco;'s preferences dialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1447,7 +1448,7 @@ with the &RMB;. Use the search field at the top to find an entry in the list.
 <textobject>
 <phrase>Context Menu Settings.</phrase>
 </textobject>
-<caption><para>Context Menu Settings in &dolphin;'s Preferences Dialog.</para></caption>
+<caption><para>Context Menu Settings in &ecco;'s Preferences Dialog.</para></caption>
 </mediaobject>
 </screenshot>
 
@@ -1456,7 +1457,7 @@ Using the <guibutton>Download Services...</guibutton> button you can fetch addit
 services for the context menu.
 </para>
 <para>
-If you have installed &dolphin;'s plugins for <guilabel>Bazaar</guilabel>,
+If you have installed &ecco;'s plugins for <guilabel>Bazaar</guilabel>,
 <guilabel>Mercurial</guilabel>, <guilabel>Git</guilabel> or
 <guilabel>Subversion</guilabel> from the dolphin-plugins package, these services are shown in the list.
 If these plugins are enabled and you enter a folder which is under version control,
@@ -1475,7 +1476,7 @@ In the list you can also choose if the <guimenuitem>Delete</guimenuitem>,
 and <guimenuitem>Move to Other View</guimenuitem> commands are shown in the context menu.
 </para>
 <para>
-&dolphin; has to be restarted to activate the changes for some of these settings.
+&ecco; has to be restarted to activate the changes for some of these settings.
 </para>
 
 </sect2>
@@ -1487,7 +1488,7 @@ and <guimenuitem>Move to Other View</guimenuitem> commands are shown in the cont
 This group contains settings which control the behavior of the trash.
 
 <screenshot>
-<screeninfo>Screenshot of the Trash settings in &dolphin;'s preferences dialog</screeninfo>
+<screeninfo>Screenshot of the Trash settings in &ecco;'s preferences dialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1495,7 +1496,7 @@ This group contains settings which control the behavior of the trash.
 <textobject>
 <phrase>Trash Settings.</phrase>
 </textobject>
-<caption><para>Trash Settings in &dolphin;'s Preferences Dialog.</para></caption>
+<caption><para>Trash Settings in &ecco;'s Preferences Dialog.</para></caption>
 </mediaobject>
 </screenshot>
 
@@ -1521,10 +1522,10 @@ largest files can be deleted automatically.
 <title>User Feedback</title>
 
 <para>
-This group contains settings which control your contributing information on the &dolphin; usage to its developers.
+This group contains settings which control your contributing information on the &ecco; usage to its developers.
 
 <screenshot>
-<screeninfo>Screenshot of the User Feedback settings in &dolphin;'s preferences dialog</screeninfo>
+<screeninfo>Screenshot of the User Feedback settings in &ecco;'s preferences dialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1532,14 +1533,14 @@ This group contains settings which control your contributing information on the 
 <textobject>
 <phrase>User Feedback Settings.</phrase>
 </textobject>
-<caption><para>User Feedback Settings in &dolphin;'s Preferences Dialog.</para></caption>
+<caption><para>User Feedback Settings in &ecco;'s Preferences Dialog.</para></caption>
 </mediaobject>
 </screenshot>
 
 <itemizedlist>
 
 <listitem><para>
-You can contribute some feedback on &dolphin; if you wish. Use sliders to configure your level of participation.
+You can contribute some feedback on &ecco; if you wish. Use sliders to configure your level of participation.
 </para></listitem>
 
 </itemizedlist>
@@ -1555,7 +1556,7 @@ You can contribute some feedback on &dolphin; if you wish. Use sliders to config
 
 <para>
 The following settings control how the contents of a folder are displayed in the
-&dolphin; view. By default they are shared by all folders, but they can also be
+&ecco; view. By default they are shared by all folders, but they can also be
 stored on a per-folder basis if this is enabled in the
 <link linkend="preferences-dialog-view-general"><guilabel>General</guilabel>
 tab of the <guilabel>View</guilabel> settings</link>:
@@ -1580,7 +1581,7 @@ Are hidden files shown last or not?
 <listitem><para>
 Previews &ndash; are they shown instead of icons (based on the settings made in
 <link linkend="preferences-dialog-interface-previews"><guilabel>Previews</guilabel>
-tab of &dolphin;'s Interface settings</link>) or not?
+tab of &ecco;'s Interface settings</link>) or not?
 </para></listitem>
 
 <listitem><para>
@@ -1654,7 +1655,7 @@ at the right end of the <link linkend="toolbar">toolbar</link>, or opened with
 <keycap>F10</keycap>).</para>
 
 <sect1 id="commands-menubar">
-<title>The Menubar in &dolphin;'s Main Window</title>
+<title>The Menubar in &ecco;'s Main Window</title>
 
 <sect2>
 <title>The File Menu</title>
@@ -1672,7 +1673,7 @@ folder.</action></para>
 <ulink url="help:/konqueror/making.html">Create New</ulink>.</para>
 <note>
     <para>
-        It is possible to create your own <guisubmenu>Create New</guisubmenu> submenu items. Use files from <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates">KIO source repository</ulink> as a reference and put the resulting <filename role="extension">.desktop</filename> file into the <filename role="directory">.local/share/templates</filename> folder in your home directory, then restart &dolphin;.
+        It is possible to create your own <guisubmenu>Create New</guisubmenu> submenu items. Use files from <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates">KIO source repository</ulink> as a reference and put the resulting <filename role="extension">.desktop</filename> file into the <filename role="directory">.local/share/templates</filename> folder in your home directory, then restart &ecco;.
     </para>
 </note>
 </listitem>
@@ -1686,7 +1687,7 @@ folder.</action></para>
 <guimenu>File</guimenu>
 <guimenuitem>New Window</guimenuitem>
 </menuchoice></term>
-<listitem><para><action>Opens a new &dolphin; window.</action></para></listitem>
+<listitem><para><action>Opens a new &ecco; window.</action></para></listitem>
 </varlistentry>
 
 <varlistentry>
@@ -1808,7 +1809,7 @@ item(s).</action></para></listitem>
 <guimenu>File</guimenu>
 <guimenuitem>Quit</guimenuitem>
 </menuchoice></term>
-<listitem><para><action>Exits &dolphin;.</action></para></listitem>
+<listitem><para><action>Exits &ecco;.</action></para></listitem>
 </varlistentry>
 </variablelist>
 
@@ -1828,7 +1829,7 @@ item(s).</action></para></listitem>
 <guimenu>Edit</guimenu>
 <guimenuitem>Undo</guimenuitem>
 </menuchoice></term>
-<listitem><para><action>Undoes the last action performed by &dolphin;.</action></para></listitem>
+<listitem><para><action>Undoes the last action performed by &ecco;.</action></para></listitem>
 </varlistentry>
 
 <varlistentry>
@@ -2397,7 +2398,7 @@ connection manually.</action></para></listitem>
 <sect2>
 <title>The Settings and Help Menu</title> 
 <para>
-&dolphin; has the common &kde; <guimenu>Settings</guimenu> and <guimenu>Help</guimenu>
+&ecco; has the common &kde; <guimenu>Settings</guimenu> and <guimenu>Help</guimenu>
 menu items, for more information read the sections about the <ulink url="help:/fundamentals/menus.html#menus-settings"
 >Settings Menu</ulink> and <ulink url="help:/fundamentals/menus.html#menus-help">Help Menu</ulink>
 of the &kde; Fundamentals.
@@ -2413,13 +2414,13 @@ of the &kde; Fundamentals.
 <qandaset id="misclist">
 <qandaentry>
 <question>
-<para>Has &dolphin; replaced &konqueror;?</para>
+<para>Has &ecco; replaced &konqueror;?</para>
 </question>
 <answer>
 <para>
-&dolphin; is not intended to be a competitor to &konqueror;: &konqueror; acts as
+&ecco; is not intended to be a competitor to &konqueror;: &konqueror; acts as
 a universal viewer being able to show &HTML; pages, text documents, folders and a
-lot more, whereas &dolphin; focuses on being only a file manager. This approach
+lot more, whereas &ecco; focuses on being only a file manager. This approach
 allows the optimization of the user interface for the task of file management.
 </para>
 </answer>
@@ -2427,16 +2428,15 @@ allows the optimization of the user interface for the task of file management.
 
 <qandaentry>
 <question>
-<para>How can I get involved with the development of &dolphin;?</para>
+<para>How can I get involved with the development of &ecco;?</para>
 </question>
 <answer>
 <para>
-The easiest way to get involved with &dolphin; is to subscribe to the developer 
-mailing list <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel">kfm-devel</ulink>
-and drop an email to the developer mailing list. Email what you can do, how much time
-you can devote &etc;, the developers will let you know what you can do in the
-project. If you wish to contribute to the documentation please email the
-<ulink url="mailto:kde-doc-english@kde.org">&kde; Documentation Team</ulink> list.
+The easiest way to get involved with &ecco; is to send a pull request to the
+<ulink url="https://github.com/Sonic-DE/sonic-ecco">&ecco; repository</ulink>
+on GitHub. If you wish to contribute to the documentation please send a pull request
+to the <ulink url="https://github.com/Sonic-DE/sonic-docs">SonicDE documentation
+repository</ulink>.
 </para>
 </answer>
 </qandaentry>
@@ -2447,9 +2447,9 @@ project. If you wish to contribute to the documentation please email the
 </question>
 <answer>
 <para>
-The official channel for submitting bug reports is via the &kde; bug tracking
-system. The &kde; bug tracker can be found at
-<ulink url="https://bugs.kde.org">https://bugs.kde.org</ulink>.
+The official channel for submitting bug reports is the &ecco; issue tracker.
+It can be found at
+<ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.
 </para>
 </answer>
 </qandaentry>
@@ -2460,9 +2460,9 @@ system. The &kde; bug tracker can be found at
 </question>
 <answer>
 <para>
-The official channel for submitting feature requests is via the &kde; bug
-tracking system. The &kde; bug tracker can be found at
-<ulink url="https://bugs.kde.org">https://bugs.kde.org</ulink>.
+The official channel for submitting feature requests is the &ecco; issue tracker.
+It can be found at
+<ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>.
 </para>
 
 </answer>
@@ -2476,7 +2476,7 @@ tracking system. The &kde; bug tracker can be found at
 <title>Credits and License</title>
 
 <para>
-&dolphin;
+&ecco;
 </para>
 <para>
 Program copyright 2006&ndash;2014 Peter Penz <email>peter.penz@gmx.at</email>, 

@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Slovenian "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->&dolphin; priročnik</title>
+>&ecco; priročnik</title>
 
 <authorgroup>
 <author
@@ -127,14 +128,14 @@
 
 <abstract>
 <para
->&dolphin; je privzeti upravljalnik datotek v &kde;, ki je bil zasnovan tako, da je v ospredju predvsem uporabnost. </para>
+>&ecco; je privzeti upravljalnik datotek v SonicDE, ki je bil zasnovan tako, da je v ospredju predvsem uporabnost. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Upravitelj datotek</keyword>
 <keyword
@@ -150,13 +151,13 @@
 >Uvod</title>
 
 <para
->&dolphin; je privzeti upravitelj datotek &plasma;. Cilj je izboljšati uporabnost na ravni uporabniškega vmesnika. &dolphin; se osredotoča le na upravitelja datotek, medtem ko je &konqueror;, ki je bil v &kde; 3 privzeti upravitelj datotek v in ga je še vedno mogoče uporabljati za upravljanje datotek, univerzalni pregledovalnik za številne vrste datotek. </para>
+>&ecco; je privzeti upravitelj datotek SonicDE. Cilj je izboljšati uporabnost na ravni uporabniškega vmesnika. &ecco; se osredotoča le na upravitelja datotek, medtem ko je &konqueror;, ki je bil v &kde; 3 privzeti upravitelj datotek v in ga je še vedno mogoče uporabljati za upravljanje datotek, univerzalni pregledovalnik za številne vrste datotek. </para>
 
 <para
 >Ta pristop k zasnovi omogoča razvijalcem, da se osredotočijo na optimizacijo uporabniškega vmesnika za posebno nalogo upravljanja datotek. </para>
 
 <para
->Prosimo, da o morebitnih težavah ali zahtevah po funkcijah obvestite &dolphin; avtorja prek pogovornega okna za poročilo o napakah. To je dostopno z gumbom <guibutton
+>Prosimo, da o morebitnih težavah ali zahtevah po funkcijah obvestite &ecco; avtorja prek pogovornega okna za poročilo o napakah. To je dostopno z gumbom <guibutton
 >Nadzor</guibutton
 > na desni strani orodne vrstice v privzetem načinu brez menijske vrstice; ali iz menija <menuchoice
 ><guimenu
@@ -170,29 +171,29 @@
 
 <chapter id="using-dolphin">
 <title
->Uporaba &dolphin;</title>
+>Uporaba &ecco;</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->&dolphin; Uporabniški vmesnik</title>
+>&ecco; Uporabniški vmesnik</title>
 
 <para
->Spodnji posnetek zaslona prikazuje &dolphin;ov privzeti uporabniški vmesnik : </para>
+>Spodnji posnetek zaslona prikazuje <application>Eccov</application> privzeti uporabniški vmesnik : </para>
 
 <screenshot>
 <screeninfo
->Posnetek zaslona &dolphin;ovega privzetega uporabniškega vmesnika</screeninfo>
+>Posnetek zaslona &ecco;ovega privzetega uporabniškega vmesnika</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->&dolphin;ov privzeti uporabniški vmesnik.</phrase>
+><application>Eccov</application> privzeti uporabniški vmesnik.</phrase>
 </textobject>
 <caption
 ><para
->&dolphin;ov privzeti uporabniški vmesnik.</para
+><application>Eccov</application> privzeti uporabniški vmesnik.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -219,7 +220,7 @@
 > v glavnem meniju. </para>
 <screenshot>
 <screeninfo
->Posnetek zaslona &dolphin;ove orodne vrstice</screeninfo>
+>Posnetek zaslona &ecco;ove orodne vrstice</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -312,7 +313,7 @@
 
 <sect1 id="dolphin-view">
 <title
->&dolphin; Pogled</title>
+>&ecco; Pogled</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -342,16 +343,16 @@
 
 <listitem
 ><para
->Če &LMB; pritisnete na element, vendar ga ne sprostite takoj, lahko element povlečete in spustite v drugo mapo v trenutnem pogledu ali v drug &dolphin; pogled (v drugem oknu &dolphin; ali v istem oknu, če je pogled razdeljen, glejte spodaj), da ga premaknete ali kopirate ali ustvarite simbolično povezavo. Predmete lahko celo spustite v drugo aplikacijo, da jih odprete v tej aplikaciji. </para
+>Če &LMB; pritisnete na element, vendar ga ne sprostite takoj, lahko element povlečete in spustite v drugo mapo v trenutnem pogledu ali v drug &ecco; pogled (v drugem oknu &ecco; ali v istem oknu, če je pogled razdeljen, glejte spodaj), da ga premaknete ali kopirate ali ustvarite simbolično povezavo. Predmete lahko celo spustite v drugo aplikacijo, da jih odprete v tej aplikaciji. </para
 ></listitem>
 
 </itemizedlist>
 <para
->&dolphin; si zapomni zgodovino obiskanih map. Za krmarjenje nazaj ali naprej po zgodovini lahko uporabite ustrezne gumbe v orodni vrstici: </para>
+>&ecco; si zapomni zgodovino obiskanih map. Za krmarjenje nazaj ali naprej po zgodovini lahko uporabite ustrezne gumbe v orodni vrstici: </para>
 
 <screenshot>
 <screeninfo
->Posnetek zaslona &dolphin;ove orodne vrstice</screeninfo>
+>Posnetek zaslona &ecco;ove orodne vrstice</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -377,14 +378,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->&dolphin; Ogled videza</title>
+>&ecco; Ogled videza</title>
 
 <para
 >Orodna vrstica vsebuje gumbe za nadzor videza pogleda: </para>
 
 <screenshot>
 <screeninfo
->Posnetek zaslona &dolphin;ove orodne vrstice</screeninfo>
+>Posnetek zaslona &ecco;ove orodne vrstice</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -416,7 +417,7 @@
 >View Modes</title>
 
 <para
->Prvi trije gumbi na zgornjem posnetku zaslona preklapljajo med načini pogleda &dolphin;. <itemizedlist>
+>Prvi trije gumbi na zgornjem posnetku zaslona preklapljajo med načini pogleda &ecco;. <itemizedlist>
 
 <listitem
 ><para
@@ -511,7 +512,7 @@
 <title
 >Informacije v pogledu</title>
 <para
->V vseh načinih pogleda &dolphin; prikazuje vsaj ikono in ime za vsak element. Z uporabo <guisubmenu
+>V vseh načinih pogleda &ecco; prikazuje vsaj ikono in ime za vsak element. Z uporabo <guisubmenu
 >Dodatne informacije</guisubmenu
 > v meniju <guimenu
 >Pogled</guimenu
@@ -735,7 +736,7 @@ has all features from dolphin ?-->
 >Lokacijska vrstica</title>
 
 <para
->Lokacijska vrstica, ki se nahaja nad prikazom &dolphin;, prikazuje pot do trenutne mape. Lokacijska vrstica ima dva načina. </para>
+>Lokacijska vrstica, ki se nahaja nad prikazom &ecco;, prikazuje pot do trenutne mape. Lokacijska vrstica ima dva načina. </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -800,13 +801,13 @@ has all features from dolphin ?-->
 >Uporaba Kioslaves</title>
 
 <para
->Če je vrstica lokacije v načinu urejanja prazna, se pred njo prikaže spustno polje s seznamom vseh razpoložljivih kioslaves-ov v sistemu. Kioslaves so programi, vgrajeni v &kde;, ki &dolphin;u in drugim aplikacijam &kde; dodajo podporo za številne različne protokole.</para
+>Če je vrstica lokacije v načinu urejanja prazna, se pred njo prikaže spustno polje s seznamom vseh razpoložljivih kioslaves-ov v sistemu. Kioslaves so programi, vgrajeni v &kde;, ki <application>Eccu</application> in drugim aplikacijam &kde; dodajo podporo za številne različne protokole.</para
 > 
 
 <para
 >Na primer s <quote
 >fish</quote
-> kioslave se &dolphin; lahko uporablja za upravljanje datotek in map na oddaljenem gostitelju, ki je dostopen prek <acronym
+> kioslave se &ecco; lahko uporablja za upravljanje datotek in map na oddaljenem gostitelju, ki je dostopen prek <acronym
 >SSH</acronym
 >. To storite tako, da v lokacijsko vrstico vnesete <userinput
 >fish://username@remotehost</userinput
@@ -888,7 +889,7 @@ has all features from dolphin ?-->
 >Pulti</title>
 
 <para
->&dolphin; omogoča, da se poleg pogleda postavi več pultov. Omogočite jih lahko v <menuchoice
+>&ecco; omogoča, da se poleg pogleda postavi več pultov. Omogočite jih lahko v <menuchoice
 ><guimenu
 >Pogled</guimenu
 ><guisubmenu
@@ -915,7 +916,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Dodaj vnos...</guimenuitem
 ></menuchoice
->. Prvi postopek ustvari sistemski zaznamek, drugi postopek pa lahko uporabite za dodajanje trenutne poti v lokacijsko vrstico ali katero koli želeno mapo ali napravo. Odpre se pogovorno okno, v katerem lahko urejate oznako, lokacijo in ikono ter omejite uporabo tega vnosa na &dolphin;. </para>
+>. Prvi postopek ustvari sistemski zaznamek, drugi postopek pa lahko uporabite za dodajanje trenutne poti v lokacijsko vrstico ali katero koli želeno mapo ali napravo. Odpre se pogovorno okno, v katerem lahko urejate oznako, lokacijo in ikono ter omejite uporabo tega vnosa na &ecco;. </para>
 
 <para
 >S &RMB; klikom se odpre kontekstni meni za urejanje, dodajanje, skrivanje ali odstranjevanje vnosov in spreminjanje velikosti ikone na eno od vnaprej določenih vrednosti ali zaklepanje/odklenjanje plošč. </para>
@@ -941,7 +942,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Na pultu <guilabel
 >Mape</guilabel
-> je prikazana drevesna struktura datotečnega sistema. Prikazuje samo mape. Če kliknete mapo z &LMB;, se ta mapa odpre v pogledu &dolphin;. </para>
+> je prikazana drevesna struktura datotečnega sistema. Prikazuje samo mape. Če kliknete mapo z &LMB;, se ta mapa odpre v pogledu &ecco;. </para>
 <para
 >Uporabite <guilabel
 >Omeji na domači imenik</guilabel
@@ -955,7 +956,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Ta plošča vsebuje terminal. Terminal se bo odprl v mapi, ki je trenutno prikazana v pogledu &dolphin;. Sprememba mape v aktivnem pogledu &dolphin; bo posodobila delovno mapo terminala. Sprememba imenika v terminalu bo posodobila delovno mapo v pogledu &dolphin;. Terminal deluje le z lokalnimi mediji. </para>
+>Ta plošča vsebuje terminal. Terminal se bo odprl v mapi, ki je trenutno prikazana v pogledu &ecco;. Sprememba mape v aktivnem pogledu &ecco; bo posodobila delovno mapo terminala. Sprememba imenika v terminalu bo posodobila delovno mapo v pogledu &ecco;. Terminal deluje le z lokalnimi mediji. </para>
 
 </sect2>
 
@@ -966,7 +967,7 @@ context menu Icon Size? No different entries ?-->
 >Hitri nasveti</title>
 
 <para
->V nadaljevanju so navedeni številni nasveti za prihranek časa pri uporabi funkcije &dolphin;. </para>
+>V nadaljevanju so navedeni številni nasveti za prihranek časa pri uporabi funkcije &ecco;. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -984,7 +985,7 @@ context menu Icon Size? No different entries ?-->
 <note>
     <para
 >Ustrezno vidnost elementa menija lahko preklopite prek <link linkend="preferences-dialog-context-menu"
->&dolphin; nastavitve kontekstnega menija</link
+>&ecco; nastavitve kontekstnega menija</link
 >. </para>
 </note>
 
@@ -995,7 +996,7 @@ context menu Icon Size? No different entries ?-->
 >Filtriranje datotek</title>
 
 <para
->&dolphin; lahko filtrira datoteke, &ie; prikaže samo tiste elemente v pogledu, katerih ime vsebuje določeno besedilo. Če želite na primer prikazati samo datoteke <acronym
+>&ecco; lahko filtrira datoteke, &ie; prikaže samo tiste elemente v pogledu, katerih ime vsebuje določeno besedilo. Če želite na primer prikazati samo datoteke <acronym
 >MP3</acronym
 > v mapi, lahko filtrirate za <quote
 >.mp3</quote
@@ -1024,7 +1025,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Iskanje datotek in iskanje v datotekah</title>
 <para
->&dolphin; lahko išče datoteke in vsebino v njih. Če pritisnete <keycombo action="simul"
+>&ecco; lahko išče datoteke in vsebino v njih. Če pritisnete <keycombo action="simul"
 > &Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1056,7 +1057,7 @@ context menu Icon Size? No different entries ?-->
 >Imena datoteke</guilabel
 > ali <guilabel
 >Vsebina datoteke</guilabel
->. &dolphin; išče neposredno po mapah, zato indeks ni potreben.</para>
+>. &ecco; išče neposredno po mapah, zato indeks ni potreben.</para>
 
 <para
 >Z ikono Shrani shranite iskanje v razdelek <guilabel
@@ -1080,7 +1081,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Hitro lahko namestite medij za shranjevanje tako, da kliknete napravo na plošči <guilabel
 >Mesta</guilabel
->. To bo namestilo in odprlo napravo v &dolphin;. </para>
+>. To bo namestilo in odprlo napravo v &ecco;. </para>
 
 </sect2>
 
@@ -1089,7 +1090,7 @@ context menu Icon Size? No different entries ?-->
 >Dejavnosti razveljavitve</title>
 
 <para
->&dolphin; lahko prekliče spremembe, ki ste jih naredili v datotekah. Če ste na primer datoteko premaknili v koš, lahko &dolphin; to prekliče in jo premakne nazaj na prvotno mesto. Če želite razveljaviti dejanje, pritisnite <keycombo action="simul"
+>&ecco; lahko prekliče spremembe, ki ste jih naredili v datotekah. Če ste na primer datoteko premaknili v koš, lahko &ecco; to prekliče in jo premakne nazaj na prvotno mesto. Če želite razveljaviti dejanje, pritisnite <keycombo action="simul"
 >&Ctrl;<keycap
 >Z</keycap
 ></keycombo
@@ -1109,7 +1110,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Preimenovanje serije datotek</title>
 <para
->&dolphin; lahko preimenuje več datotek hkrati. Vsaka datoteka bo imela določeno ime datoteke, vključno s številko, &eg;, Slika1.jpg, Slika2.jpg, Slika3.jpg. To je lahko koristno &eg;, za slike, posnete z digitalnim fotoaparatom. </para>
+>&ecco; lahko preimenuje več datotek hkrati. Vsaka datoteka bo imela določeno ime datoteke, vključno s številko, &eg;, Slika1.jpg, Slika2.jpg, Slika3.jpg. To je lahko koristno &eg;, za slike, posnete z digitalnim fotoaparatom. </para>
 <!--double click-->
 <para
 >Če želite preimenovati paket datotek, najprej izberite datoteke, ki jih želite preimenovati. To lahko storite tako, da pritisnete &LMB; in narišete pravokotnik okoli datotek, ki jih želite preimenovati, preden ga spustite, ali da držite &Ctrl; in kliknete vsako datoteko, ki jo želite preimenovati (glejte <link linkend="selection"
@@ -1159,27 +1160,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->Konfiguracija &dolphin;</title>
+>Konfiguracija &ecco;</title>
 
 <para
->&dolphin; razlikuje med dvema različnima vrstama nastavitev: <itemizedlist>
+>&ecco; razlikuje med dvema različnima vrstama nastavitev: <itemizedlist>
 
 <listitem
 ><para
->Nastavitve, ki vplivajo na splošno obnašanje &dolphin;. Te nastavitve lahko konfigurirate z uporabo <link linkend="preferences-dialog"
+>Nastavitve, ki vplivajo na splošno obnašanje &ecco;. Te nastavitve lahko konfigurirate z uporabo <link linkend="preferences-dialog"
 >Pogovorno okno Nastavitve </link
 >. </para
 ></listitem>
 
 <listitem
 ><para
->Nastavitve, ki določajo, kako je vsebina mape prikazana v &dolphin;. Te nastavitve se imenujejo <link linkend="view-properties"
+>Nastavitve, ki določajo, kako je vsebina mape prikazana v &ecco;. Te nastavitve se imenujejo <link linkend="view-properties"
 >Slogi prikaza pogleda</link
 > in jih je mogoče nadzorovati z gumbi v orodni vrstici, prek menija <guimenu
 >Pogled</guimenu
 > in z <link linkend="view-properties-dialog"
 >Ogled pogovornega okna sloga prikaza</link
->. V privzeti konfiguraciji vse mape uporabljajo isti slog prikaza, vendar &dolphin; lahko tudi konfigurirate tako, da si zapomnite slog prikaza vsake mape posebej v razdelku <link linkend="preferences-dialog-general-behavior"
+>. V privzeti konfiguraciji vse mape uporabljajo isti slog prikaza, vendar &ecco; lahko tudi konfigurirate tako, da si zapomnite slog prikaza vsake mape posebej v razdelku <link linkend="preferences-dialog-general-behavior"
 ><quote
 >Splošno</quote
 > v nastavitvah</link
@@ -1192,15 +1193,15 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->&dolphin; Pogovorno okno Nastavitve</title>
+>&ecco; Pogovorno okno Nastavitve</title>
 <para
 >Pogovorno okno z nastavitvami se odpre prek <menuchoice
 ><guimenu
 >Nastavitve</guimenu
 > <guimenuitem
->Konfiguriraj &dolphin;...</guimenuitem
+>Konfiguriraj &ecco;...</guimenuitem
 ></menuchoice
-> v meniju v glavnem oknu &dolphin;. Nastavitve so razdeljene v več skupin, do katerih lahko dostopate s klikom na ustrezno ikono na levi strani pogovornega okna. </para>
+> v meniju v glavnem oknu &ecco;. Nastavitve so razdeljene v več skupin, do katerih lahko dostopate s klikom na ustrezno ikono na levi strani pogovornega okna. </para>
 
 <para
 >Vse nastavitve razen strani <guilabel
@@ -1216,9 +1217,9 @@ context menu Icon Size? No different entries ?-->
 >Splošno</title>
 
 <para
->Ta skupina vsebuje nastavitve, ki nadzorujejo splošno vedenje &dolphin;. Skupina je nadalje razdeljena na štiri podskupine, do katerih lahko dostopate z uporabo vrstice z zavihki na vrhu. <screenshot>
+>Ta skupina vsebuje nastavitve, ki nadzorujejo splošno vedenje &ecco;. Skupina je nadalje razdeljena na štiri podskupine, do katerih lahko dostopate z uporabo vrstice z zavihki na vrhu. <screenshot>
 <screeninfo
->Posnetek zaslona splošnih nastavitev v &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona splošnih nastavitev v <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1229,7 +1230,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Splošne nastavitve v &dolphin; pogovornem oknu z nastavitvami.</para
+>Splošne nastavitve v &ecco; pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1368,9 +1369,9 @@ context menu Icon Size? No different entries ?-->
 >Premikanje datotek ali map v koš</guilabel
 > in <guilabel
 >Brisanje datotek ali map</guilabel
-> vpliva na operacije datotek v &dolphin;, &konqueror;, &gwenview; in vse &kde; aplikacije, ki uporabljajo privzeto &kde; pogovorno okno datoteke, medtem ko je <guilabel
->Zapiranje oken Dolphin z več zavihki</guilabel
-> &dolphin; posebna nastavitev.</para
+> vpliva na operacije datotek v &ecco;, &konqueror;, &gwenview; in vse &kde; aplikacije, ki uporabljajo privzeto &kde; pogovorno okno datoteke, medtem ko je <guilabel
+>Zapiranje oken Ecco z več zavihki</guilabel
+> &ecco; posebna nastavitev.</para
 ></warning>
 </sect3>
 
@@ -1415,9 +1416,9 @@ context menu Icon Size? No different entries ?-->
 >Zagon</title>
 
 <para
->Ta skupina vsebuje nastavitve, ki nadzorujejo videz &dolphin; na začetku. <screenshot>
+>Ta skupina vsebuje nastavitve, ki nadzorujejo videz &ecco; na začetku. <screenshot>
 <screeninfo
->Posnetek zaslona nastavitev zagona v &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona nastavitev zagona v <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1428,7 +1429,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Nastavitve zagona v &dolphin;ovem pogovornem oknu z nastavitvami.</para
+>Nastavitve zagona v <application>Eccovem</application> pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1447,19 +1448,19 @@ context menu Icon Size? No different entries ?-->
 <itemizedlist>
     <listitem>
         <para
->Ko se zažene iz &GUI; ali CLI brez &URL;jev, &dolphin; obnovi sejo</para>
+>Ko se zažene iz &GUI; ali CLI brez &URL;jev, &ecco; obnovi sejo</para>
     </listitem>
     <listitem>
         <para
->Pri ponovnem zagonu z odprtim &dolphin;om, se po vrnitvi sistema seja normalno obnovi</para>
+>Pri ponovnem zagonu z odprtim <application>Eccom</application>, se po vrnitvi sistema seja normalno obnovi</para>
     </listitem>
     <listitem>
         <para
->Pri zagonu z &URL;ji se odpre okno &dolphin;, ki prikazuje te &URL;je, namesto da bi obnovil sejo</para>
+>Pri zagonu z &URL;ji se odpre okno &ecco;, ki prikazuje te &URL;je, namesto da bi obnovil sejo</para>
     </listitem>
     <listitem>
         <para
->Ko je program &dolphin; že zagnan in se odpre novo okno, se v tem novem oknu prikaže en sam zavihek z istim &URL; kot je bil viden v prej odprtem &dolphin; primeru</para>
+>Ko je program &ecco; že zagnan in se odpre novo okno, se v tem novem oknu prikaže en sam zavihek z istim &URL; kot je bil viden v prej odprtem &ecco; primeru</para>
     </listitem>
 </itemizedlist>
 <para
@@ -1473,7 +1474,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >Začetek v načinu razdeljenega pogleda</guilabel
 > nadzoruje, ali se <link linkend="dolphin-view"
->&dolphin; pogled</link
+>&ecco; pogled</link
 > ob zagonu novih oken razdeli ali ne. </para
 ></listitem>
 
@@ -1499,7 +1500,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Odpri nove mape v zavihkih</guilabel
-> nadzira, ali naj &dolphin; ob zunanjem klicu odpre novo mapo v novem zavihku trenutnega primera. Če to ni omogočeno, se bodo nove mape odprle v novih primerih &dolphin;. Privzeto je ta možnost omogočena. </para
+> nadzira, ali naj &ecco; ob zunanjem klicu odpre novo mapo v novem zavihku trenutnega primera. Če to ni omogočeno, se bodo nove mape odprle v novih primerih &ecco;. Privzeto je ta možnost omogočena. </para
 ></listitem>
 
 <listitem
@@ -1529,9 +1530,9 @@ context menu Icon Size? No different entries ?-->
 >View Modes</title>
 
 <para
->Ta skupina vsebuje nastavitve, ki nadzorujejo obnašanje načinov prikaza &dolphin;. Do treh načinov prikaza (Ikone, Kompaktno in Podrobnosti) lahko dostopate prek vrstice z zavihki na vrhu. <screenshot>
+>Ta skupina vsebuje nastavitve, ki nadzorujejo obnašanje načinov prikaza &ecco;. Do treh načinov prikaza (Ikone, Kompaktno in Podrobnosti) lahko dostopate prek vrstice z zavihki na vrhu. <screenshot>
 <screeninfo
->Posnetek zaslona nastavitev Pogled ikon v &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona nastavitev Pogled ikon v <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1542,7 +1543,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Nastavitve načinov pogleda v &dolphin;ovem pogovornem oknu z nastavitvami.</para
+>Nastavitve načinov pogleda v <application>Eccovem</application> pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1646,7 +1647,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Z možnostjo <guilabel
 >Slog datuma</guilabel
-> lahko nastavite način prikaza datumov v &dolphin;. Mogoče je izbirati med <guilabel
+> lahko nastavite način prikaza datumov v &ecco;. Mogoče je izbirati med <guilabel
 >Relativno</guilabel
 > (&eg;, <quote
 >Včeraj, 15:00</quote
@@ -1669,7 +1670,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Ta skupina vsebuje nastavitve, ki določajo delovanje navigacije v strukturi map in arhivov. <screenshot>
 <screeninfo
->Posnetek zaslona nastavitev navigacije v &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona nastavitev navigacije v <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1680,7 +1681,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Nastavitve krmiljenja v v &dolphin;ovem pogovornem oknu z nastavitvami.</para
+>Nastavitve krmiljenja v v <application>Eccovem</application> pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1702,7 +1703,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 >Če je omogočena možnost <guilabel
 >Odpiraj arhive kot mape</guilabel
->, se bodo arhivi odprli znotraj &dolphin; in ne v zunanji aplikaciji. </para
+>, se bodo arhivi odprli znotraj &ecco; in ne v zunanji aplikaciji. </para
 ></listitem>
 
 <listitem
@@ -1725,11 +1726,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Ta skupina ponuja izbor storitev, ki so lahko prikazane v podmeniju <guisubmenu
 >Dejanja</guisubmenu
-> kontekstnega menija &dolphin;, ki se prikaže, ko kliknete datoteko ali mapo z &RMB;. </para>
+> kontekstnega menija &ecco;, ki se prikaže, ko kliknete datoteko ali mapo z &RMB;. </para>
 
 <screenshot>
 <screeninfo
->Posnetek zaslona nastavitev menija Storitve v &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona nastavitev menija Storitve v <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1740,7 +1741,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Nastavitve storitev v &dolphin;ovem pogovornem oknu z nastavitvami.</para
+>Nastavitve storitev v <application>Eccovem</application> pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1750,7 +1751,7 @@ context menu Icon Size? No different entries ?-->
 >Prejmi nove storitve</guibutton
 > lahko za kontekstni meni pridobite dodatne storitve. </para>
 <para
->Če ste iz modula kdesdk namestili vtičnike &dolphin; za <guilabel
+>Če ste iz modula kdesdk namestili vtičnike &ecco; za <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1780,7 +1781,7 @@ context menu Icon Size? No different entries ?-->
 >Podvoji tukaj</guimenuitem
 > prikazani v kontekstnem meniju. </para>
 <para
->Za aktiviranje sprememb nekaterih nastavitev je treba znova zagnati &dolphin;. </para>
+>Za aktiviranje sprememb nekaterih nastavitev je treba znova zagnati &ecco;. </para>
 
 </sect2>
 
@@ -1791,7 +1792,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Ta skupina vsebuje nastavitve, ki nadzorujejo obnašanje smeti. <screenshot>
 <screeninfo
->Posnetek zaslona nastavitev koša &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona nastavitev koša <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1802,7 +1803,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Nastavitve koša v &dolphin;ovem pogovornem oknu z nastavitvami.</para
+>Nastavitve koša v <application>Eccovem</application> pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1830,9 +1831,9 @@ context menu Icon Size? No different entries ?-->
 >Povratne informacije uporabnikov</title>
 
 <para
->Ta skupina vsebuje nastavitve, ki nadzorujejo vaše prispevanje informacij o uporabi &dolphin; razvijalcem. <screenshot>
+>Ta skupina vsebuje nastavitve, ki nadzorujejo vaše prispevanje informacij o uporabi &ecco; razvijalcem. <screenshot>
 <screeninfo
->Posnetek zaslona nastavitev povratne informacije uporabnika v &dolphin;ovem pogovornem oknu z nastavitvami</screeninfo>
+>Posnetek zaslona nastavitev povratne informacije uporabnika v <application>Eccovem</application> pogovornem oknu z nastavitvami</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1843,7 +1844,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Nastavitve povratnih informacij uporabnika &dolphin;ovem pogovornem oknu z nastavitvami.</para
+>Nastavitve povratnih informacij uporabnika <application>Eccovem</application> pogovornem oknu z nastavitvami.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1852,7 +1853,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Če želite, lahko prispevate nekaj povratnih informacij o &dolphin;. Z drsniki nastavite raven sodelovanja. </para
+>Če želite, lahko prispevate nekaj povratnih informacij o &ecco;. Z drsniki nastavite raven sodelovanja. </para
 ></listitem>
 
 </itemizedlist>
@@ -1868,7 +1869,7 @@ context menu Icon Size? No different entries ?-->
 >Slog prikaza pogleda mape</title>
 
 <para
->Naslednje nastavitve določajo, kako je vsebina mape prikazana v pogledu &dolphin; in so privzeto shranjene za vsako mapo posebej: </para>
+>Naslednje nastavitve določajo, kako je vsebina mape prikazana v pogledu &ecco; in so privzeto shranjene za vsako mapo posebej: </para>
 <itemizedlist>
 
 <listitem
@@ -1891,7 +1892,7 @@ context menu Icon Size? No different entries ?-->
 >Predogledi &ndash; ali so prikazani namesto ikon (na podlagi nastavitev v zavihku <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Predogledi</guilabel
-> v splošnih nastavitvah &dolphin;</link
+> v splošnih nastavitvah &ecco;</link
 >) ali ne? </para
 ></listitem>
 
@@ -1968,7 +1969,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->Menijska vrstica v &dolphin;ovem glavnem oknu</title>
+>Menijska vrstica v <application>Eccovem</application> glavnem oknu</title>
 
 <sect2>
 <title
@@ -1998,7 +1999,7 @@ context menu Icon Size? No different entries ?-->
     <para
 >Možno je ustvariti lastne elemente podmenija <guisubmenu
 >Ustvari novo...</guisubmenu
->. Kot referenco uporabite datoteke iz <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates"
+>. Kot referenco uporabite datoteke iz <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates"
 >KIO izvorni repozitorij</ulink
 > in nastalo datoteko <filename role="extension"
 >.desktop</filename
@@ -2006,7 +2007,7 @@ context menu Icon Size? No different entries ?-->
 >.local/share/templates</filename
 > v domačem imeniku (naslov lahko določite z ukazom <userinput
 >kf5-config --path templates</userinput
-> v &konsole;), nato znova zaženite &dolphin;. </para>
+> v &konsole;), nato znova zaženite &ecco;. </para>
 </note>
 </listitem>
 </varlistentry>
@@ -2029,7 +2030,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Odpre novo &dolphin; okno.</action
+>Odpre novo &ecco; okno.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2185,7 +2186,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->To dejanje poudari cilj povezave v novem &dolphin; oknu. </para
+>To dejanje poudari cilj povezave v novem &ecco; oknu. </para
 ></listitem>
 </varlistentry>
 
@@ -2255,7 +2256,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Konča &dolphin;.</action
+>Konča &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2288,7 +2289,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Razveljavi zadnje dejanje, ki ga je izvedel &dolphin;.</action
+>Razveljavi zadnje dejanje, ki ga je izvedel &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3139,7 +3140,7 @@ context menu Icon Size? No different entries ?-->
 >Meni Nastavitve in pomoč</title
 > 
 <para
->&dolphin; ima skupna elementa menija &kde; <guimenu
+>&ecco; ima skupna elementa menija &kde; <guimenu
 >Nastavitve</guimenu
 > in <guimenu
 >Pomoč</guimenu
@@ -3161,26 +3162,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->Je &dolphin; nadomestil &konqueror;?</para>
+>Je &ecco; nadomestil &konqueror;?</para>
 </question>
 <answer>
 <para
->&dolphin; ni mišljen kot konkurent &konqueror;ja: &konqueror; deluje kot univerzalni pregledovalnik, ki lahko prikazuje strani &HTML;, besedilne dokumente, mape in še veliko več, medtem ko se &dolphin; osredotoča le na upravitelja datotek. Ta pristop omogoča optimizacijo uporabniškega vmesnika za nalogo upravljanja datotek. </para>
+>&ecco; ni mišljen kot konkurent &konqueror;ja: &konqueror; deluje kot univerzalni pregledovalnik, ki lahko prikazuje strani &HTML;, besedilne dokumente, mape in še veliko več, medtem ko se &ecco; osredotoča le na upravitelja datotek. Ta pristop omogoča optimizacijo uporabniškega vmesnika za nalogo upravljanja datotek. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Kako se lahko vključim v razvoj projekta &dolphin;?</para>
+>Kako se lahko vključim v razvoj projekta &ecco;?</para>
 </question>
 <answer>
 <para
->Najlažji način sodelovanja z &dolphin; je, da se naročite na poštni seznam razvijalcev <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> in pošljete e-poštno sporočilo na poštni seznam razvijalcev. Pošljite e-pošto, kaj lahko storite, koliko časa lahko namenite in podobno; razvijalci vam bodo sporočili, kaj lahko storite v projektu. Če želite prispevati k dokumentaciji, pišite na seznam <ulink url="mailto:kde-doc-english@kde.org"
->&kde; ekipa za dokumentacijo</ulink
->. </para>
+>Najlažji način sodelovanja z <application>Eccom</application> je, da pošljete zahtevo za združitev (<quote>pull request</quote>) v <ulink url="https://github.com/Sonic-DE/sonic-ecco">repozitorij &ecco;</ulink> na GitHubu. Če želite prispevati k dokumentaciji, pošljite zahtevo za združitev v <ulink url="https://github.com/Sonic-DE/sonic-docs">repozitorij dokumentacije SonicDE</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3191,9 +3188,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Uradni kanal za pošiljanje poročil o napakah je sistem za sledenje napakam &kde;. Sledilnik napak &kde; najdete na <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
+>Uradni kanal za pošiljanje poročil o napakah je sledilnik težav &ecco;. Najdete ga na <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3204,10 +3199,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Uradni kanal za oddajo zahtevkov za funkcije je sistem za sledenje napakam &kde;. Sledilnik napak &kde; najdete na <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
-
+>Uradni kanal za oddajo zahtevkov za funkcije je sledilnik težav &ecco;. Najdete ga na <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 
 </qandaentry>
@@ -3220,7 +3212,7 @@ context menu Icon Size? No different entries ?-->
 >Zasluge in licenca</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Avtorske pravice programa 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

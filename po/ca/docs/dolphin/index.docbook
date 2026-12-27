@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Catalan  "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->El manual del &dolphin;</title>
+>El manual de l'&ecco;</title>
 
 <authorgroup>
 <author
@@ -113,14 +114,14 @@
 
 <abstract>
 <para
->El &dolphin; és el gestor de fitxers predeterminat per al &kde;, dissenyat amb la facilitat d'ús com a focus principal. </para>
+>L'&ecco; és el gestor de fitxers predeterminat per al SonicDE, dissenyat amb la facilitat d'ús com a focus principal. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Gestor de fitxers</keyword>
 <keyword
@@ -136,13 +137,13 @@
 >Introducció</title>
 
 <para
->El &dolphin; és el gestor de fitxers predeterminat del &plasma;. El seu objectiu és millorar la usabilitat en l'àmbit de la interfície d'usuari. El &dolphin; se centra només a ser un gestor de fitxers, mentre que el &konqueror;, que en el &kde; 3 era el gestor de fitxers predeterminat, i encara es pot utilitzar per a la gestió de fitxers, és un visualitzador universal per a molts tipus de fitxer. </para>
+>L'&ecco; és el gestor de fitxers predeterminat del SonicDE. El seu objectiu és millorar la usabilitat en l'àmbit de la interfície d'usuari. L'&ecco; se centra només a ser un gestor de fitxers, mentre que el &konqueror;, que en el &kde; 3 era el gestor de fitxers predeterminat, i encara es pot utilitzar per a la gestió de fitxers, és un visualitzador universal per a molts tipus de fitxer. </para>
 
 <para
 >Aquest enfocament del disseny permet als desenvolupadors concentrar-se en l'optimització de la interfície d'usuari per a la tasca específica de la gestió de fitxers. </para>
 
 <para
->Si us plau, podeu informar de qualsevol problema o peticions de noves funcionalitats a l'autor del &dolphin; a través del diàleg d'informe d'error. Aquest és accessible des del botó <guibutton
+>Si us plau, podeu informar de qualsevol problema o peticions de noves funcionalitats a l'autor de l'&ecco; a través del diàleg d'informe d'error. Aquest és accessible des del botó <guibutton
 >Control</guibutton
 > a la dreta de la barra d'eines en el mode predeterminat, sense la barra de menús; o des del menú <menuchoice
 ><guimenu
@@ -156,29 +157,29 @@
 
 <chapter id="using-dolphin">
 <title
->Ús del &dolphin;</title>
+>Ús de l'&ecco;</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->La interfície d'usuari del &dolphin;</title>
+>La interfície d'usuari de l'&ecco;</title>
 
 <para
->La següent captura de pantalla mostra la interfície d'usuari predeterminada del &dolphin;: </para>
+>La següent captura de pantalla mostra la interfície d'usuari predeterminada de l'&ecco;: </para>
 
 <screenshot>
 <screeninfo
->Captura de pantalla de la interfície d'usuari predeterminada del &dolphin;</screeninfo>
+>Captura de pantalla de la interfície d'usuari predeterminada de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->Interfície d'usuari predeterminada del &dolphin;.</phrase>
+>Interfície d'usuari predeterminada de l'&ecco;.</phrase>
 </textobject>
 <caption
 ><para
->Interfície d'usuari predeterminada del &dolphin;.</para
+>Interfície d'usuari predeterminada de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -205,7 +206,7 @@
 > des del menú principal. </para>
 <screenshot>
 <screeninfo
->Captura de pantalla de la barra d'eines del &dolphin;</screeninfo>
+>Captura de pantalla de la barra d'eines de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -298,7 +299,7 @@
 
 <sect1 id="dolphin-view">
 <title
->La vista del &dolphin;</title>
+>La vista de l'&ecco;</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -328,16 +329,16 @@
 
 <listitem
 ><para
->Si es prem el &BER; sobre un element, però no es deixa anar immediatament, l'element es podrà arrossegar i deixar anar en una altra carpeta a la vista actual o en una altra vista del &dolphin; (en una altra finestra del &dolphin; o en la mateixa finestra si la vista està dividida, veure a sota) per a moure, copiar o crear un enllaç simbòlic. Els elements fins i tot es poden deixar anar en una altra aplicació per a obrir-los des d'aquesta. </para
+>Si es prem el &BER; sobre un element, però no es deixa anar immediatament, l'element es podrà arrossegar i deixar anar en una altra carpeta a la vista actual o en una altra vista de l'&ecco; (en una altra finestra de l'&ecco; o en la mateixa finestra si la vista està dividida, veure a sota) per a moure, copiar o crear un enllaç simbòlic. Els elements fins i tot es poden deixar anar en una altra aplicació per a obrir-los des d'aquesta. </para
 ></listitem>
 
 </itemizedlist>
 <para
->El &dolphin; recordarà l'historial de les carpetes visitades. Per a navegar cap enrere o cap endavant en l'historial, es poden utilitzar els botons corresponents a la barra d'eines: </para>
+>L'&ecco; recordarà l'historial de les carpetes visitades. Per a navegar cap enrere o cap endavant en l'historial, es poden utilitzar els botons corresponents a la barra d'eines: </para>
 
 <screenshot>
 <screeninfo
->Captura de pantalla de la barra d'eines del &dolphin;</screeninfo>
+>Captura de pantalla de la barra d'eines de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -363,14 +364,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->Aparença de la vista del &dolphin;</title>
+>Aparença de la vista de l'&ecco;</title>
 
 <para
 >La barra d'eines conté botons per a controlar l'aparença de la vista: </para>
 
 <screenshot>
 <screeninfo
->Captura de pantalla de la barra d'eines del &dolphin;</screeninfo>
+>Captura de pantalla de la barra d'eines de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -400,7 +401,7 @@
 >Modes de vista</title>
 
 <para
->Els primers tres botons a la captura de pantalla de sobre canvien entre els modes de vista del &dolphin;. <itemizedlist>
+>Els primers tres botons a la captura de pantalla de sobre canvien entre els modes de vista de l'&ecco;. <itemizedlist>
 
 <listitem
 ><para
@@ -489,7 +490,7 @@
 <title
 >Informació a la vista</title>
 <para
->En tots els modes de vista, el &dolphin; almenys mostrarà una icona i un nom per a cada element. Utilitzant <guisubmenu
+>En tots els modes de vista, l'&ecco; almenys mostrarà una icona i un nom per a cada element. Utilitzant <guisubmenu
 >Informació addicional</guisubmenu
 > al menú <guimenu
 >Visualitza</guimenu
@@ -707,7 +708,7 @@ has all features from dolphin ?-->
 >Barra de localització</title>
 
 <para
->La barra de localització, la qual es troba a la part superior de la vista del &dolphin;, mostra el camí cap a la carpeta actual. La barra de localització té dos modes. </para>
+>La barra de localització, la qual es troba a la part superior de la vista de l'&ecco;, mostra el camí cap a la carpeta actual. La barra de localització té dos modes. </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -766,11 +767,11 @@ has all features from dolphin ?-->
 >Ús dels kioslaves</title>
 
 <para
->Si la barra de localització està buida en el mode edita, apareixerà una llista desplegable al davant de la barra de llista amb tots els kioslaves disponibles al sistema. Els kioslaves són programes integrats en el &kde;, els quals afegeixen suport per a molts protocols diferents al &dolphin; i altres aplicacions del &kde;.</para
+>Si la barra de localització està buida en el mode edita, apareixerà una llista desplegable al davant de la barra de llista amb tots els kioslaves disponibles al sistema. Els kioslaves són programes integrats en el &kde;, els quals afegeixen suport per a molts protocols diferents a l'&ecco; i altres aplicacions del &kde;.</para
 > 
 
 <para
->Per exemple, amb el kioslave «fish», es pot emprar el &dolphin; per a gestionar fitxers i carpetes en una màquina remota que sigui accessible a través de <acronym
+>Per exemple, amb el kioslave «fish», es pot emprar l'&ecco; per a gestionar fitxers i carpetes en una màquina remota que sigui accessible a través de <acronym
 >SSH</acronym
 >. Per a fer-ho, haureu d'escriure <userinput
 >nom_usuari@maquina_remota</userinput
@@ -850,7 +851,7 @@ has all features from dolphin ?-->
 >Plafons</title>
 
 <para
->El &dolphin; permet una sèrie de plafons que es col·loquen al costat de la vista. Aquests poden habilitar-se en el menú <menuchoice
+>L'&ecco; permet una sèrie de plafons que es col·loquen al costat de la vista. Aquests poden habilitar-se en el menú <menuchoice
 ><guimenu
 >Visualitza</guimenu
 ><guisubmenu
@@ -877,7 +878,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Afegeix una entrada...</guimenuitem
 ></menuchoice
-> des del menú contextual. El primer procediment crea un ampli sistema d'adreces d'interès, el segon procediment es pot utilitzar per a afegir el camí actual de la barra de localització, qualsevol carpeta o dispositiu desitjat. S'obrirà un diàleg on es podran editar l'etiqueta, la ubicació i la icona, i l'ús d'aquesta entrada es pot restringir al &dolphin;. </para>
+> des del menú contextual. El primer procediment crea un ampli sistema d'adreces d'interès, el segon procediment es pot utilitzar per a afegir el camí actual de la barra de localització, qualsevol carpeta o dispositiu desitjat. S'obrirà un diàleg on es podran editar l'etiqueta, la ubicació i la icona, i l'ús d'aquesta entrada es pot restringir a l'&ecco;. </para>
 
 <para
 >Un clic del &BDR; obrirà el menú contextual per a editar, afegir, ocultar o eliminar les entrades i canviar la mida de les icones a un dels valors predefinits o bloquejar/desbloquejar els plafons. </para>
@@ -903,7 +904,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >El plafó <guilabel
 >Carpetes</guilabel
-> mostra una estructura de vista en arbre del sistema de fitxers. Només mostra les carpetes. En fer clic sobre una carpeta amb el &BER; s'obrirà aquesta a la vista del &dolphin;. </para>
+> mostra una estructura de vista en arbre del sistema de fitxers. Només mostra les carpetes. En fer clic sobre una carpeta amb el &BER; s'obrirà aquesta a la vista de l'&ecco;. </para>
 <para
 >Utilitzeu <guilabel
 >Limita al directori d'inici</guilabel
@@ -917,7 +918,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Aquest plafó conté un terminal. El terminal s'obrirà a la carpeta que es mostra a la vista del &dolphin;. Canviar la carpeta a la vista activa del &dolphin; actualitzarà la carpeta de treball del terminal. Canviar el directori en el terminal actualitzarà la carpeta de treball a la vista del &dolphin;. El terminal funciona únicament amb suports locals. </para>
+>Aquest plafó conté un terminal. El terminal s'obrirà a la carpeta que es mostra a la vista de l'&ecco;. Canviar la carpeta a la vista activa de l'&ecco; actualitzarà la carpeta de treball del terminal. Canviar el directori en el terminal actualitzarà la carpeta de treball a la vista de l'&ecco;. El terminal funciona únicament amb suports locals. </para>
 
 </sect2>
 
@@ -928,7 +929,7 @@ context menu Icon Size? No different entries ?-->
 >Consells ràpids</title>
 
 <para
->A continuació s'enumeren uns quants consells per a estalviar temps utilitzant el &dolphin;. </para>
+>A continuació s'enumeren uns quants consells per a estalviar temps utilitzant l'&ecco;. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -946,7 +947,7 @@ context menu Icon Size? No different entries ?-->
 <note>
     <para
 >La visibilitat de l'element del menú corresponent es pot alternar mitjançant la <link linkend="preferences-dialog-context-menu"
->configuració del menú contextual del &dolphin;</link
+>configuració del menú contextual de l'&ecco;</link
 >. </para>
 </note>
 
@@ -957,7 +958,7 @@ context menu Icon Size? No different entries ?-->
 >Filtrar els fitxers</title>
 
 <para
->El &dolphin; és capaç de filtrar fitxers, &ead;, només mostrarà a la vista els elements en què el nom contingui un text donat. Per exemple, si només es volen mostrar els fitxers <acronym
+>L'&ecco; és capaç de filtrar fitxers, &ead;, només mostrarà a la vista els elements en què el nom contingui un text donat. Per exemple, si només es volen mostrar els fitxers <acronym
 >MP3</acronym
 > d'una carpeta, podeu filtrar per «.mp3». Això farà fora tots els fitxers en què el nom no contingui «.mp3». </para>
 
@@ -982,7 +983,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Trobar fitxers i cercar en els fitxers</title>
 <para
->El &dolphin; és capaç de cercar fitxers i en el seu contingut. Si premeu <keycombo action="simul"
+>L'&ecco; és capaç de cercar fitxers i en el seu contingut. Si premeu <keycombo action="simul"
 >&Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1014,7 +1015,7 @@ context menu Icon Size? No different entries ?-->
 >Noms de fitxers</guilabel
 > o en el <guilabel
 >Contingut del fitxer</guilabel
->. El &dolphin; cerca directament a les carpetes, de manera que no cal cap índex.</para>
+>. L'&ecco; cerca directament a les carpetes, de manera que no cal cap índex.</para>
 
 <para
 >Utilitzeu la icona Desa per a desar una cerca a la secció <guilabel
@@ -1038,7 +1039,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Una forma ràpida per a muntar un suport d'emmagatzematge és fer clic al dispositiu en el plafó <guilabel
 >Llocs</guilabel
->. Això muntarà i obrirà el dispositiu al &dolphin;. </para>
+>. Això muntarà i obrirà el dispositiu a l'&ecco;. </para>
 
 </sect2>
 
@@ -1047,7 +1048,7 @@ context menu Icon Size? No different entries ?-->
 >Desfer les accions</title>
 
 <para
->El &dolphin; és capaç de desfer els canvis que heu realitzat en els fitxers. Per exemple, si moveu un fitxer a la paperera, el &dolphin; podrà desfer-ho i moure'l a la seva ubicació original. Per a desfer una acció, premeu <keycombo action="simul"
+>L'&ecco; és capaç de desfer els canvis que heu realitzat en els fitxers. Per exemple, si moveu un fitxer a la paperera, l'&ecco; podrà desfer-ho i moure'l a la seva ubicació original. Per a desfer una acció, premeu <keycombo action="simul"
 >&Ctrl;<keycap
 >Z</keycap
 ></keycombo
@@ -1067,7 +1068,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Canviar el nom d'un lot de fitxers</title>
 <para
->El &dolphin; és capaç de canviar el nom de diversos fitxers alhora. Cada fitxer tindrà el nom de fitxer especificat, incloent-hi un número, &pex;, imatge_1.jpg, imatge_2.jpg, imatge_3.jpg. Això pot ser útil, &pex;, per a les fotografies preses amb una càmera digital. </para>
+>L'&ecco; és capaç de canviar el nom de diversos fitxers alhora. Cada fitxer tindrà el nom de fitxer especificat, incloent-hi un número, &pex;, imatge_1.jpg, imatge_2.jpg, imatge_3.jpg. Això pot ser útil, &pex;, per a les fotografies preses amb una càmera digital. </para>
 <!--double click-->
 <para
 >Si voleu canviar el nom d'un lot de fitxers, primer seleccioneu-los. Es pot fer prement el &BER; i dibuixant un rectangle al voltant d'aquests abans de deixar anar, o mantenint premuda la tecla &Ctrl; i fent clic a cada fitxer (per a obtenir més detalls sobre la selecció d'elements, vegeu <link linkend="selection"
@@ -1117,27 +1118,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->Configuració del &dolphin;</title>
+>Configuració de l'&ecco;</title>
 
 <para
->El &dolphin; distingeix dos tipus de configuració diferents: <itemizedlist>
+>L'&ecco; distingeix dos tipus de configuració diferents: <itemizedlist>
 
 <listitem
 ><para
->Les opcions que afecten el comportament general del &dolphin;. Aquestes es poden configurar amb el <link linkend="preferences-dialog"
+>Les opcions que afecten el comportament general de l'&ecco;. Aquestes es poden configurar amb el <link linkend="preferences-dialog"
 >diàleg de Preferències</link
 >. </para
 ></listitem>
 
 <listitem
 ><para
->Les opcions que determinen la forma en què es mostra el contingut d'una carpeta al &dolphin;. Aquestes opcions es coneixen com a <link linkend="view-properties"
+>Les opcions que determinen la forma en què es mostra el contingut d'una carpeta a l'&ecco;. Aquestes opcions es coneixen com a <link linkend="view-properties"
 >Estil de presentació de la vista</link
 > i es poden controlar amb els botons de la barra d'eines, a través del menú <guimenu
 >Visualitza</guimenu
 >, i amb el <link linkend="view-properties-dialog"
 >diàleg Estil de presentació de la vista</link
->. En la configuració predeterminada, totes les carpetes empren el mateix estil de presentació de la vista, però el &dolphin; també es pot configurar per a recordar un estil de presentació per carpeta a la <link linkend="preferences-dialog-general-behavior"
+>. En la configuració predeterminada, totes les carpetes empren el mateix estil de presentació de la vista, però l'&ecco; també es pot configurar per a recordar un estil de presentació per carpeta a la <link linkend="preferences-dialog-general-behavior"
 >secció «General» de la configuració</link
 >. </para
 ></listitem>
@@ -1148,15 +1149,15 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->El diàleg de Preferències del &dolphin;</title>
+>El diàleg de Preferències de l'&ecco;</title>
 <para
 >El diàleg Preferències s'obre a través d'<menuchoice
 ><guimenu
 >Arranjament</guimenu
 > <guimenuitem
->Configura el &dolphin;...</guimenuitem
+>Configura l'&ecco;...</guimenuitem
 ></menuchoice
-> al menú de la finestra principal del &dolphin;. Les opcions estan dividides en diversos grups als quals es pot accedir fent clic a la icona corresponent a l'esquerra del diàleg. </para>
+> al menú de la finestra principal de l'&ecco;. Les opcions estan dividides en diversos grups als quals es pot accedir fent clic a la icona corresponent a l'esquerra del diàleg. </para>
 
 <para
 >Totes les opcions, a excepció de la pàgina <guilabel
@@ -1172,9 +1173,9 @@ context menu Icon Size? No different entries ?-->
 >General</title>
 
 <para
->Aquest grup conté les opcions que controlen el comportament general del &dolphin;. El grup està dividit en quatre subgrups als quals es pot accedir utilitzant la barra de pestanyes a la part superior. <screenshot>
+>Aquest grup conté les opcions que controlen el comportament general de l'&ecco;. El grup està dividit en quatre subgrups als quals es pot accedir utilitzant la barra de pestanyes a la part superior. <screenshot>
 <screeninfo
->Captura de pantalla de la configuració General al diàleg de preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració General al diàleg de preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1185,7 +1186,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració general al diàleg preferències del &dolphin;.</para
+>Configuració general al diàleg preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1326,9 +1327,9 @@ context menu Icon Size? No different entries ?-->
 >Es moguin fitxers o carpetes a la paperera</guilabel
 > i <guilabel
 >Se suprimeixin fitxers o carpetes</guilabel
-> afecten les operacions de fitxers en el &dolphin;, &konqueror;, &gwenview; i totes les aplicacions del &kde; que empren el diàleg de fitxers predeterminat del &kde;, mentre que <guilabel
->Es tanquin finestres del Dolphin amb múltiples pestanyes</guilabel
-> és una opció específica del &dolphin;.</para
+> afecten les operacions de fitxers en l'&ecco;, &konqueror;, &gwenview; i totes les aplicacions del &kde; que empren el diàleg de fitxers predeterminat del &kde;, mentre que <guilabel
+>Es tanquin finestres de l'Ecco amb múltiples pestanyes</guilabel
+> és una opció específica de l'&ecco;.</para
 ></warning>
 </sect3>
 
@@ -1373,9 +1374,9 @@ context menu Icon Size? No different entries ?-->
 >Inici</title>
 
 <para
->Aquest grup conté les opcions que controlen l'aparença del &dolphin; durant l'inici. <screenshot>
+>Aquest grup conté les opcions que controlen l'aparença de l'&ecco; durant l'inici. <screenshot>
 <screeninfo
->Captura de pantalla de la configuració d'Inici al diàleg preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració d'Inici al diàleg preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1386,7 +1387,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració d'Inici al diàleg de preferències del &dolphin;.</para
+>Configuració d'Inici al diàleg de preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1405,19 +1406,19 @@ context menu Icon Size? No different entries ?-->
 <itemizedlist>
     <listitem>
         <para
->Quan es llança des de la &IGU; o CLI sense cap &URL;, el &dolphin; restablirà la sessió</para>
+>Quan es llança des de la &IGU; o CLI sense cap &URL;, l'&ecco; restablirà la sessió</para>
     </listitem>
     <listitem>
         <para
->Quan es torna a arrencar amb el &dolphin; obert, es tornarà a iniciar la sessió amb normalitat una vegada torni el sistema</para>
+>Quan es torna a arrencar amb l'&ecco; obert, es tornarà a iniciar la sessió amb normalitat una vegada torni el sistema</para>
     </listitem>
     <listitem>
         <para
->Quan es llança amb algun &URL;, s'obrirà la finestra del &dolphin; mostrant els &URL; en lloc de restaurar la sessió</para>
+>Quan es llança amb algun &URL;, s'obrirà la finestra de l'&ecco; mostrant els &URL; en lloc de restaurar la sessió</para>
     </listitem>
     <listitem>
         <para
->Quan el &dolphin; ja s'està executant i s'obre una finestra nova, aquesta només mostrarà una sola pestanya amb el mateix &URL; com era visible en una instància prèviament oberta del &dolphin;</para>
+>Quan l'&ecco; ja s'està executant i s'obre una finestra nova, aquesta només mostrarà una sola pestanya amb el mateix &URL; com era visible en una instància prèviament oberta de l'&ecco;</para>
     </listitem>
 </itemizedlist>
 <para
@@ -1429,7 +1430,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >Comença en el mode de vista dividida</guilabel
 > controla si la <link linkend="dolphin-view"
->vista del &dolphin;</link
+>vista de l'&ecco;</link
 > serà o no dividida en les finestres noves. </para
 ></listitem>
 
@@ -1455,7 +1456,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Obre les carpetes noves en pestanyes</guilabel
-> controla si el &dolphin; hauria d'obrir una carpeta nova en una pestanya nova de la instància actual quan es crida externament. Si no està habilitada, les carpetes noves s'obriran en instàncies noves del &dolphin;. De manera predeterminada, aquesta opció està habilitada. </para
+> controla si l'&ecco; hauria d'obrir una carpeta nova en una pestanya nova de la instància actual quan es crida externament. Si no està habilitada, les carpetes noves s'obriran en instàncies noves de l'&ecco;. De manera predeterminada, aquesta opció està habilitada. </para
 ></listitem>
 
 <listitem
@@ -1485,9 +1486,9 @@ context menu Icon Size? No different entries ?-->
 >Modes de vista</title>
 
 <para
->Aquest grup conté les opcions que controlen el comportament dels modes de vista del &dolphin;. Els tres modes de vista (Icones, Compacte i Detalls) són accessibles a través de la barra amb pestanyes a la part superior. <screenshot>
+>Aquest grup conté les opcions que controlen el comportament dels modes de vista de l'&ecco;. Els tres modes de vista (Icones, Compacte i Detalls) són accessibles a través de la barra amb pestanyes a la part superior. <screenshot>
 <screeninfo
->Captura de pantalla de la configuració de la Vista d'icones al diàleg de preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració de la Vista d'icones al diàleg de preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1498,7 +1499,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració dels Modes de vista al diàleg de preferències del &dolphin;.</para
+>Configuració dels Modes de vista al diàleg de preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1600,7 +1601,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >L'opció <guilabel
 >Estil de la data</guilabel
-> es pot utilitzar per a configurar el mode per a mostrar les dates en el &dolphin;. És possible triar entre <guilabel
+> es pot utilitzar per a configurar el mode per a mostrar les dates en l'&ecco;. És possible triar entre <guilabel
 >Relativa</guilabel
 > (&pex;, «Ahir, 3:00pm») o <guilabel
 >Absoluta</guilabel
@@ -1619,7 +1620,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Aquest grup conté les opcions que controlen com es navega en l'estructura de carpetes i es treballa amb els arxius. <screenshot>
 <screeninfo
->Captura de pantalla de la configuració de la Navegació al diàleg de preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració de la Navegació al diàleg de preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1630,7 +1631,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració de la Navegació al diàleg de preferències del &dolphin;.</para
+>Configuració de la Navegació al diàleg de preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1650,7 +1651,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Els arxius seran oberts a l'interior del &dolphin;, i no en una aplicació externa, si <guilabel
+>Els arxius seran oberts a l'interior de l'&ecco;, i no en una aplicació externa, si <guilabel
 >Obre els arxius com a carpetes</guilabel
 > està habilitat. </para
 ></listitem>
@@ -1675,11 +1676,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Aquest grup ofereix una selecció dels serveis que es poden mostrar en el submenú <guisubmenu
 >Accions</guisubmenu
-> del menú contextual del &dolphin; que apareix en fer clic en un fitxer o carpeta amb el &BDR;. </para>
+> del menú contextual de l'&ecco; que apareix en fer clic en un fitxer o carpeta amb el &BDR;. </para>
 
 <screenshot>
 <screeninfo
->Captura de pantalla de la configuració del Menú de Serveis al diàleg de preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració del Menú de Serveis al diàleg de preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1690,7 +1691,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració dels Serveis al diàleg de preferències del &dolphin;.</para
+>Configuració dels Serveis al diàleg de preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1700,7 +1701,7 @@ context menu Icon Size? No different entries ?-->
 >Baixa serveis nous</guibutton
 > podreu obtenir serveis addicionals per al menú contextual. </para>
 <para
->Si teniu instal·lats els connectors del &dolphin; per a <guilabel
+>Si teniu instal·lats els connectors de l'&ecco; per a <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1730,7 +1731,7 @@ context menu Icon Size? No different entries ?-->
 >Duplica aquí</guimenuitem
 > en el menú contextual. </para>
 <para
->El &dolphin; s'haurà de reiniciar per a activar els canvis d'algunes d'aquestes opcions. </para>
+>L'&ecco; s'haurà de reiniciar per a activar els canvis d'algunes d'aquestes opcions. </para>
 
 </sect2>
 
@@ -1741,7 +1742,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Aquest grup conté les opcions que controlen el comportament de la paperera. <screenshot>
 <screeninfo
->Captura de pantalla de la configuració de la Paperera al diàleg de preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració de la Paperera al diàleg de preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1752,7 +1753,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració de la Paperera al diàleg de preferències del &dolphin;.</para
+>Configuració de la Paperera al diàleg de preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1780,9 +1781,9 @@ context menu Icon Size? No different entries ?-->
 >Comentaris de l'usuari</title>
 
 <para
->Aquest grup conté les opcions de configuració que controlen la vostra informació de contribució sobre l'ús del &dolphin; que compartiu amb els seus desenvolupadors. <screenshot>
+>Aquest grup conté les opcions de configuració que controlen la vostra informació de contribució sobre l'ús de l'&ecco; que compartiu amb els seus desenvolupadors. <screenshot>
 <screeninfo
->Captura de pantalla de la configuració Comentaris de l'usuari al diàleg de preferències del &dolphin;</screeninfo>
+>Captura de pantalla de la configuració Comentaris de l'usuari al diàleg de preferències de l'&ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1793,7 +1794,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Configuració Comentaris de l'usuari al diàleg preferències del &dolphin;.</para
+>Configuració Comentaris de l'usuari al diàleg preferències de l'&ecco;.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1802,7 +1803,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Si ho voleu, podeu contribuir amb alguns comentaris sobre el &dolphin;. Utilitzeu els controls lliscants per a configurar el vostre nivell de participació. </para
+>Si ho voleu, podeu contribuir amb alguns comentaris sobre l'&ecco;. Utilitzeu els controls lliscants per a configurar el vostre nivell de participació. </para
 ></listitem>
 
 </itemizedlist>
@@ -1818,7 +1819,7 @@ context menu Icon Size? No different entries ?-->
 >Estil de presentació de la vista de les carpetes</title>
 
 <para
->Les opcions següents controlen com es mostrarà el contingut d'una carpeta a la vista del &dolphin;, i s'emmagatzemen de manera predeterminada per a cada carpeta: </para>
+>Les opcions següents controlen com es mostrarà el contingut d'una carpeta a la vista de l'&ecco;, i s'emmagatzemen de manera predeterminada per a cada carpeta: </para>
 <itemizedlist>
 
 <listitem
@@ -1841,7 +1842,7 @@ context menu Icon Size? No different entries ?-->
 >Vistes prèvies: es mostren en comptes de les icones (d'acord amb les opcions efectuades a la pestanya <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Vistes prèvies</guilabel
-> a la configuració General del &dolphin;</link
+> a la configuració General de l'&ecco;</link
 >) o no? </para
 ></listitem>
 
@@ -1918,7 +1919,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->La barra de menús a la finestra principal del &dolphin;</title>
+>La barra de menús a la finestra principal de l'&ecco;</title>
 
 <sect2>
 <title
@@ -1948,7 +1949,7 @@ context menu Icon Size? No different entries ?-->
     <para
 >És possible crear els vostres propis elements de submenú <guisubmenu
 >Crea nou...</guisubmenu
->. Utilitzeu els fitxers des del <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates"
+>. Utilitzeu els fitxers des del <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates"
 >repositori del codi font del KIO</ulink
 > com a referència i poseu el fitxer <filename role="extension"
 >.desktop</filename
@@ -1956,7 +1957,7 @@ context menu Icon Size? No different entries ?-->
 >.local/share/templates</filename
 > en la vostra carpeta d'inici (l'adreça es pot determinar utilitzant l'ordre <userinput
 >kf5-config --path templates</userinput
-> en el &konsole;), després torneu a iniciar el &dolphin;. </para>
+> en el &konsole;), després torneu a iniciar l'&ecco;. </para>
 </note>
 </listitem>
 </varlistentry>
@@ -1979,7 +1980,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Obre una finestra nova del &dolphin;.</action
+>Obre una finestra nova de l'&ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2135,7 +2136,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->Aquesta acció ressalta un enllaç de destinació en una finestra nova del &dolphin;. </para
+>Aquesta acció ressalta un enllaç de destinació en una finestra nova de l'&ecco;. </para
 ></listitem>
 </varlistentry>
 
@@ -2203,7 +2204,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Surt del &dolphin;.</action
+>Surt de l'&ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2236,7 +2237,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Desfà l'última acció realitzada pel &dolphin;.</action
+>Desfà l'última acció realitzada per l'&ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3085,7 +3086,7 @@ context menu Icon Size? No different entries ?-->
 >Els menús Arranjament i Ajuda</title
 > 
 <para
->El &dolphin; té la configuració comuna al &kde; i els elements dels menús <guimenu
+>L'&ecco; té la configuració comuna al &kde; i els elements dels menús <guimenu
 >Arranjament</guimenu
 > i <guimenu
 >Ajuda</guimenu
@@ -3107,26 +3108,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->El &dolphin; substitueix al &konqueror;?</para>
+>L'&ecco; substitueix al &konqueror;?</para>
 </question>
 <answer>
 <para
->El &dolphin; no pretén ser un competidor del &konqueror;: El &konqueror; actua com un visualitzador universal, capaç de mostrar pàgines &HTML;, documents de text, carpetes i molt més, mentre que el &dolphin; pretén ser únicament un gestor de fitxers. Aquest enfocament permet optimitzar la interfície d'usuari per a la tasca de la gestió de fitxers. </para>
+>L'&ecco; no pretén ser un competidor del &konqueror;: El &konqueror; actua com un visualitzador universal, capaç de mostrar pàgines &HTML;, documents de text, carpetes i molt més, mentre que l'&ecco; pretén ser únicament un gestor de fitxers. Aquest enfocament permet optimitzar la interfície d'usuari per a la tasca de la gestió de fitxers. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Com puc participar en el desenvolupament del &dolphin;?</para>
+>Com puc participar en el desenvolupament de l'&ecco;?</para>
 </question>
 <answer>
 <para
->La forma més fàcil d'involucrar-se en el &dolphin; és subscrivint-se a la llista de correu dels desenvolupadors <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> i enviant-hi un correu electrònic. Indicant què podeu fer, quant de temps hi podeu dedicar, &etc; Els desenvolupadors us faran saber què podeu fer en el projecte. Si desitgeu contribuir a la documentació podeu enviar un correu electrònic a la llista de l'<ulink url="mailto:kde-doc-english@kde.org"
->equip de documentació del &kde;</ulink
->. </para>
+>La forma més fàcil d'involucrar-se en l'&ecco; és enviant una sol·licitud d'incorporació de canvis (<quote>pull request</quote>) al <ulink url="https://github.com/Sonic-DE/sonic-ecco">repositori de l'&ecco;</ulink> a GitHub. Si voleu contribuir a la documentació, envieu una sol·licitud d'incorporació de canvis al <ulink url="https://github.com/Sonic-DE/sonic-docs">repositori de la documentació del SonicDE</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3137,9 +3134,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->El canal oficial per a la presentació d'informes d'errors és a través del sistema de seguiment d'errors del &kde;. El seguidor d'errors del &kde; es pot trobar a <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
+>El canal oficial per a la presentació d'informes d'errors és el seguidor d'incidències de l'&ecco;. Es pot trobar a <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3150,10 +3145,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->El canal oficial per a la presentació de peticions de característiques es realitza a través del sistema de seguiment d'errors del &kde;. El seguidor d'errors del &kde; es pot trobar a <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
-
+>El canal oficial per a la presentació de peticions de característiques és el seguidor d'incidències de l'&ecco;. Es pot trobar a <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 
 </qandaentry>
@@ -3166,7 +3158,7 @@ context menu Icon Size? No different entries ?-->
 >Crèdits i llicència</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Copyright del programa 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

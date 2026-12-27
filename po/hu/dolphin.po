@@ -78,14 +78,15 @@ msgstr "Rendszergazdaként"
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"A <application>Dolphinnak</application> a(z) <application>%1</application> "
+"Az <application>Eccónak</application> a(z) <application>%1</application> "
 "alkalmazásra van szüksége a rendszerfájlok kezeléséhez, de az nincs "
-"telepítve.<nl/>Nyomja meg a(z) %2 billentyűparancsot a(z) <application>%1</"
-"application> telepítéséhez, vagy a(z) %3 billentyűparancsot a megszakításhoz."
+"telepítve.<nl/>Nyomja meg a(z) %2 billentyűparancsot a(z) "
+"<application>%1</application> telepítéséhez, vagy a(z) %3 billentyűparancsot "
+"a megszakításhoz."
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -103,14 +104,22 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
+"<para>Rendszergazdai jogosultságok használata az "
+"Eccóban:<numberedlist><numbereditem>Navigáljon a módosítani kívánt fájlhoz "
+"vagy mappához.</numbereditem><numbereditem>Aktiválja a(z) „%1” műveletet a "
+"<interface>Menü megnyitása|Több|Nézet</interface> vagy a "
+"<interface>Menüsáv|Nézet</interface> alatt.<nl/>Alapértelmezett "
+"gyorsbillentyű: <shortcut>%2</shortcut></numbereditem><numbereditem>A "
+"felhatalmazás után rendszergazdaként kezelheti a "
+"fájlokat.</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -400,8 +409,8 @@ msgstr "Ú&j ablak"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "Új Dolphin ablak nyitása"
+msgid "Open a new Ecco window"
+msgstr "Új Ecco ablak nyitása"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1586,29 +1595,32 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
 "<para>Itt láthatja azokat a <emphasis>mappákat</emphasis> és "
-"<emphasis>fájlokat</emphasis>, amelyek a <interface>Címsávon</interface> "
-"lévő helyen találhatók. Ez a terület az alkalmazás központi része, ahol "
-"navigálhat a használni kívánt fájlokhoz.</para><para>Részletes és általános "
-"bevezetést kaphat ehhez az alkalmazáshoz <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>ide kattintva</link>. Ez a "
-"megnyit egy bevezető cikket a <emphasis>KDE UserBase Wiki</emphasis>-ben.</"
-"para><para>A <emphasis>nézet</emphasis> összes funkció jának rövid "
-"magyarázatáért <link url='help:/dolphin/dolphin-view.html'>kattintson ide</"
-"link>. Ez megnyitja a <emphasis>Kézikönyv</emphasis> egy oldalát, amely az "
-"alapokat tárgyalja.</para>"
+"<emphasis>fájlokat</emphasis>, amelyek a <interface>Címsávon</interface> lévő "
+"helyen találhatók. Ez a terület az alkalmazás központi része, ahol navigálhat "
+"a használni kívánt fájlokhoz.</para><para>Részletes és általános bevezetést "
+"kaphat ehhez az alkalmazáshoz <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>ide "
+"kattintva</link>. Ez a megnyit egy bevezető cikket a <emphasis>SonicDE "
+"dokumentációjában</emphasis>.</para><para>A <emphasis>nézet</emphasis> összes "
+"funkció jának rövid magyarázatáért <link "
+"url='help:/dolphin/dolphin-view.html'>kattintson ide</link>. Ez megnyitja a "
+"<emphasis>Kézikönyv</emphasis> egy oldalát, amely az alapokat "
+"tárgyalja.</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1643,13 +1655,13 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
 "Ez megnyit egy ablakot, ahol beállítások sokaságát változtathatja meg. A "
-"különböző beállítások magyarázatát lásd <emphasis>A Dolphin beállítása</"
-"emphasis> fejezetben a <interface>Súgó|A Dolphin kézikönyve</interface> "
-"kiválasztása után."
+"különböző beállítások magyarázatát lásd <emphasis>Az Ecco "
+"beállítása</emphasis> fejezetben a <interface>Súgó|Az Ecco "
+"kézikönyve</interface> kiválasztása után."
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1661,17 +1673,17 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
-"<para>Ez megnyitja az alkalmazás kézikönyvét, amely részletes magyarázatot "
-"ad a <emphasis>Dolphon</emphasis> minden részéhez.</para><para>Ha "
-"részletesebb bevezetést szeretne a <emphasis>Dolphin</emphasis> különböző "
-"funkcióiról, <link url='https://userbase.kde.org/Dolphin/"
-"File_Management'>kattintson ide</link>. Ez megnyitja a KDE UserBase Wiki "
-"dedikált oldalát.</para>"
+"<para>Ez megnyitja az alkalmazás kézikönyvét, amely részletes magyarázatot ad "
+"az <emphasis>Ecco</emphasis> minden részéhez.</para><para>Ha részletesebb "
+"bevezetést szeretne az <emphasis>Ecco</emphasis> különböző funkcióiról, <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>kattintson ide</link>. "
+"Ez megnyitja a SonicDE dokumentációjának dedikált oldalát.</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1681,36 +1693,35 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
 "<para>Ez a gomb hívja elő a súgó funkciót, amelyet épp használ. Kattintson "
 "rá, majd kattintson az alkalmazás bármely komponensére a „Mi ez?” kérdés "
-"feltételéhez. Az egérkurzor megváltozik, ha nem érhető el súgó egy ponthoz.</"
-"para><para>Két egyéb módon is kaphat segítséget: A <link url='help:/dolphin/"
-"index.html'>Dolphin kézikönyvében</link> és a <link url='https://userbase."
-"kde.org/Dolphin/File_Management'>KDE UserBase Wikiben</link>.</para><para>A "
-"„Mi ez?” súgó a legtöbb más ablakban hiányzik, ezért ne szokjon hozzá "
-"túlságosan.</para>"
+"feltételéhez. Az egérkurzor megváltozik, ha nem érhető el súgó egy "
+"ponthoz.</para><para>Két egyéb módon is kaphat segítséget: Az <link "
+"url='help:/dolphin/index.html'>Ecco kézikönyvében</link> és a <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"dokumentációjában</link>.</para><para>A „Mi ez?” súgó a legtöbb más ablakban "
+"hiányzik, ezért ne szokjon hozzá túlságosan.</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>Ez megnyit egy ablakot, ami végigvezeti Önt az ebben az alkalmazásban "
-"vagy más KDE szoftverben talált hibák bejelentésének folyamatán.</"
-"para><para>A minőségi hibajelentéseket nagyra értékeljük. Hogy megtanulja, "
-"hogyan készítsen hibajelentést a lehető leghatékonyabb  módon, <link "
-"url='https://community.kde.org/Get_Involved/Bug_Reporting'>kattintson ide</"
-"link>.</para>."
+"<para>Ez megnyit egy ablakot, amely végigvezeti az ebben az alkalmazásban "
+"talált hibák vagy hiányosságok bejelentésének folyamatán.</para><para>A "
+"minőségi hibajelentéseket nagyra értékeljük. A már bejelentett problémák "
+"megtekintéséhez <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>kattintson "
+"ide</link>.</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1962,8 +1973,8 @@ msgstr "Eszközök"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "Dolphin eszköztár"
+msgid "Ecco Toolbar"
+msgstr "Ecco eszköztár"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -2096,9 +2107,9 @@ msgstr ""
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
+msgid "Running Ecco as root can be dangerous. Please be careful."
 msgstr ""
-"A Dolphin futtatása root felhasználóként veszélyes lehet. Legyen óvatos!"
+"Az Ecco futtatása root felhasználóként veszélyes lehet. Legyen óvatos!"
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2144,7 +2155,7 @@ msgstr "Nem lehet hozzáférni a(z) <filename>%1</filename> fájlhoz."
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
+msgid "Ecco does not support web pages, the web browser has been launched"
 msgstr ""
 "A program nem tud közvetlenül weboldalakat kezelni, ezért elindult egy "
 "webböngésző"
@@ -2152,11 +2163,10 @@ msgstr ""
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
+msgid "Protocol not supported by Ecco, default application has been launched"
 msgstr ""
-"A Dolphin nem támogatja ezt a protokollt, ezért az alapértelmezett "
-"alkalmazás indul el"
+"Az Ecco nem támogatja ezt a protokollt, ezért az alapértelmezett alkalmazás "
+"indul el"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -3158,9 +3168,11 @@ msgstr[1] ""
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
+"Az <application>Ecco</application> futtatása a <command>sudo</command> "
+"paranccsal nem ajánlott. Futtassa inkább ezt: <icode>%1</icode>."
 
 #: main.cpp:95
 #, kde-format
@@ -3342,26 +3354,26 @@ msgstr "A paraméterként megadott fájlok és mappák lesznek kijelölve."
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "A Dolphin osztott nézettel fog indulni."
+msgid "Ecco will get started with a split view."
+msgstr "Az Ecco osztott nézettel fog indulni."
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "A Dolphin kifejezetten egy új ablakban fog megnyílni."
+msgid "Ecco will explicitly open in a new window."
+msgstr "Az Ecco kifejezetten egy új ablakban fog megnyílni."
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr ""
+msgid "Set up Ecco for administrative tasks."
+msgstr "Az Ecco beállítása rendszergazdai feladatokhoz."
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Dolphin démon indítása (csak a DBus interfészhez szükséges)."
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "Ecco démon indítása (csak a DBus interfészhez szükséges)."
 
 #: main.cpp:145
 #, kde-format
@@ -4329,8 +4341,8 @@ msgstr "Törlés"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr ""
+msgid "Built-in Ecco"
+msgstr "Beépített Ecco"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4746,11 +4758,10 @@ msgstr "A teljes elérési út jelenjen meg a címsávban"
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
 msgstr ""
-"Külsőleg meghívott mappa új lapon nyíljon-e meg egy meglévő Dolphin "
-"példányban"
+"Külsőleg meghívott mappa új lapon nyíljon-e meg egy meglévő Ecco példányban"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4777,12 +4788,12 @@ msgstr "Dátumformátum:"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"A Dolphin belső konfigurációjának verziója, főleg annak meghatározására "
-"szolgál, hogy a Dolphin frissített verziója fut-e, hogy a konfigurációs "
+"Az Ecco belső konfigurációjának verziója, főleg annak meghatározására "
+"szolgál, hogy az Ecco frissített verziója fut-e, hogy a konfigurációs "
 "bejegyzéseket át lehessen migrálni, amelyek eltávolítottak/átneveztek …stb."
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
@@ -5068,8 +5079,8 @@ msgstr "Fájl vagy mappa törlésekor"
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "Megerősítés kérése Dolphinban ekkor:"
+msgid "Ask for confirmation in Ecco when:"
+msgstr "Megerősítés kérése Eccóban ekkor:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -5184,8 +5195,8 @@ msgstr "Mappák megnyitása:"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "Egyetlen Dolphin ablak megtartása, új mappák megnyitása lapokon"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "Egyetlen Ecco ablak megtartása, új mappák megnyitása lapokon"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5462,9 +5473,13 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
+"<para>Az <emphasis>előnézetek</emphasis> létrehozása távoli mappákhoz nagyon "
+"igénybe veszi a hálózati erőforrásokat.</para><para>Tiltsa le ezt, ha a "
+"távoli mappák közötti navigálás lassú az Eccóban, vagy ha forgalomkorlátos "
+"kapcsolaton keresztül ér el tárolót.</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
 #, kde-format
@@ -5719,12 +5734,12 @@ msgstr "Megjelenítési stílus megjegyzése minden mappához"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"A Dolphin hozzáadja a fájlrendszer metaadatait a mappákhoz, amelyek "
-"megtekintési tulajdonságait megváltoztatja. Ha ez nem lehetséges, egy "
-"rejtett .directory fájl jön létre helyette."
+"Az Ecco hozzáadja a fájlrendszer metaadatait a mappákhoz, amelyek "
+"megtekintési tulajdonságait megváltoztatja. Ha ez nem lehetséges, egy rejtett "
+".directory fájl jön létre helyette."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5902,8 +5917,10 @@ msgstr "Címke betűtípus:"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
+msgid "Some font styles are reserved by Ecco and may be overridden."
 msgstr ""
+"Egyes betűstílusokat az Ecco saját használatra tart fenn, ezért ezek "
+"felülbírálhatók."
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6368,8 +6385,8 @@ msgstr "Beállítások"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "A Dolphin beállításainak egy része."
+msgid "A subset of Ecco settings."
+msgstr "Az Ecco beállításainak egy része."
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -6909,23 +6926,24 @@ msgstr "Rejtett fájlok megjelenítése"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>Ha ez be van kapcsolva, a <emphasis>rejtett</emphasis> fájlok és "
-"mappák láthatóak, félig áttetszően jelennek meg.</para><para>A rejtett "
-"elemek csak abban különböznek a többitől, hogy a nevük ponttal kezdődik. A "
-"felhasználóknak általában nem szükséges hozzájuk férniük, ezért rejtettek.</"
-"para><para>Az elemek úgy is elrejthetők, hogy a nevük szerepel egy „.hidden” "
-"nevű szövegfájlban. Az „application/x-trash” MIME-típusú fájlok, mint "
-"például a biztonságimentés-fájlok, szintén elrejthetők a beállítás "
-"engedélyezésével a Dolphin beállításai > Nézet > Általános fülön.</para>"
+"<para>Ha ez be van kapcsolva, a <emphasis>rejtett</emphasis> fájlok és mappák "
+"láthatóak, félig áttetszően jelennek meg.</para><para>A rejtett elemek csak "
+"abban különböznek a többitől, hogy a nevük ponttal kezdődik. A "
+"felhasználóknak általában nem szükséges hozzájuk férniük, ezért "
+"rejtettek.</para><para>Az elemek úgy is elrejthetők, hogy a nevük szerepel "
+"egy „.hidden” nevű szövegfájlban. Az „application/x-trash” MIME-típusú "
+"fájlok, mint például a biztonságimentés-fájlok, szintén elrejthetők a "
+"beállítás engedélyezésével az Ecco beállításai > Nézet > Általános "
+"fülön.</para>"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, kde-format

@@ -15,9 +15,9 @@ _urls_and_dirs() {
 _arguments -C \
   '(* -)'{-h,--help}'[Displays help on commandline options]' \
   '--select[The files and folders passed as arguments will be selected.]' \
-  '--split[Dolphin will get started with a split view.]' \
-  '--new-window[Dolphin will explicitly open in a new window.]' \
-  '--daemon[Start Dolphin Daemon (only required for DBus Interface).]' \
+  '--split[Ecco will get started with a split view.]' \
+  '--new-window[Ecco will explicitly open in a new window.]' \
+  '--daemon[Start Ecco Daemon (only required for DBus Interface).]' \
   '*:: :_urls_and_dirs' \
   && ret=0
 

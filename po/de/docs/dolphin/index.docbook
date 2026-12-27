@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % German "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->Das Handbuch zu &dolphin;</title>
+>Das Handbuch zu &ecco;</title>
 
 <authorgroup>
 <author
@@ -127,14 +128,14 @@
 
 <abstract>
 <para
->&dolphin; ist die Standard-Dateiverwaltung von &kde;, die leicht und intuitiv zu bedienen ist. </para>
+>&ecco; ist die Standard-Dateiverwaltung von SonicDE, die leicht und intuitiv zu bedienen ist. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Dateiverwaltung</keyword>
 <keyword
@@ -150,13 +151,13 @@
 >Einleitung</title>
 
 <para
->&dolphin; ist die Standard-Dateiverwaltung für &plasma;. Es wird besonderer Wert darauf gelegt, dass &dolphin; leicht und intuitiv zu bedienen ist. &dolphin; beschränkt sich auf die Dateiverwaltung, während &konqueror;, die Standard-Dateiverwaltung für &kde; 3, auch weiterhin als ein Webbrowser, Dateiverwaltung und universeller Dokumentenbetrachter für die verschiedensten Dokumenttypen benutzt werden kann. </para>
+>&ecco; ist die Standard-Dateiverwaltung für SonicDE. Es wird besonderer Wert darauf gelegt, dass &ecco; leicht und intuitiv zu bedienen ist. &ecco; beschränkt sich auf die Dateiverwaltung, während &konqueror;, die Standard-Dateiverwaltung für &kde; 3, auch weiterhin als ein Webbrowser, Dateiverwaltung und universeller Dokumentenbetrachter für die verschiedensten Dokumenttypen benutzt werden kann. </para>
 
 <para
->Auf diese Weise ist es den Entwicklern möglich, die Benutzeroberfläche von &dolphin; genau an die typischen Aufgaben bei der Dateiverwaltung anzupassen. </para>
+>Auf diese Weise ist es den Entwicklern möglich, die Benutzeroberfläche von &ecco; genau an die typischen Aufgaben bei der Dateiverwaltung anzupassen. </para>
 
 <para
->Bitte berichten Sie Fehler oder Wünsche an den Autor von &dolphin;. Nutzen Sie dazu den Assistenten unter <menuchoice
+>Bitte berichten Sie Fehler oder Wünsche an den Autor von &ecco;. Nutzen Sie dazu den Assistenten unter <menuchoice
 ><guimenu
 >Hilfe</guimenu
 ><guimenuitem
@@ -170,29 +171,29 @@
 
 <chapter id="using-dolphin">
 <title
->&dolphin; verwenden</title>
+>&ecco; verwenden</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->Die Benutzeroberfläche von &dolphin;</title>
+>Die Benutzeroberfläche von &ecco;</title>
 
 <para
->Das Bildschirmfoto unten zeigt die Standard-Benutzeroberfläche von &dolphin; </para>
+>Das Bildschirmfoto unten zeigt die Standard-Benutzeroberfläche von &ecco; </para>
 
 <screenshot>
 <screeninfo
->Bildschirmfoto der Standard-Benutzeroberfläche von &dolphin;</screeninfo>
+>Bildschirmfoto der Standard-Benutzeroberfläche von &ecco;</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->Die Standard-Benutzeroberfläche von &dolphin;</phrase>
+>Die Standard-Benutzeroberfläche von &ecco;</phrase>
 </textobject>
 <caption
 ><para
->Die Standard-Benutzeroberfläche von &dolphin;</para
+>Die Standard-Benutzeroberfläche von &ecco;</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -217,7 +218,7 @@
 > </para>
 <screenshot>
 <screeninfo
->Bildschirmfoto von &dolphin;s Werkzeugleiste</screeninfo>
+>Bildschirmfoto von &ecco;s Werkzeugleiste</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -310,7 +311,7 @@
 
 <sect1 id="dolphin-view">
 <title
->Die Ordneransicht von &dolphin;</title>
+>Die Ordneransicht von &ecco;</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -340,16 +341,16 @@
 
 <listitem
 ><para
->Wird die &LMB; auf einem Element gedrückt und nicht gleich wieder losgelassen, kann das Element in einen anderen Ordner gezogen und dort fallen gelassen werden, um es dorthin zu verschieben, zu kopieren oder dort eine Verknüpfung anzulegen. Der andere Ordner kann sich in der aktuellen Ansicht oder in einer anderen Ordneransicht (in einem anderen &dolphin;-Fenster oder demselben Fenster, falls die Ordneransicht, wie unten beschrieben, geteilt ist). Elemente können auch auf eine andere Anwendung fallen gelassen werden, um sie mit dieser Anwendung zu öffnen. </para
+>Wird die &LMB; auf einem Element gedrückt und nicht gleich wieder losgelassen, kann das Element in einen anderen Ordner gezogen und dort fallen gelassen werden, um es dorthin zu verschieben, zu kopieren oder dort eine Verknüpfung anzulegen. Der andere Ordner kann sich in der aktuellen Ansicht oder in einer anderen Ordneransicht (in einem anderen &ecco;-Fenster oder demselben Fenster, falls die Ordneransicht, wie unten beschrieben, geteilt ist). Elemente können auch auf eine andere Anwendung fallen gelassen werden, um sie mit dieser Anwendung zu öffnen. </para
 ></listitem>
 
 </itemizedlist>
 <para
->&dolphin; speichert den Verlauf der geöffneten Ordner. Benutzen Sie die entsprechenden Knöpfe in der Werkzeugleiste, um im Verlauf vor oder zurück zu navigieren. </para>
+>&ecco; speichert den Verlauf der geöffneten Ordner. Benutzen Sie die entsprechenden Knöpfe in der Werkzeugleiste, um im Verlauf vor oder zurück zu navigieren. </para>
 
 <screenshot>
 <screeninfo
->Bildschirmfoto von &dolphin;s Werkzeugleiste</screeninfo>
+>Bildschirmfoto von &ecco;s Werkzeugleiste</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -375,14 +376,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->Das Erscheinungsbild von &dolphin;</title>
+>Das Erscheinungsbild von &ecco;</title>
 
 <para
 >Die Werkzeugleiste enthält Knöpfe, um das Erscheinungsbild der Ordneransicht einzustellen. </para>
 
 <screenshot>
 <screeninfo
->Bildschirmfoto von &dolphin;s Werkzeugleiste</screeninfo>
+>Bildschirmfoto von &ecco;s Werkzeugleiste</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -416,7 +417,7 @@
 >Ansichts-Modi</title>
 
 <para
->Die ersten drei Knöpfe im Bildschirmfoto oben wechseln zwischen &dolphin;'s Ansichts-Modi. <itemizedlist>
+>Die ersten drei Knöpfe im Bildschirmfoto oben wechseln zwischen &ecco;'s Ansichts-Modi. <itemizedlist>
 
 <listitem
 ><para
@@ -509,7 +510,7 @@
 <title
 >Informationen in der Ansicht</title>
 <para
->In allen Ansichtsmodi zeigt &dolphin; mindestens ein Symbol und einen Namen für jeden Eintrag an. Mit <guisubmenu
+>In allen Ansichtsmodi zeigt &ecco; mindestens ein Symbol und einen Namen für jeden Eintrag an. Mit <guisubmenu
 >zusätzlichen Informationen</guisubmenu
 > im Menü <guimenu
 >Ansicht</guimenu
@@ -794,13 +795,13 @@ has all features from dolphin ?-->
 >Ein-/Ausgabemodule (Kioslaves) verwenden</title>
 
 <para
->Wenn die Adressleiste im Editiermodus leer ist, erscheint ein Auswahlfeld am Beginn der Leiste. Dieses Auswahlfeld enthält alle verfügbaren Ein-/Ausgabemodule auf Ihrem System. Ein-/Ausgabemodule sind in &kde; eingebaute Programme, die zusätzliche Unterstützung für viele verschiedenen Protokolle für &dolphin; und andere &kde;-Anwendungen bereitstellen.</para
+>Wenn die Adressleiste im Editiermodus leer ist, erscheint ein Auswahlfeld am Beginn der Leiste. Dieses Auswahlfeld enthält alle verfügbaren Ein-/Ausgabemodule auf Ihrem System. Ein-/Ausgabemodule sind in &kde; eingebaute Programme, die zusätzliche Unterstützung für viele verschiedenen Protokolle für &ecco; und andere &kde;-Anwendungen bereitstellen.</para
 > 
 
 <para
 >Mit dem Ein-/Ausgabemodul <quote
 >fish</quote
-> zum Beispiel können Sie mit &dolphin; Dateien und Ordner auf einem entfernten Rechner verwalten, auf den der Zugriff über <acronym
+> zum Beispiel können Sie mit &ecco; Dateien und Ordner auf einem entfernten Rechner verwalten, auf den der Zugriff über <acronym
 >SSH</acronym
 > möglich ist. Dazu geben Sie <userinput
 >fish://username@remotehost</userinput
@@ -882,7 +883,7 @@ has all features from dolphin ?-->
 >Seitenleisten</title>
 
 <para
->Sie können in &dolphin; verschiedene Seitenleisten neben der Ordneransicht anzeigen lassen. Diese können unter <menuchoice
+>Sie können in &ecco; verschiedene Seitenleisten neben der Ordneransicht anzeigen lassen. Diese können unter <menuchoice
 ><guimenu
 >Ansicht</guimenu
 ><guisubmenu
@@ -907,7 +908,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Eintrag hinzufügen ...</guimenuitem
 > </menuchoice
-> aus dem Kontextmenü auswählen. Mit der ersten Möglichkeit erstellen Sie systemweite Lesezeichen. mit der zweiten können Sie den aktuellen Pfad in der Adressleiste oder einen anderen Ordner und auch ein Gerät hinzufügen. Es wird dann ein Dialog angezeigt, in dem Name, Ort und ein Symbol gewählt werden kann. Außerdem kann die Anzeige dieses Eintrags nur auf &dolphin; beschränkt werden. </para>
+> aus dem Kontextmenü auswählen. Mit der ersten Möglichkeit erstellen Sie systemweite Lesezeichen. mit der zweiten können Sie den aktuellen Pfad in der Adressleiste oder einen anderen Ordner und auch ein Gerät hinzufügen. Es wird dann ein Dialog angezeigt, in dem Name, Ort und ein Symbol gewählt werden kann. Außerdem kann die Anzeige dieses Eintrags nur auf &ecco; beschränkt werden. </para>
 
 <para
 >Durch Klicken mit der &RMBn; öffnen Sie ein Kontextmenü, um Einträge zu bearbeiten, hinzuzufügen, auszublenden oder zu entfernen. Im Kontextmenü kann ebenfalls die Symbolgröße aus vorgegebenen Werten gewählt und die Seitenleiste gesperrt bzw. entsperrt werden. </para>
@@ -933,7 +934,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Die Seitenleiste <guilabel
 >Ordner</guilabel
-> zeigt eine Baumstruktur des Dateisystems an. Hier werden nur Ordner angezeigt, keine Dateien. Wenn Sie mit der &LMBn; auf einen Ordner klicken, wird dieser Ordner in der Ordneransicht von &dolphin;geöffnet. </para>
+> zeigt eine Baumstruktur des Dateisystems an. Hier werden nur Ordner angezeigt, keine Dateien. Wenn Sie mit der &LMBn; auf einen Ordner klicken, wird dieser Ordner in der Ordneransicht von &ecco;geöffnet. </para>
 <para
 >Benutzen Sie <guilabel
 >Auf persönlichen Ordner beschränken</guilabel
@@ -947,7 +948,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Diese Seitenleiste beinhaltet ein Terminal, das mit dem in &dolphin; ausgewählten Ordner startet. Wird der angezeigte Ordner in &dolphin; gewechselt, so wechselt auch der Arbeitsordner im Terminal. Umgekehrt bewirkt ein Wechsel des Arbeitsordners im Terminal auch einen Ordnerwechsel in &dolphin;. Außerdem funktioniert die Ordner-Funktion des Terminals nur mit lokalen Ordnern, nicht über das Netzwerk. </para>
+>Diese Seitenleiste beinhaltet ein Terminal, das mit dem in &ecco; ausgewählten Ordner startet. Wird der angezeigte Ordner in &ecco; gewechselt, so wechselt auch der Arbeitsordner im Terminal. Umgekehrt bewirkt ein Wechsel des Arbeitsordners im Terminal auch einen Ordnerwechsel in &ecco;. Außerdem funktioniert die Ordner-Funktion des Terminals nur mit lokalen Ordnern, nicht über das Netzwerk. </para>
 
 </sect2>
 
@@ -958,7 +959,7 @@ context menu Icon Size? No different entries ?-->
 >Nützliche Tipps</title>
 
 <para
->Es folgen einige nützliche Tipps für den schnellen und effizienten Umgang mit &dolphin;. </para>
+>Es folgen einige nützliche Tipps für den schnellen und effizienten Umgang mit &ecco;. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -976,7 +977,7 @@ context menu Icon Size? No different entries ?-->
 <note>
     <para
 >Die Anzeige des zugehörigen Menüeintrags kann im <link linkend="preferences-dialog-context-menu"
->Kontextmenü von &dolphin;</link
+>Kontextmenü von &ecco;</link
 > ein- und ausgeschaltet werden. </para>
 </note>
 
@@ -987,7 +988,7 @@ context menu Icon Size? No different entries ?-->
 >Dateien filtern</title>
 
 <para
->Mit &dolphin; können Sie die Dateien im Arbeitsbereich mit Hilfe eines Suchmusters filtern lassen. Wenn Sie beispielsweise alle <acronym
+>Mit &ecco; können Sie die Dateien im Arbeitsbereich mit Hilfe eines Suchmusters filtern lassen. Wenn Sie beispielsweise alle <acronym
 >MP3</acronym
 >-Dateien im aktuellen Ordner angezeigt bekommen möchten, können Sie den Filter nach <quote
 >.mp3</quote
@@ -1016,7 +1017,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Suche nach Dateien und in Dateien</title>
 <para
->Mit &dolphin; können Sie nach Dateien und in Dateien suchen. Drücken Sie <keycombo action="simul"
+>Mit &ecco; können Sie nach Dateien und in Dateien suchen. Drücken Sie <keycombo action="simul"
 >&Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1048,7 +1049,7 @@ context menu Icon Size? No different entries ?-->
 >Dateinamen</guilabel
 > oder <guilabel
 >Dateiinhalt</guilabel
-> durchsucht werden. &dolphin; durchsucht die Ordner selbst, daher ist kein Index nötig.</para>
+> durchsucht werden. &ecco; durchsucht die Ordner selbst, daher ist kein Index nötig.</para>
 
 <para
 >Benutzen Sie das Speichersymbol, um eine Suche im Abschnitt <guilabel
@@ -1072,7 +1073,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Die schnellste Methode zum Einhängen von Geräten ist es, auf das Gerätesymbol in der Seitenleiste <guilabel
 >Orte</guilabel
-> zu klicken. Dadurch wird das Gerät eingebunden und in &dolphin; geöffnet. </para>
+> zu klicken. Dadurch wird das Gerät eingebunden und in &ecco; geöffnet. </para>
 
 </sect2>
 
@@ -1081,7 +1082,7 @@ context menu Icon Size? No different entries ?-->
 >Aktionen rückgängig machen</title>
 
 <para
->&dolphin; kann bestimmte Tätigkeiten wieder rückgängig machen. Wenn Sie beispielsweise eine Datei in den Papierkorb geworfen haben, kann &dolphin; diese wieder an die ursprüngliche Stelle zurückholen. Um eine Aktion rückgängig zu machen, wählen Sie im Menü <menuchoice
+>&ecco; kann bestimmte Tätigkeiten wieder rückgängig machen. Wenn Sie beispielsweise eine Datei in den Papierkorb geworfen haben, kann &ecco; diese wieder an die ursprüngliche Stelle zurückholen. Um eine Aktion rückgängig zu machen, wählen Sie im Menü <menuchoice
 > <guimenu
 >Bearbeiten</guimenu
 > <guimenuitem
@@ -1101,7 +1102,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Umbenennen mehrerer Dateien</title>
 <para
->&dolphin; kann mehrere Dateien gleichzeitig umbenennen. Jede Datei wird den gleichen Dateinamen und eine angehängte Nummer erhalten. Die Nummerierung ist von der Anzahl ausgewählter Dateien für das Umbenennen abhängig. Beispiel: Bild1.jpg, Bild2.jpg, Bild3.jpg. Diese Funktion ist nützlich, um &eg; Bilder, die mit einer Digitalkamera aufgenommen wurden, zu nummerieren. </para>
+>&ecco; kann mehrere Dateien gleichzeitig umbenennen. Jede Datei wird den gleichen Dateinamen und eine angehängte Nummer erhalten. Die Nummerierung ist von der Anzahl ausgewählter Dateien für das Umbenennen abhängig. Beispiel: Bild1.jpg, Bild2.jpg, Bild3.jpg. Diese Funktion ist nützlich, um &eg; Bilder, die mit einer Digitalkamera aufgenommen wurden, zu nummerieren. </para>
 <!--double click-->
 <para
 >Um mehrere Dateien umzubenennen müssen Sie zuerst die Dateien auswählen, die Sie umbenennen möchten. Dies können Sie &eg; durch Markieren mit der Maus erreichen, oder indem Sie &Ctrl; gedrückt halten und die gewünschten Dateien der Reihe nach anklicken (siehe <link linkend="selection"
@@ -1151,21 +1152,21 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->&dolphin; einrichten</title>
+>&ecco; einrichten</title>
 
 <para
->&dolphin; unterscheidet zwei Arten von Einstellungen: <itemizedlist>
+>&ecco; unterscheidet zwei Arten von Einstellungen: <itemizedlist>
 
 <listitem
 ><para
->Einstellungen für das allgemeine Verhalten von &dolphin;. Diese können im <link linkend="preferences-dialog"
+>Einstellungen für das allgemeine Verhalten von &ecco;. Diese können im <link linkend="preferences-dialog"
 >Einrichtungsdialog</link
 > geändert werden. </para
 ></listitem>
 
 <listitem
 ><para
->Einstellungen, die festlegen, wie Ordnerinhalte in &dolphin; angezeigt werden. Diese Einstellungen werden <link linkend="view-properties"
+>Einstellungen, die festlegen, wie Ordnerinhalte in &ecco; angezeigt werden. Diese Einstellungen werden <link linkend="view-properties"
 >Anzeigestile</link
 > genannt und können durch Knöpfe in der Werkzeugleiste, im Menü <guimenu
 >Ansicht</guimenu
@@ -1184,13 +1185,13 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->Der Einstellungsdialog von &dolphin;</title>
+>Der Einstellungsdialog von &ecco;</title>
 <para
 >Der Einstellungsdialog wird über <menuchoice
 ><guimenu
 >Einstellungen</guimenu
 > <guimenuitem
->&dolphin; einrichten ...</guimenuitem
+>&ecco; einrichten ...</guimenuitem
 ></menuchoice
 > in der Menüleiste geöffnet. Die Einstellungen sind in mehrere Gruppen eingeteilt, die durch einen Klick auf das jeweilige Symbol auf der linken Seite des Dialogs zu erreichen sind. </para>
 
@@ -1208,9 +1209,9 @@ context menu Icon Size? No different entries ?-->
 >Allgemein</title>
 
 <para
->Diese Gruppe beinhaltet Einstellungen, die das allgemeine Verhalten von &dolphin; betreffen. Die Gruppe ist in vier Untergruppen unterteilt, die über die Reiter oben erreicht werden können. <screenshot>
+>Diese Gruppe beinhaltet Einstellungen, die das allgemeine Verhalten von &ecco; betreffen. Die Gruppe ist in vier Untergruppen unterteilt, die über die Reiter oben erreicht werden können. <screenshot>
 <screeninfo
->Bildschirmfoto der Allgemeinen Einstellungen in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Allgemeinen Einstellungen in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1221,7 +1222,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Allgemeine Einstellungen in &dolphin;s Einrichtungsdialog.</para
+>Allgemeine Einstellungen in &ecco;s Einrichtungsdialog.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1358,9 +1359,9 @@ context menu Icon Size? No different entries ?-->
 >Verschieben von Dateien und Ordnern in den Papierkorb</guilabel
 > und <guilabel
 >Löschen von Dateien und Ordnern</guilabel
-> werden für alle Dateioperationen in &dolphin;, &konqueror;, &gwenview; und allen &kde;-Anwendungen, die den &kde;-Dateidialog benutzen, verwendet, die Einstellung <guilabel
->Schließen von &dolphin;-Fenstern mit Unterfenstern</guilabel
-> betrifft nur &dolphin;.</para
+> werden für alle Dateioperationen in &ecco;, &konqueror;, &gwenview; und allen &kde;-Anwendungen, die den &kde;-Dateidialog benutzen, verwendet, die Einstellung <guilabel
+>Schließen von &ecco;-Fenstern mit Unterfenstern</guilabel
+> betrifft nur &ecco;.</para
 ></warning>
 </sect3>
 
@@ -1405,9 +1406,9 @@ context menu Icon Size? No different entries ?-->
 >Start</title>
 
 <para
->Hier finden Sie alle Einstellungen für das Erscheinungsbild beim Start von &dolphin;. <screenshot>
+>Hier finden Sie alle Einstellungen für das Erscheinungsbild beim Start von &ecco;. <screenshot>
 <screeninfo
->Bildschirmfoto der Einstellungen für den Start in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Einstellungen für den Start in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1418,7 +1419,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Einstellungen für den Start in &dolphin;s Einrichtungsdialog</para
+>Einstellungen für den Start in &ecco;s Einrichtungsdialog</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1437,19 +1438,19 @@ context menu Icon Size? No different entries ?-->
 <itemizedlist>
     <listitem>
         <para
->Wenn &dolphin; von der &GUI; oder der Befehlszeile ohne &URL; gestartet wird, wird die Sitzung wiederhergestellt.</para>
+>Wenn &ecco; von der &GUI; oder der Befehlszeile ohne &URL; gestartet wird, wird die Sitzung wiederhergestellt.</para>
     </listitem>
     <listitem>
         <para
->Beim Neustart mit einer &dolphin;-Instanz wird die Sitzung wiederhergestellt.</para>
+>Beim Neustart mit einer &ecco;-Instanz wird die Sitzung wiederhergestellt.</para>
     </listitem>
     <listitem>
         <para
->Wenn &dolphin; mit &URL;s gestartet wird, zeigt das Fenster diese &URL;s und die vorherige Sitzung wird nicht wieder hergestellt.</para>
+>Wenn &ecco; mit &URL;s gestartet wird, zeigt das Fenster diese &URL;s und die vorherige Sitzung wird nicht wieder hergestellt.</para>
     </listitem>
     <listitem>
         <para
->Wenn &dolphin; bereits ausgeführt und ein neues Fenster geöffnet wird, enthält das neue Fenster die gleiche &URL; in einer nicht geteilten Ansicht wie die vorher geöffnete Instanz von &dolphin;.</para>
+>Wenn &ecco; bereits ausgeführt und ein neues Fenster geöffnet wird, enthält das neue Fenster die gleiche &URL; in einer nicht geteilten Ansicht wie die vorher geöffnete Instanz von &ecco;.</para>
     </listitem>
 </itemizedlist>
 <para
@@ -1465,7 +1466,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >Starten mit geteilter Ansicht</guilabel
 > legt fest, ob die <link linkend="dolphin-view"
->&dolphin;-Ansicht</link
+>&ecco;-Ansicht</link
 > beim Start oder für Fenster geteilt ist. </para
 ></listitem>
 
@@ -1491,7 +1492,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 >Mit <guilabel
 >Neue Ordner in Unterfenstern öffnen</guilabel
-> stellen Sie ein, dass ein neuer Ordner in einem neuen Unterfenster der aktuellen Instanz von &dolphin; beim externen Aufruf geöffnet wird. In der Voreinstellung ist dies aktiviert. Ist diese Einstellung ausgeschaltet, werden neue Ordner in neuen Instanzen von &dolphin; geöffnet. </para
+> stellen Sie ein, dass ein neuer Ordner in einem neuen Unterfenster der aktuellen Instanz von &ecco; beim externen Aufruf geöffnet wird. In der Voreinstellung ist dies aktiviert. Ist diese Einstellung ausgeschaltet, werden neue Ordner in neuen Instanzen von &ecco; geöffnet. </para
 ></listitem>
 
 <listitem
@@ -1523,7 +1524,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Diese Gruppe beinhaltet Einstellungen, die das Verhalten der Modi der Ordneransicht betreffen. Die drei Ansichtsmodi (Symbole, Kompakt, und Details) sind über die entsprechenden Reiter oben zu erreichen. <screenshot>
 <screeninfo
->Bildschirmfoto der Einstellungen für Symbole in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Einstellungen für Symbole in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1534,7 +1535,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Einstellungen für die Ansichtsmodi in &dolphin;s Einrichtungsdialog</para
+>Einstellungen für die Ansichtsmodi in &ecco;s Einrichtungsdialog</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1659,7 +1660,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Diese Gruppe beinhaltet Einstellungen, die die Navigation in der Ordnerstruktur und in Archiven betreffen. <screenshot>
 <screeninfo
->Bildschirmfoto der Navigations-Einstellungen in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Navigations-Einstellungen in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1670,7 +1671,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Navigations-Einstellungen in &dolphin;s Einrichtungsdialog.</para
+>Navigations-Einstellungen in &ecco;s Einrichtungsdialog.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1692,7 +1693,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 >Wenn <guilabel
 >Archive als Ordner öffnen</guilabel
-> aktiviert ist, werden Archive in &dolphin; statt in einer externen Anwendung geöffnet. </para
+> aktiviert ist, werden Archive in &ecco; statt in einer externen Anwendung geöffnet. </para
 ></listitem>
 
 <listitem
@@ -1715,11 +1716,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Diese Gruppe beinhaltet eine Liste mit Diensten, die unter dem Eintrag <guisubmenu
 >Aktionen</guisubmenu
-> in &dolphin;s Kontextmenü angezeigt werden, das erscheint wenn Sie eine Datei oder einen Ordner mit der &RMBn; anklicken. </para>
+> in &ecco;s Kontextmenü angezeigt werden, das erscheint wenn Sie eine Datei oder einen Ordner mit der &RMBn; anklicken. </para>
 
 <screenshot>
 <screeninfo
->Bildschirmfoto der Einstellungen für das Dienstmenü in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Einstellungen für das Dienstmenü in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1730,7 +1731,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Einstellungen für die Dienste in &dolphin;s Einrichtungsdialog</para
+>Einstellungen für die Dienste in &ecco;s Einrichtungsdialog</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1740,7 +1741,7 @@ context menu Icon Size? No different entries ?-->
 >Neue Dienste herunterladen ...</guibutton
 > können Sie zusätzliche Dienste für das Kontextmenü installieren. </para>
 <para
->Wenn Sie die &dolphin;-Module für <guilabel
+>Wenn Sie die &ecco;-Module für <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1772,7 +1773,7 @@ context menu Icon Size? No different entries ?-->
 >Hier duplizieren</guimenuitem
 > im Kontextmenü angezeigt werden. </para>
 <para
->Sie müssen &dolphin; neu starten, um die Änderungen an einigen dieser Einstellungen zu aktivieren. </para>
+>Sie müssen &ecco; neu starten, um die Änderungen an einigen dieser Einstellungen zu aktivieren. </para>
 
 </sect2>
 
@@ -1783,7 +1784,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Diese Gruppe beinhaltet Einstellungen, die das Verhalten des Papierkorbs betreffen. <screenshot>
 <screeninfo
->Bildschirmfoto der Einstellungen für den Papierkorb in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Einstellungen für den Papierkorb in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1794,7 +1795,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Einstellungen für den Papierkorb in &dolphin;s Einrichtungsdialog</para
+>Einstellungen für den Papierkorb in &ecco;s Einrichtungsdialog</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1822,9 +1823,9 @@ context menu Icon Size? No different entries ?-->
 >Benutzer-Feedback</title>
 
 <para
->Diese Gruppe enthält Einstellungen, die die Weitergabe von Informationen über die Nutzung von &dolphin; an seine Entwickler betreffen. <screenshot>
+>Diese Gruppe enthält Einstellungen, die die Weitergabe von Informationen über die Nutzung von &ecco; an seine Entwickler betreffen. <screenshot>
 <screeninfo
->Bildschirmfoto der Einstellungen für Benutzer-Feedback in &dolphin;s Einrichtungsdialog</screeninfo>
+>Bildschirmfoto der Einstellungen für Benutzer-Feedback in &ecco;s Einrichtungsdialog</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1835,7 +1836,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Einstellungen für Benutzer-Feedback in &dolphin;s Einrichtungsdialog.</para
+>Einstellungen für Benutzer-Feedback in &ecco;s Einrichtungsdialog.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1844,7 +1845,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Wenn Sie möchten, können ein Feedback zu &dolphin; abgeben. Verwenden Sie die Schieberegler, um den Grad Ihrer Beteiligung einzustellen. </para
+>Wenn Sie möchten, können ein Feedback zu &ecco; abgeben. Verwenden Sie die Schieberegler, um den Grad Ihrer Beteiligung einzustellen. </para
 ></listitem>
 
 </itemizedlist>
@@ -1883,7 +1884,7 @@ context menu Icon Size? No different entries ?-->
 >Vorschauen &ndash; Sollen Vorschaubilder anstelle von Symbolen (entsprechend den Einstellungen in der <link linkend="preferences-dialog-general-previews"
 >Karteikarte <guilabel
 >Vorschauen</guilabel
-> der allgemeinen Einstellungen von &dolphin;</link
+> der allgemeinen Einstellungen von &ecco;</link
 >) angezeigt werden? </para
 ></listitem>
 
@@ -1960,7 +1961,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->Die Menüleiste im Hauptfenster von &dolphin;</title>
+>Die Menüleiste im Hauptfenster von &ecco;</title>
 
 <sect2>
 <title
@@ -1992,7 +1993,7 @@ context menu Icon Size? No different entries ?-->
     <para
 >Sie können eigene Einträge für das Untermenü <guisubmenu
 >Neu erstellen</guisubmenu
-> anlegen. Dazu verwenden Sie Dateien aus dem <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates"
+> anlegen. Dazu verwenden Sie Dateien aus dem <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates"
 >KIO-Quelltextarchiv</ulink
 > als Referenz. Speichern Sie die geänderte <filename role="extension"
 >.desktop</filename
@@ -2000,7 +2001,7 @@ context menu Icon Size? No different entries ?-->
 >.local/share/templates</filename
 > in Ihrem Persönlichen Ordner. Die Adresse können Sie einer &konsole; mit dem Befehl <userinput
 >kf5-config --path templates</userinput
-> ermitteln. Starten Sie dann &dolphin; neu. </para>
+> ermitteln. Starten Sie dann &ecco; neu. </para>
 </note>
 </listitem>
 </varlistentry>
@@ -2023,7 +2024,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Öffnet den aktuellen Ordner in einem neuen &dolphin;-Fenster.</action
+>Öffnet den aktuellen Ordner in einem neuen &ecco;-Fenster.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2179,7 +2180,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->Diese Aktion hebt ein Verknüpfungsziel in einem neuen &dolphin;-Fenster hervor. </para
+>Diese Aktion hebt ein Verknüpfungsziel in einem neuen &ecco;-Fenster hervor. </para
 ></listitem>
 </varlistentry>
 
@@ -2249,7 +2250,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Beendet &dolphin;.</action
+>Beendet &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2284,7 +2285,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Macht die zuletzt durchgeführte Aktion von &dolphin; rückgängig.</action
+>Macht die zuletzt durchgeführte Aktion von &ecco; rückgängig.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3145,7 +3146,7 @@ context menu Icon Size? No different entries ?-->
 ></title
 > 
 <para
->&dolphin; benutzt die bekannten &kde;-Menüeinträge <guimenu
+>&ecco; benutzt die bekannten &kde;-Menüeinträge <guimenu
 >Einstellungen</guimenu
 > und <guimenu
 >Hilfe</guimenu
@@ -3167,26 +3168,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->Hat &dolphin; &konqueror; ersetzt?</para>
+>Hat &ecco; &konqueror; ersetzt?</para>
 </question>
 <answer>
 <para
->&dolphin; ist nicht als Ersatz für &konqueror; gedacht: &konqueror; ist ein Webbrowser und universeller Dateibetrachter, der unter anderem Textdokumente, Ordner und noch vieles mehr anzeigen kann. Dagegen ist &dolphin; auf den Einsatz als Dateiverwaltung optimiert. Durch diesen Ansatz kann die Bedienoberfläche ganz auf den Einsatzzweck als Dateiverwaltung optimiert werden. </para>
+>&ecco; ist nicht als Ersatz für &konqueror; gedacht: &konqueror; ist ein Webbrowser und universeller Dateibetrachter, der unter anderem Textdokumente, Ordner und noch vieles mehr anzeigen kann. Dagegen ist &ecco; auf den Einsatz als Dateiverwaltung optimiert. Durch diesen Ansatz kann die Bedienoberfläche ganz auf den Einsatzzweck als Dateiverwaltung optimiert werden. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Wie kann ich bei der Entwicklung von &dolphin; behilflich sein?</para>
+>Wie kann ich bei der Entwicklung von &ecco; behilflich sein?</para>
 </question>
 <answer>
 <para
->Am einfachsten ist es, die Entwickler-Mailingliste <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> zu abonnieren und eine E-Mail an diese Entwickler-Mailingliste von &dolphin; zu schreiben. Geben Sie an, was Sie tun und wieviel Zeit Sie aufwenden können, werden Ihnen die Entwickler Ihnen antworten, welche Aufgaben Sie im Projekt übernehmen können. Um bei der Dokumentation zu helfen, schicken Sie eine E-Mail an die Mailingliste des <ulink url="mailto:kde-doc-english@kde.org"
->&kde;-Dokumentationsteams</ulink
->.org. </para>
+>Am einfachsten ist es, einen Pull-Request an das <ulink url="https://github.com/Sonic-DE/sonic-ecco">Repository von &ecco;</ulink> auf GitHub zu senden. Um bei der Dokumentation zu helfen, senden Sie bitte einen Pull-Request an das <ulink url="https://github.com/Sonic-DE/sonic-docs">Repository der SonicDE-Dokumentation</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3197,23 +3194,18 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Das &kde;-Ticketsystem für Fehlerberichte finden Sie unter <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
+>Fehlerberichte werden offiziell im Issue-Tracker von &ecco; eingereicht. Sie finden ihn unter <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Wie kann ich einen Wunsch zu Dolphin äußern?</para>
+>Wie kann ich einen Wunsch zu Ecco äußern?</para>
 </question>
 <answer>
 <para
->Wünsche werden wie Fehlerberichte unter <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
-> gemeldet. </para>
-
+>Wünsche werden wie Fehlerberichte im Issue-Tracker von &ecco; eingereicht. Sie finden ihn unter <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 
 </qandaentry>
@@ -3226,7 +3218,7 @@ context menu Icon Size? No different entries ?-->
 >Danksagungen und Lizenz</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Program copyright 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

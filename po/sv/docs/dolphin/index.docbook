@@ -3,13 +3,14 @@
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % Swedish "INCLUDE"
 ><!-- change language only here -->
+  <!ENTITY ecco "<application>Ecco</application>">
 ]>
 
 <book id="dolphin" lang="&language;">
 
 <bookinfo>
 <title
->Handbok &dolphin;</title>
+>Handbok &ecco;</title>
 
 <authorgroup>
 <author
@@ -127,14 +128,14 @@
 
 <abstract>
 <para
->&dolphin; är den normala filhanterare av &kde; konstruerad med huvudsakligt fokus på användbarhet. </para>
+>&ecco; är den normala filhanterare av SonicDE konstruerad med huvudsakligt fokus på användbarhet. </para>
 </abstract>
 
 <keywordset>
 <keyword
 >KDE</keyword>
 <keyword
->Dolphin</keyword>
+>Ecco</keyword>
 <keyword
 >Filhanterare</keyword>
 <keyword
@@ -150,13 +151,13 @@
 >Inledning</title>
 
 <para
->&dolphin; är den normala filhanterare i &plasma; med målet att förbättra användbarheten på användargränssnittets nivå. &dolphin; fokuserar bara på att vara en filhanterare, medan &konqueror;, som var &kde;:s normala filhanterar i &kde; 3 och fortfarande kan användas för filhantering, är ett generellt visningsprogram för många filtyper. </para>
+>&ecco; är den normala filhanterare i SonicDE med målet att förbättra användbarheten på användargränssnittets nivå. &ecco; fokuserar bara på att vara en filhanterare, medan &konqueror;, som var &kde;:s normala filhanterar i &kde; 3 och fortfarande kan användas för filhantering, är ett generellt visningsprogram för många filtyper. </para>
 
 <para
 >This design approach allows the developers to concentrate on optimizing the user interface for the specific task of file management. </para>
 
 <para
->Rapportera gärna eventuella problem eller önskemål om funktioner till &dolphin;s upphovsman via dialogrutan för felrapportering. Den kan antingen kommas åt via knappen <guibutton
+>Rapportera gärna eventuella problem eller önskemål om funktioner till &ecco;s upphovsman via dialogrutan för felrapportering. Den kan antingen kommas åt via knappen <guibutton
 >Styrning</guibutton
 > till höger om verktygsraden i standardläget utan menyrad, eller från menyn <menuchoice
 ><guimenu
@@ -170,29 +171,29 @@
 
 <chapter id="using-dolphin">
 <title
->Använda &dolphin;</title>
+>Använda &ecco;</title>
 
 <sect1 id="dolphin-user-interface">
 <title
->&dolphin;s användargränssnitt</title>
+>&ecco;s användargränssnitt</title>
 
 <para
->Skärmbilden nedan visar &dolphin;s normala användargränssnitt: </para>
+>Skärmbilden nedan visar &ecco;s normala användargränssnitt: </para>
 
 <screenshot>
 <screeninfo
->Skärmbild av &dolphin;s normala användargränssnitt</screeninfo>
+>Skärmbild av &ecco;s normala användargränssnitt</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="default-ui.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->&dolphin;s normala användargränssnitt.</phrase>
+>&ecco;s normala användargränssnitt.</phrase>
 </textobject>
 <caption
 ><para
->&dolphin;s normala användargränssnitt.</para
+>&ecco;s normala användargränssnitt.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -219,7 +220,7 @@
 > i huvudmenyn. </para>
 <screenshot>
 <screeninfo
->Skärmbild av &dolphin;s verktygsrad</screeninfo>
+>Skärmbild av &ecco;s verktygsrad</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar.png" format="PNG"/>
@@ -312,7 +313,7 @@
 
 <sect1 id="dolphin-view">
 <title
->&dolphin;s vy</title>
+>&ecco;s vy</title>
 
 <sect2 id="dolphin-view-using">
 <title
@@ -342,16 +343,16 @@
 
 <listitem
 ><para
->Om vänsterknappen hålls nere på ett objekt, men inte släpps omedelbart, kan objektet dras och släppas på en annan katalog i den aktuella vyn eller i en annan &dolphin;-vy (i ett annat &dolphin;-fönster eller i samma fönster om vyn är delad, se nedan) för att flytta det, kopiera det eller skapa en symbolisk länk. Objekt kan till och med släppas på ett annat program för att öppna dem i det programmet. </para
+>Om vänsterknappen hålls nere på ett objekt, men inte släpps omedelbart, kan objektet dras och släppas på en annan katalog i den aktuella vyn eller i en annan &ecco;-vy (i ett annat &ecco;-fönster eller i samma fönster om vyn är delad, se nedan) för att flytta det, kopiera det eller skapa en symbolisk länk. Objekt kan till och med släppas på ett annat program för att öppna dem i det programmet. </para
 ></listitem>
 
 </itemizedlist>
 <para
->&dolphin; kommer ihåg tidigare besökta kataloger. För att gå bakåt eller framåt i historiken kan motsvarande knappar i verktygsraden användas: </para>
+>&ecco; kommer ihåg tidigare besökta kataloger. För att gå bakåt eller framåt i historiken kan motsvarande knappar i verktygsraden användas: </para>
 
 <screenshot>
 <screeninfo
->Skärmbild av &dolphin;s verktygsrad</screeninfo>
+>Skärmbild av &ecco;s verktygsrad</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-navigation.png" format="PNG"/>
@@ -377,14 +378,14 @@
 
 <sect2 id="dolphin-view-appearance">
 <title
->&dolphin;s vyutseende</title>
+>&ecco;s vyutseende</title>
 
 <para
 >Verktygsraden innehåller knappar för att styra vyns utseende: </para>
 
 <screenshot>
 <screeninfo
->Skärmbild av &dolphin;s verktygsrad</screeninfo>
+>Skärmbild av &ecco;s verktygsrad</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="toolbar-view-appearance.png" format="PNG"/>
@@ -416,7 +417,7 @@
 >Visningslägen</title>
 
 <para
->De första tre knapparna i skärmbilden ovan byter mellan &dolphin;s visningslägen. <itemizedlist>
+>De första tre knapparna i skärmbilden ovan byter mellan &ecco;s visningslägen. <itemizedlist>
 
 <listitem
 ><para
@@ -511,7 +512,7 @@
 <title
 >Information i vyn</title>
 <para
->&dolphin; visar minst en ikon och ett namn för varje objekt i alla visningslägen. Genom att använda <guisubmenu
+>&ecco; visar minst en ikon och ett namn för varje objekt i alla visningslägen. Genom att använda <guisubmenu
 >Ytterligare information</guisubmenu
 > i menyn <guimenu
 >Visa</guimenu
@@ -731,7 +732,7 @@ has all features from dolphin ?-->
 >Platsraden</title>
 
 <para
->Platsraden, som finns ovanför &dolphin;s vy, visar sökvägen till arbetskatalogen. Platsraden har två lägen: </para>
+>Platsraden, som finns ovanför &ecco;s vy, visar sökvägen till arbetskatalogen. Platsraden har två lägen: </para>
 
 <sect2 id="location-bar-bread-crumb">
 <title
@@ -796,13 +797,13 @@ has all features from dolphin ?-->
 >Använda I/O-slavar</title>
 
 <para
->Om platsraden är tom i redigerbart läge, visas en kombinationsruta framför raden som listar alla tillgängliga I/O-slavar på systemet. I/O-slavar är program inbyggda i &kde; som lägger till stöd för många olika protokoll i &dolphin; och andra &kde;-program.</para
+>Om platsraden är tom i redigerbart läge, visas en kombinationsruta framför raden som listar alla tillgängliga I/O-slavar på systemet. I/O-slavar är program inbyggda i &kde; som lägger till stöd för många olika protokoll i &ecco; och andra &kde;-program.</para
 > 
 
 <para
 >Exempelvis med I/O-slaven <quote
 >fish</quote
-> kan &dolphin; användas för att hantera filer och kataloger på en fjärrdator som är tillgänglig via <acronym
+> kan &ecco; användas för att hantera filer och kataloger på en fjärrdator som är tillgänglig via <acronym
 >SSH</acronym
 >. För att göra det skulle du skriva <userinput
 >fish://användarnamn@fjärrdator</userinput
@@ -884,7 +885,7 @@ has all features from dolphin ?-->
 >Paneler</title>
 
 <para
->&dolphin; tillåter att ett antal paneler placeras intill vyn. De kan aktiveras med <menuchoice
+>&ecco; tillåter att ett antal paneler placeras intill vyn. De kan aktiveras med <menuchoice
 ><guimenu
 >Visa</guimenu
 > <guisubmenu
@@ -911,7 +912,7 @@ context menu Icon Size? No different entries ?-->
 ><guimenuitem
 >Lägg till post...</guimenuitem
 ></menuchoice
-> i den sammanhangsberoende menyn. Den första metoden skapar ett systemomfattande bokmärke, medan den andra kan användas för att lägga till aktuell sökväg i platsraden eller vilken katalog eller enhet som önskas. En dialogruta visas där beteckning, plats och ikon kan redigeras, och användning av posten kan begränsas till att gälla &dolphin;. </para>
+> i den sammanhangsberoende menyn. Den första metoden skapar ett systemomfattande bokmärke, medan den andra kan användas för att lägga till aktuell sökväg i platsraden eller vilken katalog eller enhet som önskas. En dialogruta visas där beteckning, plats och ikon kan redigeras, och användning av posten kan begränsas till att gälla &ecco;. </para>
 
 <para
 >Ett högerklick visar den sammanhangsberoende menyn för att redigera, lägga till, dölja eller ta bort poster, ändra ikonstorleken till något av de fördefinierade värdena, samt låsa eller låsa upp panelerna. </para>
@@ -937,7 +938,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Panelen <guilabel
 >Kataloger</guilabel
-> visar en trädstrukturvy av filsystemet. Den visar bara kataloger. Genom att klicka på en katalog med vänster musknapp, visas katalogen i &dolphin;s vy. </para>
+> visar en trädstrukturvy av filsystemet. Den visar bara kataloger. Genom att klicka på en katalog med vänster musknapp, visas katalogen i &ecco;s vy. </para>
 <para
 >Använd  <guilabel
 >Begränsa till hemkatalog</guilabel
@@ -951,7 +952,7 @@ context menu Icon Size? No different entries ?-->
 >Terminal</title>
 
 <para
->Panelen innehåller en terminal. Terminalen öppnas med den katalog som för närvarande visas i &dolphin;s vy. Ändras katalog i &dolphin;s aktiva vy, uppdateras terminalens arbetskatalog. Att byta katalog i terminalen uppdaterar arbetskatalogen i &dolphin;s vy. Terminalen fungerar bara med lokala medier. </para>
+>Panelen innehåller en terminal. Terminalen öppnas med den katalog som för närvarande visas i &ecco;s vy. Ändras katalog i &ecco;s aktiva vy, uppdateras terminalens arbetskatalog. Att byta katalog i terminalen uppdaterar arbetskatalogen i &ecco;s vy. Terminalen fungerar bara med lokala medier. </para>
 
 </sect2>
 
@@ -962,7 +963,7 @@ context menu Icon Size? No different entries ?-->
 >Snabbtips</title>
 
 <para
->Det följande är ett antal tips för att spara tid när &dolphin; används. </para>
+>Det följande är ett antal tips för att spara tid när &ecco; används. </para>
 
 <sect2 id="quick-bookmarking">
 <title
@@ -980,7 +981,7 @@ context menu Icon Size? No different entries ?-->
 <note>
     <para
 >Synlighet för motsvarande menyalternativ kan ändras med <link linkend="preferences-dialog-context-menu"
->inställningar av &dolphin;s sammanhangsberoende meny</link
+>inställningar av &ecco;s sammanhangsberoende meny</link
 >. </para>
 </note>
 
@@ -991,7 +992,7 @@ context menu Icon Size? No different entries ?-->
 >Filtrera filer</title>
 
 <para
->&dolphin; klarar av att filtrera filer, dvs. bara visa de objekt i vyn vars namn innehåller en given text. Om du till exempel bara vill visa <acronym
+>&ecco; klarar av att filtrera filer, dvs. bara visa de objekt i vyn vars namn innehåller en given text. Om du till exempel bara vill visa <acronym
 >MP3</acronym
 >-filer i en katalog, skulle du kunna filtrera med <quote
 >.mp3</quote
@@ -1020,7 +1021,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Leta rätt på filer och sökning i filer</title>
 <para
->&dolphin; klarar av att söka efter filer och efter innehåll i filer. Genom att trycka på <keycombo action="simul"
+>&ecco; klarar av att söka efter filer och efter innehåll i filer. Genom att trycka på <keycombo action="simul"
 >&Ctrl;<keycap
 >F</keycap
 ></keycombo
@@ -1050,7 +1051,7 @@ context menu Icon Size? No different entries ?-->
 >Filnamn</guilabel
 > eller i <guilabel
 >Filinnehåll</guilabel
->. &dolphin; söker direkt i katalogerna, så inget index behövs.</para>
+>. &ecco; söker direkt i katalogerna, så inget index behövs.</para>
 
 <para
 >Använd ikonen Spara för att spara en sökning i sektionen <guilabel
@@ -1074,7 +1075,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Ett snabbt sätt att montera lagringsmedia är att klicka på enheten i panelen <guilabel
 >Platser</guilabel
->. Det monterar och öppnar enheten i &dolphin;. </para>
+>. Det monterar och öppnar enheten i &ecco;. </para>
 
 </sect2>
 
@@ -1083,7 +1084,7 @@ context menu Icon Size? No different entries ?-->
 >Ångra åtgärder</title>
 
 <para
->&dolphin; klarar av att ångra ändringar du har gjort av filer. Om du till exempel flyttade en fil till papperskorgen kan &dolphin; ångra det och flytta tillbaka filen till den ursprungliga platsen. Tryck på <keycombo action="simul"
+>&ecco; klarar av att ångra ändringar du har gjort av filer. Om du till exempel flyttade en fil till papperskorgen kan &ecco; ångra det och flytta tillbaka filen till den ursprungliga platsen. Tryck på <keycombo action="simul"
 >&Ctrl;<keycap
 >Z</keycap
 ></keycombo
@@ -1103,7 +1104,7 @@ context menu Icon Size? No different entries ?-->
 <title
 >Byta namn på en mängd filer</title>
 <para
->&dolphin; klarar av att byta namn på ett antal filer samtidigt. Varje fil får angivet filnamn, inklusive ett tal, t.ex. bild1.jpg, bild2.jpg, bild3.jpg. Det kan t.ex. vara användbart för fotografier tagna med en digitalkamera. </para>
+>&ecco; klarar av att byta namn på ett antal filer samtidigt. Varje fil får angivet filnamn, inklusive ett tal, t.ex. bild1.jpg, bild2.jpg, bild3.jpg. Det kan t.ex. vara användbart för fotografier tagna med en digitalkamera. </para>
 <!--double click-->
 <para
 >Om du vill byta namn på flera filer, markera först filerna som ska bytas namn på. Det kan göras genom att hålla nere vänster musknapp och rita en rektangel över filerna som ska bytas namn på, eller genom att hålla nere &Ctrl; och klicka på varje fil som ska bytas namn på (se <link linkend="selection"
@@ -1153,27 +1154,27 @@ context menu Icon Size? No different entries ?-->
 
 <chapter id="configuring-dolphin">
 <title
->Anpassa &dolphin;</title>
+>Anpassa &ecco;</title>
 
 <para
->&dolphin; skiljer på två olika sorters inställningar: <itemizedlist>
+>&ecco; skiljer på två olika sorters inställningar: <itemizedlist>
 
 <listitem
 ><para
->Inställningar som påverkar det allmänna beteendet hos &dolphin;. De kan ställas in med <link linkend="preferences-dialog"
+>Inställningar som påverkar det allmänna beteendet hos &ecco;. De kan ställas in med <link linkend="preferences-dialog"
 >inställningsdialogrutan</link
 >. </para
 ></listitem>
 
 <listitem
 ><para
->Inställningar som bestämmer hur innehållet i en katalog visas i &dolphin;. Inställningarna kallas <link linkend="view-properties"
+>Inställningar som bestämmer hur innehållet i en katalog visas i &ecco;. Inställningarna kallas <link linkend="view-properties"
 >visningsstilar</link
 > och kan styras med knappar i verktygsraden, via menyn <guimenu
 >Visa</guimenu
 > och med dialogrutan <link linkend="view-properties-dialog"
 >Visningsstil</link
->. I den normala inställningen använder alla kataloger samma visningsstil, men &dolphin; kan också ställas in att komma ihåg varje katalogs visningsstil separat på sidan <link linkend="preferences-dialog-general-behavior"
+>. I den normala inställningen använder alla kataloger samma visningsstil, men &ecco; kan också ställas in att komma ihåg varje katalogs visningsstil separat på sidan <link linkend="preferences-dialog-general-behavior"
 ><quote
 >Allmänt</quote
 > i inställningarna</link
@@ -1186,15 +1187,15 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="preferences-dialog">
 <title
->&dolphin;s inställningsdialogruta</title>
+>&ecco;s inställningsdialogruta</title>
 <para
 >Inställningsdialogrutan öppnas via <menuchoice
 ><guimenu
 >Inställningar</guimenu
 ><guimenuitem
->Anpassa &dolphin;...</guimenuitem
+>Anpassa &ecco;...</guimenuitem
 ></menuchoice
-> i menyraden i &dolphin;s huvudfönster. Inställningarna är uppdelade i flera sidor, som kan kommas åt genom att klicka på motsvarande ikon till vänster i dialogrutan. </para>
+> i menyraden i &ecco;s huvudfönster. Inställningarna är uppdelade i flera sidor, som kan kommas åt genom att klicka på motsvarande ikon till vänster i dialogrutan. </para>
 
 <para
 >Alla inställningar utom sidan <guilabel
@@ -1210,9 +1211,9 @@ context menu Icon Size? No different entries ?-->
 >Allmänt</title>
 
 <para
->Den här sidan innehåller inställningar som styr det allmänna beteendet hos &dolphin;. Sidan är ytterligare uppdelad i fyra undergrupper, som kan kommas åt med flikraden längst upp. <screenshot>
+>Den här sidan innehåller inställningar som styr det allmänna beteendet hos &ecco;. Sidan är ytterligare uppdelad i fyra undergrupper, som kan kommas åt med flikraden längst upp. <screenshot>
 <screeninfo
->Skärmbild av Allmänna inställningar i &dolphin;s inställningsdialogruta.</screeninfo>
+>Skärmbild av Allmänna inställningar i &ecco;s inställningsdialogruta.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-general-behavior.png" format="PNG"/>
@@ -1223,7 +1224,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Allmänna inställningar i &dolphin;s inställningsdialogruta.</para
+>Allmänna inställningar i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1362,9 +1363,9 @@ context menu Icon Size? No different entries ?-->
 >Flyttar filer eller kataloger till papperskorgen</guilabel
 > och <guilabel
 >Tar bort filer eller kataloger</guilabel
-> påverkar filåtgärder i &dolphin;, &konqueror;, &gwenview; och alla &kde;-program som använder den vanliga fildialogrutan i &kde;, medan <guilabel
->Stänger Dolphin-fönster med flera flikar</guilabel
-> är en inställning specifik för &dolphin;.</para
+> påverkar filåtgärder i &ecco;, &konqueror;, &gwenview; och alla &kde;-program som använder den vanliga fildialogrutan i &kde;, medan <guilabel
+>Stänger Ecco-fönster med flera flikar</guilabel
+> är en inställning specifik för &ecco;.</para
 ></warning>
 </sect3>
 
@@ -1409,9 +1410,9 @@ context menu Icon Size? No different entries ?-->
 >Start</title>
 
 <para
->Den här sidan innehåller inställningar som bestämmer utseendet hos &dolphin; efter start. <screenshot>
+>Den här sidan innehåller inställningar som bestämmer utseendet hos &ecco; efter start. <screenshot>
 <screeninfo
->Skärmbild av startinställningarna i &dolphin;s inställningsdialogruta</screeninfo>
+>Skärmbild av startinställningarna i &ecco;s inställningsdialogruta</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-startup.png" format="PNG"/>
@@ -1422,7 +1423,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Startinställningar i &dolphin;s inställningsdialogruta.</para
+>Startinställningar i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1441,19 +1442,19 @@ context menu Icon Size? No different entries ?-->
 <itemizedlist>
     <listitem>
         <para
->Återställer &dolphin; sessionen efter start från det grafiska användargränssnittet eller kommandoraden utan någon webbadress</para>
+>Återställer &ecco; sessionen efter start från det grafiska användargränssnittet eller kommandoraden utan någon webbadress</para>
     </listitem>
     <listitem>
         <para
->Återställer sessionen normalt efter omstart med &dolphin; öppet när systemet är igång igen</para>
+>Återställer sessionen normalt efter omstart med &ecco; öppet när systemet är igång igen</para>
     </listitem>
     <listitem>
         <para
->När &dolphin; startas med webbadresser, öppnas fönstret för att visa dessa webbadresser istället för att återställa sessionen</para>
+>När &ecco; startas med webbadresser, öppnas fönstret för att visa dessa webbadresser istället för att återställa sessionen</para>
     </listitem>
     <listitem>
         <para
->När &dolphin; redan kör och ett nytt fönster öppnas, visar det nya fönstret en enda flik med samma webbadress som visades i den tidigare öppnade instansen av &dolphin;</para>
+>När &ecco; redan kör och ett nytt fönster öppnas, visar det nya fönstret en enda flik med samma webbadress som visades i den tidigare öppnade instansen av &ecco;</para>
     </listitem>
 </itemizedlist>
 <para
@@ -1467,7 +1468,7 @@ context menu Icon Size? No different entries ?-->
 ><guilabel
 >Börja i delat visningsläge</guilabel
 > bestämmer om <link linkend="dolphin-view"
->&dolphin;s vy</link
+>&ecco;s vy</link
 > är delat vid start eller inte för nya fönster. </para
 ></listitem>
 
@@ -1493,7 +1494,7 @@ context menu Icon Size? No different entries ?-->
 ><para
 ><guilabel
 >Öppna nya kataloger under flikar</guilabel
-> bestämmer om &dolphin; ska öppna en ny katalog under en ny flik i den aktuella instansen om externt anropad. Om det inte är aktiverat öppnas de nya katalogerna i nya instanser av &dolphin;. Normalt är alternativet aktiverat. </para
+> bestämmer om &ecco; ska öppna en ny katalog under en ny flik i den aktuella instansen om externt anropad. Om det inte är aktiverat öppnas de nya katalogerna i nya instanser av &ecco;. Normalt är alternativet aktiverat. </para
 ></listitem>
 
 <listitem
@@ -1523,9 +1524,9 @@ context menu Icon Size? No different entries ?-->
 >Visningslägen</title>
 
 <para
->Den här sidan innehåller inställningar som styr beteendet hos &dolphin;s visningslägen. De tre visningslägena (Ikoner, Kompakt och Detaljer) kan kommas åt via flikraden längst upp. <screenshot>
+>Den här sidan innehåller inställningar som styr beteendet hos &ecco;s visningslägen. De tre visningslägena (Ikoner, Kompakt och Detaljer) kan kommas åt via flikraden längst upp. <screenshot>
 <screeninfo
->Skärmbild av ikonvyinställningarna i &dolphin;s inställningsdialogruta</screeninfo>
+>Skärmbild av ikonvyinställningarna i &ecco;s inställningsdialogruta</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-viewmodes-icons.png" format="PNG"/>
@@ -1536,7 +1537,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Inställningar av visninglägen i &dolphin;s inställningsdialogruta.</para
+>Inställningar av visninglägen i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1638,7 +1639,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Alternativet <guilabel
 >Datumstil</guilabel
-> kan användas för att anpassa metoden som datum visas med i &dolphin;. Det går att välja mellan<guilabel
+> kan användas för att anpassa metoden som datum visas med i &ecco;. Det går att välja mellan<guilabel
 >Relativ</guilabel
 > (t.ex. <quote
 >I går, 15:00</quote
@@ -1661,7 +1662,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Den här delen innehåller inställningar som bestämmer hur navigering i katalogstrukturen och i arkiv fungerar. <screenshot>
 <screeninfo
->Skärmbild av Navigeringsinställningar i &dolphin;s inställningsdialogruta.</screeninfo>
+>Skärmbild av Navigeringsinställningar i &ecco;s inställningsdialogruta.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-navigation.png" format="PNG"/>
@@ -1672,7 +1673,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Navigeringsinställningar i &dolphin;s inställningsdialogruta.</para
+>Navigeringsinställningar i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1692,7 +1693,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Arkiv öppnas inne i &dolphin; och inte i ett externt program, om <guilabel
+>Arkiv öppnas inne i &ecco; och inte i ett externt program, om <guilabel
 >Öppna arkiv som katalog</guilabel
 > är aktiverat. </para
 ></listitem>
@@ -1717,11 +1718,11 @@ context menu Icon Size? No different entries ?-->
 <para
 >Den här sidan erbjuder ett urval av tjänster som kan visas i undermenyn <guisubmenu
 >Åtgärder</guisubmenu
-> i &dolphin;s sammanhangsberoende meny, som visas vid ett klick med höger musknapp på en fil eller katalog. </para>
+> i &ecco;s sammanhangsberoende meny, som visas vid ett klick med höger musknapp på en fil eller katalog. </para>
 
 <screenshot>
 <screeninfo
->Skärmbild av inställningar av tjänstmenyer i &dolphin;s inställningsdialogruta</screeninfo>
+>Skärmbild av inställningar av tjänstmenyer i &ecco;s inställningsdialogruta</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-context-menu.png" format="PNG"/>
@@ -1732,7 +1733,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Inställningar av tjänster i &dolphin;s inställningsdialogruta.</para
+>Inställningar av tjänster i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1742,7 +1743,7 @@ context menu Icon Size? No different entries ?-->
 >Ladda ner nya tjänster</guibutton
 > kan du hämta ytterligare tjänster för den sammanhangsberoende menyn. </para>
 <para
->Om du har installerat &dolphin;s insticksprogram för <guilabel
+>Om du har installerat &ecco;s insticksprogram för <guilabel
 >Bazaar</guilabel
 >, <guilabel
 >Mercurial</guilabel
@@ -1772,7 +1773,7 @@ context menu Icon Size? No different entries ?-->
 >Duplicera här</guimenuitem
 > visas i den sammanhangsberoende menyn. </para>
 <para
->&dolphin; måste startas om för att aktivera ändringar för vissa av dessa inställningar. </para>
+>&ecco; måste startas om för att aktivera ändringar för vissa av dessa inställningar. </para>
 
 </sect2>
 
@@ -1783,7 +1784,7 @@ context menu Icon Size? No different entries ?-->
 <para
 >Den här sidan innehåller inställningar som styr papperskorgens beteende. <screenshot>
 <screeninfo
->Skärmbild av inställningar av papperskorg i &dolphin;s inställningsdialogruta.</screeninfo>
+>Skärmbild av inställningar av papperskorg i &ecco;s inställningsdialogruta.</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-trash.png" format="PNG"/>
@@ -1794,7 +1795,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Inställningar av papperskorg i &dolphin;s inställningsdialogruta.</para
+>Inställningar av papperskorg i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1822,9 +1823,9 @@ context menu Icon Size? No different entries ?-->
 >Användaråterkoppling</title>
 
 <para
->Den här delen innehåller inställningar som bestämmer hur du bidrar med information om användning av &dolphin; till utvecklarna. <screenshot>
+>Den här delen innehåller inställningar som bestämmer hur du bidrar med information om användning av &ecco; till utvecklarna. <screenshot>
 <screeninfo
->Skärmbild av inställningarna för användaråterkoppling i &dolphin;s inställningsdialogruta</screeninfo>
+>Skärmbild av inställningarna för användaråterkoppling i &ecco;s inställningsdialogruta</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="preferences-user-feedback.png" format="PNG"/>
@@ -1835,7 +1836,7 @@ context menu Icon Size? No different entries ?-->
 </textobject>
 <caption
 ><para
->Inställningar av användaråterkoppling i &dolphin;s inställningsdialogruta.</para
+>Inställningar av användaråterkoppling i &ecco;s inställningsdialogruta.</para
 ></caption>
 </mediaobject>
 </screenshot>
@@ -1844,7 +1845,7 @@ context menu Icon Size? No different entries ?-->
 
 <listitem
 ><para
->Du kan bidra med en del återkoppling om &dolphin; om du så önskar. Använd skjutreglagen för att ställa in din deltagarnivå. </para
+>Du kan bidra med en del återkoppling om &ecco; om du så önskar. Använd skjutreglagen för att ställa in din deltagarnivå. </para
 ></listitem>
 
 </itemizedlist>
@@ -1860,7 +1861,7 @@ context menu Icon Size? No different entries ?-->
 >Visningsstil för kataloger</title>
 
 <para
->Följande inställningar bestämmer hur innehållet i en katalog visas i &dolphin;s vyer, och lagras normalt baserat på varje katalog: </para>
+>Följande inställningar bestämmer hur innehållet i en katalog visas i &ecco;s vyer, och lagras normalt baserat på varje katalog: </para>
 <itemizedlist>
 
 <listitem
@@ -1883,7 +1884,7 @@ context menu Icon Size? No different entries ?-->
 >Visas förhandsgranskningar istället för ikoner eller inte (baserat på inställningarna som görs i under fliken <link linkend="preferences-dialog-general-previews"
 ><guilabel
 >Förhandsgranskningar</guilabel
->i &dolphin;s allmänna inställningar</link
+>i &ecco;s allmänna inställningar</link
 >)? </para
 ></listitem>
 
@@ -1960,7 +1961,7 @@ context menu Icon Size? No different entries ?-->
 
 <sect1 id="commands-menubar">
 <title
->Menyraden i &dolphin;s huvudfönster</title>
+>Menyraden i &ecco;s huvudfönster</title>
 
 <sect2>
 <title
@@ -1990,7 +1991,7 @@ context menu Icon Size? No different entries ?-->
     <para
 >Det är möjligt att skapa egna <guisubmenu
 >Skapa ny...</guisubmenu
-> undermenyalternativ. Använd filer från <ulink url="https://invent.kde.org/frameworks/kio/-/tree/master/src/new_file_templates"
+> undermenyalternativ. Använd filer från <ulink url="https://github.com/Sonic-DE/sonic-frameworks-io/tree/master/src/new_file_templates"
 >KDE:s källkodsarkiv</ulink
 > som referens, och lägg den resulterande <filename role="extension"
 >.desktop</filename
@@ -1998,7 +1999,7 @@ context menu Icon Size? No different entries ?-->
 >.local/share/templates</filename
 > i din hemkatalog (adressen kan bestämmas genom att använda kommandot <userinput
 >kf5-config --path templates</userinput
-> i terminalen), och starta sedan om &dolphin;. </para>
+> i terminalen), och starta sedan om &ecco;. </para>
 </note>
 </listitem>
 </varlistentry>
@@ -2021,7 +2022,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Öppnar ett nytt fönster i &dolphin;.</action
+>Öppnar ett nytt fönster i &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2177,7 +2178,7 @@ context menu Icon Size? No different entries ?-->
 ></term>
 <listitem
 ><para
->Åtgärden markerar ett länkmål i ett nytt &dolphin;-fönster. </para
+>Åtgärden markerar ett länkmål i ett nytt &ecco;-fönster. </para
 ></listitem>
 </varlistentry>
 
@@ -2247,7 +2248,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Avslutar &dolphin;.</action
+>Avslutar &ecco;.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -2280,7 +2281,7 @@ context menu Icon Size? No different entries ?-->
 <listitem
 ><para
 ><action
->Ångrar den senaste åtgärden som &dolphin; utförde.</action
+>Ångrar den senaste åtgärden som &ecco; utförde.</action
 ></para
 ></listitem>
 </varlistentry>
@@ -3131,7 +3132,7 @@ context menu Icon Size? No different entries ?-->
 >Menyn Inställningar och menyn Hjälp</title
 > 
 <para
->&dolphin; har de vanliga menyalternativen i &kde;, <guimenu
+>&ecco; har de vanliga menyalternativen i &kde;, <guimenu
 >Inställningar</guimenu
 > och <guimenu
 >Hjälp</guimenu
@@ -3153,26 +3154,22 @@ context menu Icon Size? No different entries ?-->
 <qandaentry>
 <question>
 <para
->Har &dolphin; ersatt &konqueror;?</para>
+>Har &ecco; ersatt &konqueror;?</para>
 </question>
 <answer>
 <para
->&dolphin; är inte avsedd som en konkurrent till &konqueror;. &konqueror; fungerar som ett universellt visningsprogram som kan visa &HTML;-sidor, textdokument, kataloger med mera, medan &dolphin; fokuserar på att bara vara en filhanterare. Detta tillvägagångssätt gör det möjligt att optimera användargränssnittet för uppgiften att hantera filer. </para>
+>&ecco; är inte avsedd som en konkurrent till &konqueror;. &konqueror; fungerar som ett universellt visningsprogram som kan visa &HTML;-sidor, textdokument, kataloger med mera, medan &ecco; fokuserar på att bara vara en filhanterare. Detta tillvägagångssätt gör det möjligt att optimera användargränssnittet för uppgiften att hantera filer. </para>
 </answer>
 </qandaentry>
 
 <qandaentry>
 <question>
 <para
->Hur kan jag delta i utvecklingen av &dolphin;?</para>
+>Hur kan jag delta i utvecklingen av &ecco;?</para>
 </question>
 <answer>
 <para
->Det enklaste sättet att bli delaktig i &dolphin; är att prenumerera på utvecklarnas e-postlista <ulink url="https://mail.kde.org/mailman/listinfo/kfm-devel"
->kfm-devel</ulink
-> och skicka e-post till utvecklarna om vad du kan göra, hur mycket tid du kan lägga ner, etc., låter utvecklarna dig veta vad du kan göra i projektet. Om du vill bidra till dokumentationen, skicka då e-post till <ulink url="mailto:kde-doc-english@kde.org"
->&kde; dokumentationsgruppens lista</ulink
->. </para>
+>Det enklaste sättet att bli delaktig i &ecco; är att skicka en ändringsbegäran (<quote>pull request</quote>) till <ulink url="https://github.com/Sonic-DE/sonic-ecco">arkivet för &ecco;</ulink> på GitHub. Om du vill bidra till dokumentationen, skicka då en ändringsbegäran till <ulink url="https://github.com/Sonic-DE/sonic-docs">arkivet för SonicDE:s dokumentation</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3183,9 +3180,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Den officiella kanalen för att skicka in felrapporter är via &kde;:s felrapporteringssystem. &kde;:s felrapporteringssystem finns på <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
+>Den officiella kanalen för att skicka in felrapporter är ärendehanteringen för &ecco;. Den finns på <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 </qandaentry>
 
@@ -3196,10 +3191,7 @@ context menu Icon Size? No different entries ?-->
 </question>
 <answer>
 <para
->Den officiella kanalen för att skicka in önskemål om funktioner är via &kde;:s felrapporteringssystem. &kde;:s felrapporteringssystem finns på <ulink url="https://bugs.kde.org"
->https://bugs.kde.org</ulink
->. </para>
-
+>Den officiella kanalen för att skicka in önskemål om funktioner är ärendehanteringen för &ecco;. Den finns på <ulink url="https://github.com/Sonic-DE/sonic-ecco/issues">https://github.com/Sonic-DE/sonic-ecco/issues</ulink>. </para>
 </answer>
 
 </qandaentry>
@@ -3212,7 +3204,7 @@ context menu Icon Size? No different entries ?-->
 >Tack till och licens</title>
 
 <para
->&dolphin; </para>
+>&ecco; </para>
 <para
 >Program copyright 2006&ndash;2014 Peter Penz <email
 >peter.penz@gmx.at</email

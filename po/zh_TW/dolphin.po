@@ -88,13 +88,12 @@ msgstr "管理員操作模式"
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"<application>Dolphin</application> 需要 <application>%1</application> 來管理"
-"系統控制的檔案，而它尚未安裝。<nl/>點擊 %2 來安裝 <application>%1</"
-"application> 或是 %3 來取消。"
+"<application>Ecco</application> 需要 <application>%1</application> "
+"來管理系統控制的檔案，而它尚未安裝。<nl/>點擊 %2 來安裝 <application>%1</application> 或是 %3 來取消。"
 
 #: admin/workerintegration.cpp:76
 #, kde-format
@@ -112,20 +111,18 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para>在 Dolphin 中利用您的管理員權限：<numberedlist><numbereditem>瀏覽到您希"
-"望變更的檔案或資料夾。</numbereditem><numbereditem>觸發「%1」動作："
-"<interface>開啟選單|更多|檢視</interface> 或是 <interface>選單列|檢視</"
-"interface>。<nl/>預設快捷鍵：<shortcut>%2</shortcut></"
-"numbereditem><numbereditem>驗證後您即可利用系統管理員權限管理檔案。</"
-"numbereditem></numberedlist></para>"
+"<para>在 Ecco "
+"中利用您的管理員權限：<numberedlist><numbereditem>瀏覽到您希望變更的檔案或資料夾。</numbereditem><numbereditem>觸發「%1」動作：<interface>開啟選單|更多|檢視</interface> "
+"或是 "
+"<interface>選單列|檢視</interface>。<nl/>預設快捷鍵：<shortcut>%2</shortcut></numbereditem><numbereditem>驗證後您即可利用系統管理員權限管理檔案。</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -404,8 +401,8 @@ msgstr "新視窗(&W)"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "開啟新 Dolphin 視窗"
+msgid "Open a new Ecco window"
+msgstr "開啟新 Ecco 視窗"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1484,27 +1481,25 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
-"<para>在此您可以看到上方<emphasis>位置列</emphasis>所描述的位置當中的"
-"<emphasis>資料夾</emphasis>及<interface>檔案</interface>。這個區域是此應用程"
-"式的中樞，讓您瀏覽到要使用的檔案。</para><para>關於此應用程式的通用詳細介紹"
-"<link url='https://userbase.kde.org/Dolphin/"
-"File_Management#Introduction_to_Dolphin'>請見此處</link>。這會開啟 "
-"<emphasis>KDE UserBase Wiki</emphasis> 上面的介紹文章。</para><para>關於此"
-"<emphasis>檢視</emphasis>的功能的簡要介紹可改為<link url='help:/dolphin/"
-"dolphin-view.html'>參照此處</link>。這會開啟<emphasis>手冊</emphasis>當中介紹"
-"基礎的頁面。</para>"
+"<para>在此您可以看到上方<emphasis>位置列</emphasis>所描述的位置當中的<emphasis>資料夾</emphasis>及<interface>檔案</interface>。這個區域是此應用程式的中樞，讓您瀏覽到要使用的檔案。</para><para>關於此應用程式的通用詳細介紹<link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>請見此處</link>。這會開啟 "
+"<emphasis>SonicDE "
+"說明文件</emphasis>當中的介紹文章。</para><para>關於此<emphasis>檢視</emphasis>的功能的簡要介紹可改為<link "
+"url='help:/dolphin/dolphin-view.html'>參照此處</link>。這會開啟<emphasis>手冊</emphasis>當中介紹基礎的頁面。</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1537,12 +1532,11 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
-"這會開啟一個視窗讓您調整這個應用程式的各種設定。關於各個選項的說明請見"
-"<interface>說明|Dolphin 手冊</interface>當中的<emphasis>設定 Dolphin</"
-"emphasis>章節。"
+"這會開啟一個視窗讓您調整這個應用程式的各種設定。關於各個選項的說明請見<interface>說明|Ecco "
+"手冊</interface>當中的<emphasis>設定 Ecco</emphasis>章節。"
 
 #. i18n: If the external link isn't available in your language it might make
 #. sense to state the external link's language in brackets to not
@@ -1554,16 +1548,16 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
-"<para>這會開啟這個應用程式的手冊。它提供 <emphasis>Dolphin</emphasis> 所有部"
-"分的說明。</para><para>如果您需要 <emphasis>Dolphin</emphasis> 不同功能的詳細"
-"介紹，<link url='https://userbase.kde.org/Dolphin/File_Management'>請點擊此處"
-"</link>。它會開啟 KDE UserBase Wiki 當中對應的頁面。</para><para>註：目前手冊"
-"和 UserBasse Wiki 都沒有中文版。</para>"
+"<para>這會開啟這個應用程式的手冊。它提供 <emphasis>Ecco</emphasis> 所有部分的說明。</para><para>如果您需要 "
+"<emphasis>Ecco</emphasis> 不同功能的詳細介紹，<link "
+"url='https://sonicde.org/docs/user/applications/ecco'>請點擊此處</link>。它會開啟 "
+"SonicDE 說明文件當中對應的頁面。</para><para>註：目前手冊和 SonicDE 說明文件 都沒有中文版。</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1573,33 +1567,27 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
-"<para>這個按鈕就是觸發您正在使用的說明功能的按鈕！點擊它之後再點擊應用程式中"
-"的任何元件來詢問「這是什麼？」。游標底下的東西沒有說明的時候會改變外觀，來顯"
-"示沒有可用的說明。</para><para>另外還有兩種方式可以取得說明：<link "
-"url='help:/dolphin/index.html'>Dolphin 手冊</link>和 <link url='https://"
-"userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</link>。</"
-"para><para>其他大部分視窗都沒有「這是什麼？」的說明，所以可能不要太仰賴這個功"
-"能。</para>"
+"<para>這個按鈕就是觸發您正在使用的說明功能的按鈕！點擊它之後再點擊應用程式中的任何元件來詢問「這是什麼？」。游標底下的東西沒有說明的時候會改變外觀，來顯示沒有可用的說明。</para><para>另外還有兩種方式可以取得說明：<link "
+"url='help:/dolphin/index.html'>Ecco 手冊</link>和 <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"說明文件</link>。</para><para>其他大部分視窗都沒有「這是什麼？」的說明，所以可能不要太仰賴這個功能。</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>這會開啟錯誤回報視窗，它會指引您如何回報這個應用程式或其他 KDE 軟體當中"
-"的錯誤或問題。</para><para>請儘量維持錯誤回報的品質。關於如何讓您的錯誤回報儘"
-"可能有效，<link url='https://community.kde.org/Get_Involved/Bug_Reporting'>請"
-"點擊此處</link>。</para>"
+"<para>這會開啟錯誤回報視窗，它會指引您如何回報這個應用程式當中的錯誤或問題。</para><para>請儘量維持錯誤回報的品質。如果要查看已經回報過的問題，<link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>請點擊此處</link>。</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1843,8 +1831,8 @@ msgstr "工具"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "Dolphin 工具列"
+msgid "Ecco Toolbar"
+msgstr "Ecco 工具列"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -1965,8 +1953,8 @@ msgstr "您無法寫入此資料夾。"
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
-msgstr "以管理員權限執行 Dolphin 可能有危險性，請小心使用。"
+msgid "Running Ecco as root can be dangerous. Please be careful."
+msgstr "以管理員權限執行 Ecco 可能有危險性，請小心使用。"
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2007,15 +1995,14 @@ msgstr "嘗試將檔案作為資料夾開啟：<filename>%1</filename>"
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "Dolphin 不支援網頁，已啟動瀏覽器"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "Ecco 不支援網頁，已啟動瀏覽器"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
-msgstr "此通訊協定不受 Dolphin 支援，已啟動預設應用程式"
+msgid "Protocol not supported by Ecco, default application has been launched"
+msgstr "此通訊協定不受 Ecco 支援，已啟動預設應用程式"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -2954,11 +2941,11 @@ msgstr[0] "%1 顆星"
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"不建議利用 <command>sudo</command> 執行 <application>Dolphin</application>。"
-"請改執行 <icode>%1</icode>。"
+"不建議利用 <command>sudo</command> 執行 <application>Ecco</application>。請改執行 "
+"<icode>%1</icode>。"
 
 #: main.cpp:95
 #, kde-format
@@ -3130,26 +3117,26 @@ msgstr "做為參數傳遞的檔案與目錄將被選取。"
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "Dolphin 會以分割檢視模式啟動。"
+msgid "Ecco will get started with a split view."
+msgstr "Ecco 會以分割檢視模式啟動。"
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "Dolphin 將確實在新視窗開啟。"
+msgid "Ecco will explicitly open in a new window."
+msgstr "Ecco 將確實在新視窗開啟。"
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr "設定 Dolphin 以進行管理員動作。"
+msgid "Set up Ecco for administrative tasks."
+msgstr "設定 Ecco 以進行管理員動作。"
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "啟動 Dolphin 守護程式（只有 DBus 介面需要）。"
+msgid "Start Ecco Daemon (only required for DBus Interface)."
+msgstr "啟動 Ecco 守護程式（只有 DBus 介面需要）。"
 
 #: main.cpp:145
 #, kde-format
@@ -4074,8 +4061,8 @@ msgstr "刪除"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr "內建於 Dolphin"
+msgid "Built-in Ecco"
+msgstr "內建於 Ecco"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4473,9 +4460,9 @@ msgstr "是否要在標題列內顯示完整位置"
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
-msgstr "是否要將外部開啟的資料夾開在現存 Dolphin 實體的新分頁中"
+msgstr "是否要將外部開啟的資料夾開在現存 Ecco 實體的新分頁中"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4499,12 +4486,10 @@ msgstr "分頁樣式"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
-msgstr ""
-"Dolphin 的內部設定版本，主要用來判斷是否在執行更新版的 Dolphin 以移轉被移除、"
-"重新命名等等變更的設定項目"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
+msgstr "Ecco 的內部設定版本，主要用來判斷是否在執行更新版的 Ecco 以移轉被移除、重新命名等等變更的設定項目"
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
 #: settings/dolphin_generalsettings.kcfg:70
@@ -4774,8 +4759,8 @@ msgstr "刪除檔案或資料夾時"
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "在 Dolphin 詢問確認，當："
+msgid "Ask for confirmation in Ecco when:"
+msgstr "在 Ecco 詢問確認，當："
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -4886,8 +4871,8 @@ msgstr "資料夾開啟方式："
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "保持單個 Dolphin 視窗，在新分頁開啟資料夾"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "保持單個 Ecco 視窗，在新分頁開啟資料夾"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5146,12 +5131,11 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
-"<para>建立遠端資料夾的<emphasis>預覽</emphasis>需要非常多的網路資源。</"
-"para><para>在 Dolphin 中瀏覽遠端資料夾很慢或利用計量連線時請停用此選項。</"
-"para>"
+"<para>建立遠端資料夾的<emphasis>預覽</emphasis>需要非常多的網路資源。</para><para>在 Ecco "
+"中瀏覽遠端資料夾很慢或利用計量連線時請停用此選項。</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
 #, kde-format
@@ -5397,11 +5381,10 @@ msgstr "記住每個資料夾的顯示方式"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"Dolphin 會在您變更資料夾檢視屬性時將其加到該資料夾的檔案系統中繼資料內。如果"
-"無法使用檔案系統中繼資料，則會改為使用隱藏的 .directory 檔案。"
+"Ecco 會在您變更資料夾檢視屬性時將其加到該資料夾的檔案系統中繼資料內。如果無法使用檔案系統中繼資料，則會改為使用隱藏的 .directory 檔案。"
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5571,8 +5554,8 @@ msgstr "標籤字型："
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
-msgstr "某些字型樣式由 Dolphin 預留而可能會被覆蓋。"
+msgid "Some font styles are reserved by Ecco and may be overridden."
+msgstr "某些字型樣式由 Ecco 預留而可能會被覆蓋。"
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6031,7 +6014,7 @@ msgstr "設定"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
+msgid "A subset of Ecco settings."
 msgstr "設定的一部分。"
 
 #: views/dolphinremoteencoding.cpp:39
@@ -6559,20 +6542,18 @@ msgstr "顯示隱藏檔案"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>當此選項啟用時會顯示 <emphasis>隱藏的</emphasis> 檔案與資料夾。它們會以"
-"半透明方式顯示。</para><para>隱藏項目與普通項目通常唯一差別是它們的檔案名稱以"
-"半形句點（\".\"）開頭。通常使用者不需要存取它們，這也是它們為什麼隱藏的原因。"
-"</para><para>當項目的名稱列於名為 \".hidden\" 的文字檔案中時，它們也會被隱"
-"藏。另外在「設定 Dolphin」→「檢視」→「一般」啟用對應設定時，MIME 類型為 "
+"<para>當此選項啟用時會顯示 <emphasis>隱藏的</emphasis> "
+"檔案與資料夾。它們會以半透明方式顯示。</para><para>隱藏項目與普通項目通常唯一差別是它們的檔案名稱以半形句點（\".\"）開頭。通常使用者不需要存取它們，這也是它們為什麼隱藏的原因。</para><para>當項目的名稱列於名為 "
+"\".hidden\" 的文字檔案中時，它們也會被隱藏。另外在「設定 Ecco」→「檢視」→「一般」啟用對應設定時，MIME 類型為 "
 "\"application/x-trash\" 的檔案（例如備份檔）也會被隱藏。</para>"
 
 #: views/dolphinviewactionhandler.cpp:354

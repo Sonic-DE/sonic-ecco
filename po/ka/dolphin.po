@@ -74,11 +74,11 @@ msgstr "ადმინისტრატორივით მოქცევ�
 #, kde-kuit-format
 msgctxt "@info:shell"
 msgid ""
-"<application>Dolphin</application> requires <application>%1</application> to "
+"<application>Ecco</application> requires <application>%1</application> to "
 "manage system-controlled files, but it is not installed.<nl/>Press %2 to "
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
-"<application>Dolphin</application>-ს სისტემის მიერ კონტროლირებადი ფაილების "
+"<application>Ecco</application>-ს სისტემის მიერ კონტროლირებადი ფაილების "
 "სამართავად <application>%1</application> ესაჭიროება, მაგრამ ის დაყენებული "
 "არაა. <nl/>დააწექით ღილაკს %2 <application>%1</application>-ის დასაყენებლად, "
 "ან %3-ს, გასაუქმებლად."
@@ -99,21 +99,22 @@ msgstr "<li>%1</li>"
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para>Make use of your administrator rights in Dolphin:"
-"<numberedlist><numbereditem>Navigate to the file or folder you want to "
+"<para>Make use of your administrator rights in "
+"Ecco:<numberedlist><numbereditem>Navigate to the file or folder you want to "
 "change.</numbereditem><numbereditem>Activate the \"%1\" action either under "
-"<interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</"
-"interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>After authorization you can manage files as an "
-"administrator.</numbereditem></numberedlist></para>"
+"<interface>Open Menu|More|View</interface> or <interface>Menu "
+"Bar|View</interface>.<nl/>Default shortcut: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you "
+"can manage files as an administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para> გამოიყენეთ თქვენი ადმინისტრატორის უფლებები Dolphin-ში:"
-"<numberedlist><numbereditem>იპოვეთ ფაილი ან საქაღალე, რომელიც გნებავთ, "
-"შეცვალოთ.</numbereditem><numbereditem>გაააქტიურეთ ქმედება \"%1\" ან მენიუდან "
-"<interface>გახსენით მენიუ|მეტი|ხედი</interface> ან <interface>მენიუს ზოლი|"
-"ხედი</interface>.<nl/>ნაგულისხმევი მალსახმობი: <shortcut>%2</shortcut></"
-"numbereditem><numbereditem>ავტორიზაციის შემდეგ ფაილების მართვა "
-"ადმინისტრატორის უფლებებით შეგეძლებათ.</numbereditem></numberedlist></para>"
+"<para> გამოიყენეთ თქვენი ადმინისტრატორის უფლებები "
+"Ecco-ში:<numberedlist><numbereditem>იპოვეთ ფაილი ან საქაღალე, რომელიც "
+"გნებავთ, შეცვალოთ.</numbereditem><numbereditem>გაააქტიურეთ ქმედება \"%1\" ან "
+"მენიუდან <interface>გახსენით მენიუ|მეტი|ხედი</interface> ან <interface>მენიუს "
+"ზოლი|ხედი</interface>.<nl/>ნაგულისხმევი მალსახმობი: "
+"<shortcut>%2</shortcut></numbereditem><numbereditem>ავტორიზაციის შემდეგ "
+"ფაილების მართვა ადმინისტრატორის უფლებებით "
+"შეგეძლებათ.</numbereditem></numberedlist></para>"
 
 #: admin/workerintegration.cpp:89
 #, kde-format
@@ -408,8 +409,8 @@ msgstr "&ახალი ფანჯარა"
 #: dolphinmainwindow.cpp:1827
 #, kde-format
 msgctxt "@info"
-msgid "Open a new Dolphin window"
-msgstr "Dolphin-ის ახალი ფანჯრის გახსნა"
+msgid "Open a new Ecco window"
+msgstr "Ecco-ს ახალი ფანჯრის გახსნა"
 
 #: dolphinmainwindow.cpp:1829
 #, kde-kuit-format
@@ -1554,29 +1555,32 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
-"<para>Here you can see the <emphasis>folders</emphasis> and <emphasis>files</"
-"emphasis> that are at the location described in the <interface>Location Bar</"
-"interface> above. This area is the central part of this application where "
-"you navigate to the files you want to use.</para><para>For an elaborate and "
-"general introduction to this application <link url='https://userbase.kde.org/"
-"Dolphin/File_Management#Introduction_to_Dolphin'>click here</link>. This "
-"will open an introductory article from the <emphasis>KDE UserBase Wiki</"
-"emphasis>.</para><para>For brief explanations of all the features of this "
-"<emphasis>view</emphasis> <link url='help:/dolphin/dolphin-view.html'>click "
-"here</link> instead. This will open a page from the <emphasis>Handbook</"
-"emphasis> that covers the basics.</para>"
+"<para>Here you can see the <emphasis>folders</emphasis> and "
+"<emphasis>files</emphasis> that are at the location described in the "
+"<interface>Location Bar</interface> above. This area is the central part of "
+"this application where you navigate to the files you want to "
+"use.</para><para>For an elaborate and general introduction to this "
+"application <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>click "
+"here</link>. This will open an introductory article from the "
+"<emphasis>SonicDE documentation</emphasis>.</para><para>For brief "
+"explanations of all the features of this <emphasis>view</emphasis> <link "
+"url='help:/dolphin/dolphin-view.html'>click here</link> instead. This will "
+"open a page from the <emphasis>Handbook</emphasis> that covers the "
+"basics.</para>"
 msgstr ""
 "<para>აქ შეგიძლიათ, დაინახოთ <emphasis>საქაღალდეები</emphasis> და "
 "<emphasis>ფაილები</emphasis>, რომლების მდებარეობაც ზემო "
 "<interface>მდებარეობის პანელზეა</interface> ასახული. ეს ადგილი ამ აპლიკაციის "
 "ცენტრალური ნაწილია, სადაც შეგიძლიათ იპოვოთ ფაილები, რომლებიც გნებავთ, "
 "გამოიყენოთ.</para><para>ამ აპლიკაციის წარდგენისთვის და ზოგადი ფუნქციონალის "
-"გასაცნობად <link url='https://userbase.kde.org/Dolphin/"
-"File_Management#Introduction_to_Dolphin'>აქ დააწკაპუნეთ.</link>. ეს გახსნის "
-"შესავლის სტატიას <emphasis>KDE-ის მომხმარებლების ვიკიდან</emphasis>.</"
-"para><para>ამ <emphasis>ხედის</emphasis>ყველა ფუნქციის მოკლე აღწერისთვის "
-"<link url='help:/dolphin/dolphin-view.html'>აქ დააწკაპუნეთ</link>. ეს "
-"<emphasis>სახელმძღვანელოს</emphasis> გვერდს გაგიხსნით.</para>"
+"გასაცნობად <link "
+"url='https://sonicde.org/docs/user/applications/ecco-guide'>აქ "
+"დააწკაპუნეთ.</link>. ეს გახსნის შესავლის სტატიას <emphasis>SonicDE-ის "
+"დოკუმენტაციიდან</emphasis>.</para><para>ამ <emphasis>ხედის</emphasis>ყველა "
+"ფუნქციის მოკლე აღწერისთვის <link url='help:/dolphin/dolphin-view.html'>აქ "
+"დააწკაპუნეთ</link>. ეს <emphasis>სახელმძღვანელოს</emphasis> გვერდს "
+"გაგიხსნით.</para>"
 
 #: dolphinmainwindow.cpp:3018
 #, kde-kuit-format
@@ -1611,12 +1615,12 @@ msgctxt "@info:whatsthis"
 msgid ""
 "This opens a window where you can change a multitude of settings for this "
 "application. For an explanation of the various settings go to the chapter "
-"<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
+"<emphasis>Configuring Ecco</emphasis> in <interface>Help|Ecco "
 "Handbook</interface>."
 msgstr ""
 "ეს გახსნის ფანჯარას, სადაც შეგიძლიათ, ამ აპლიკაციის პარამეტრების უმრავლესობა "
-"შეცვალოთ. სხვადასხვა პარამეტრების ახსნისთვის <interface>დახმარება|Dolphin-ის "
-"სახელმძღვანელოს</interface> <emphasis>Dolphin-ის მორგების</emphasis> თავზე "
+"შეცვალოთ. სხვადასხვა პარამეტრების ახსნისთვის <interface>დახმარება|Ecco-ს "
+"სახელმძღვანელოს</interface> <emphasis>Ecco-ს მორგების</emphasis> თავზე "
 "გადადით."
 
 #. i18n: If the external link isn't available in your language it might make
@@ -1629,17 +1633,18 @@ msgstr ""
 msgctxt "@info:whatsthis handbook"
 msgid ""
 "<para>This opens the Handbook for this application. It provides explanations "
-"for every part of <emphasis>Dolphin</emphasis>.</para><para>If you want more "
-"elaborate introductions to the different features of <emphasis>Dolphin</"
-"emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
-"here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
+"for every part of <emphasis>Ecco</emphasis>.</para><para>If you want more "
+"elaborate introductions to the different features of "
+"<emphasis>Ecco</emphasis> <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>click here</link>. It "
+"will open the dedicated page in the SonicDE documentation.</para>"
 msgstr ""
 "<para>ეს ამ აპლიკაციის სახელმძღვანელოს გახსნის. ის მოგაწოდებთ ინფორმაციას "
-"<emphasis>Dolphin</emphasis>-ის ყველა ნაწილის შესახებ.</para><para>თუ "
-"გნებავთ კიდევ უფრო მეტი შესავალი <emphasis>Dolphin</emphasis>-ის სხვადასხვა "
-"ფუნქციების შესახებ, <link url='https://userbase.kde.org/Dolphin/"
-"File_Management'>აქ დააწკაპუნეთ</link>. ის KDE-ის მომხმარებლების ვიკის "
-"საკუთარ გვერდს გაგიხსნით.</para>"
+"<emphasis>Ecco</emphasis>-ს ყველა ნაწილის შესახებ.</para><para>თუ გნებავთ "
+"კიდევ უფრო მეტი შესავალი <emphasis>Ecco</emphasis>-ს სხვადასხვა ფუნქციების "
+"შესახებ, <link url='https://sonicde.org/docs/user/applications/ecco'>აქ "
+"დააწკაპუნეთ</link>. ის SonicDE-ის დოკუმენტაციის საკუთარ გვერდს "
+"გაგიხსნით.</para>"
 
 #: dolphinmainwindow.cpp:3053
 #, kde-kuit-format
@@ -1649,35 +1654,35 @@ msgid ""
 "now! Click it, then click any component of this application to ask \"What's "
 "this?\" about it. The mouse cursor will change appearance if no help is "
 "available for a spot.</para><para>There are two other ways to get help: The "
-"<link url='help:/dolphin/index.html'>Dolphin Handbook</link> and the <link "
-"url='https://userbase.kde.org/Dolphin/File_Management'>KDE UserBase Wiki</"
-"link>.</para><para>The \"What's this?\" help is missing in most other "
-"windows so don't get too used to this.</para>"
+"<link url='help:/dolphin/index.html'>Ecco Handbook</link> and the <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE "
+"documentation</link>.</para><para>The \"What's this?\" help is missing in "
+"most other windows so don't get too used to this.</para>"
 msgstr ""
 "<para>ეს ღილაკია, რომელიც იმ დახმარებას იძახებს, რომელსაც ახლა ხედავთ! "
 "დააწკაპუნეთ მასზე, შემდეგ კი ნებისმიერ კომპონენტზე, რომ იკითხოთ, \"რა არის "
 "ეს?\" მის შესახებ. თაგუნას კურსორი გარეგნობას შეიცვლის, თუ ამ ადგილისთვის "
 "დახმარება ხელმისაწვდომი არაა.</para><para>არსებობს კიდევ ორი დახმარების "
-"მიღების მეთოდი. The <link url='help:/dolphin/index.html'>Dolphin-ის "
-"სახელმძღვანელო</link> და <link url='https://userbase.kde.org/Dolphin/"
-"File_Management'>KDE მომხმარებლების ვიკი</link>.</para><para> \"რა არის ეს?"
-"\"-ის დახმარება ყველა ფანჯარას არ აქვს, ასე რომ, მთლად ნუ მიეჩვევით.</para>"
+"მიღების მეთოდი. The <link url='help:/dolphin/index.html'>Ecco-ს "
+"სახელმძღვანელო</link> და <link "
+"url='https://sonicde.org/docs/user/applications/ecco'>SonicDE-ის "
+"დოკუმენტაცია</link>.</para><para> \"რა არის ეს?\"-ის დახმარება ყველა ფანჯარას "
+"არ აქვს, ასე რომ, მთლად ნუ მიეჩვევით.</para>"
 
 #: dolphinmainwindow.cpp:3064
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This opens a window that will guide you through reporting errors or "
-"flaws in this application or in other KDE software.</para><para>High-quality "
-"bug reports are much appreciated. To learn how to make your bug report as "
-"effective as possible <link url='https://community.kde.org/Get_Involved/"
-"Bug_Reporting'>click here</link>.</para>"
+"flaws in this application.</para><para>High-quality bug reports are much "
+"appreciated. To see the problems that were already reported <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>click here</link>.</para>"
 msgstr ""
-"<para>ეს გახნის ფანჯარას, რომელიც დაგეხმარებათ ამ და სხვა KDE-ის პროგრამის "
-"შეცდომების შესახებ ანგარიშის გადაცემის პროცესში.</para><para>მაღალხარისხიან "
-"შეცდომების ანგარიშებს ძალიან ვაფასებთ. იმისთვის, რომ გაიგოთ, როგორ გახადოთ "
-"თქვენი შეცდომის ანგარიში უფრო ეფექტური, <link url='https://community.kde.org/"
-"Get_Involved/Bug_Reporting'>აქ დააწკაპუნეთ</link>.</para>"
+"<para>ეს გახსნის ფანჯარას, რომელიც დაგეხმარებათ ამ პროგრამის შეცდომების "
+"შესახებ ანგარიშის გადაცემის პროცესში.</para><para>მაღალხარისხიან შეცდომების "
+"ანგარიშებს ძალიან ვაფასებთ. უკვე შეტყობინებული პრობლემების სანახავად <link "
+"url='https://github.com/Sonic-DE/sonic-ecco/issues'>აქ "
+"დააწკაპუნეთ</link>.</para>"
 
 #: dolphinmainwindow.cpp:3073
 #, kde-kuit-format
@@ -1926,8 +1931,8 @@ msgstr "ხელსაწყოები"
 #: dolphinpart.rc:51
 #, kde-format
 msgctxt "@title:menu"
-msgid "Dolphin Toolbar"
-msgstr "Dolphin -ის ხელსაწყოების პანელი"
+msgid "Ecco Toolbar"
+msgstr "Ecco-ს ხელსაწყოების პანელი"
 
 #: dolphinrecenttabsmenu.cpp:18
 #, kde-format
@@ -2051,8 +2056,8 @@ msgstr "ეს საქაღალდე თქვენთვის ჩაწ
 
 #: dolphinviewcontainer.cpp:104
 #, kde-format
-msgid "Running Dolphin as root can be dangerous. Please be careful."
-msgstr "Dolphin-ის root მომხმარებლით გაშვება შეიძლება საშიში იყოს. ფრთხილად."
+msgid "Running Ecco as root can be dangerous. Please be careful."
+msgstr "Ecco-ს root მომხმარებლით გაშვება შეიძლება საშიში იყოს. ფრთხილად."
 
 #: dolphinviewcontainer.cpp:155
 #, kde-format
@@ -2093,16 +2098,15 @@ msgstr "ფაილის საქაღალდის სახით გა
 #: dolphinviewcontainer.cpp:906
 #, kde-format
 msgctxt "@info:status"
-msgid "Dolphin does not support web pages, the web browser has been launched"
-msgstr "Dolphin-ს ვებგვერდების მხარდაჭერა არ გააჩნია. გაეშვება ბრაუზერი"
+msgid "Ecco does not support web pages, the web browser has been launched"
+msgstr "Ecco-ს ვებგვერდების მხარდაჭერა არ გააჩნია. გაეშვება ბრაუზერი"
 
 #: dolphinviewcontainer.cpp:909
 #, kde-format
 msgctxt "@info:status"
-msgid ""
-"Protocol not supported by Dolphin, default application has been launched"
+msgid "Protocol not supported by Ecco, default application has been launched"
 msgstr ""
-"პროტოკოლი Dolphin-ის მიერ მხარდაჭერილი არაა. გაეშვება ნაგულისხმევი აპლიკაცია"
+"პროტოკოლი Ecco-ს მიერ მხარდაჭერილი არაა. გაეშვება ნაგულისხმევი აპლიკაცია"
 
 #: dolphinviewcontainer.cpp:916
 #, kde-format
@@ -3059,10 +3063,10 @@ msgstr[1] "%1 ვარსკვლავი"
 #, kde-kuit-format
 msgctxt "@info:shell %1 is a terminal command"
 msgid ""
-"Running <application>Dolphin</application> with <command>sudo</command> is "
+"Running <application>Ecco</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"<application>Dolphin</application>-ის გაშვება <command>sudo</command>-ით "
+"<application>Ecco</application>-ს გაშვება <command>sudo</command>-ით "
 "რეკომენდებული არაა. მის მაგიერ <icode>%1</icode> გამოიყენეთ."
 
 #: main.cpp:95
@@ -3235,27 +3239,27 @@ msgstr "გადაცემული ფაილები და საქა
 #: main.cpp:139
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will get started with a split view."
-msgstr "Dolphin გაყოფილი ფანჯრით გაეშვება."
+msgid "Ecco will get started with a split view."
+msgstr "Ecco გაყოფილი ფანჯრით გაეშვება."
 
 #: main.cpp:140
 #, kde-format
 msgctxt "@info:shell"
-msgid "Dolphin will explicitly open in a new window."
-msgstr "Dolphin ახალ ფანჯარას გახსნის."
+msgid "Ecco will explicitly open in a new window."
+msgstr "Ecco ახალ ფანჯარას გახსნის."
 
 #: main.cpp:142
 #, kde-format
 msgctxt "@info:shell"
-msgid "Set up Dolphin for administrative tasks."
-msgstr "მოირგეთ Dolphin ადმინისტრაციული ამოცანებისთვის."
+msgid "Set up Ecco for administrative tasks."
+msgstr "მოირგეთ Ecco ადმინისტრაციული ამოცანებისთვის."
 
 #: main.cpp:144
 #, kde-format
 msgctxt "@info:shell"
-msgid "Start Dolphin Daemon (only required for DBus Interface)."
+msgid "Start Ecco Daemon (only required for DBus Interface)."
 msgstr ""
-"Dolphin-ის დემონის გაშვება (აუცილებელია, მხოლოდ, DBus-ის ინტერფეისისთვის)."
+"Ecco-ს დემონის გაშვება (აუცილებელია, მხოლოდ, DBus-ის ინტერფეისისთვის)."
 
 #: main.cpp:145
 #, kde-format
@@ -4212,8 +4216,8 @@ msgstr "წაშლა"
 #: settings/contextmenu/contextmenusettingspage.cpp:255
 #, kde-format
 msgctxt "@item:tooltip"
-msgid "Built-in dolphin"
-msgstr "ჩაშენებული dolphin"
+msgid "Built-in Ecco"
+msgstr "ჩაშენებული Ecco"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:241
 #, kde-format
@@ -4620,11 +4624,11 @@ msgstr "უნდა ყოს თუ არა სრული ბილიკ�
 #: settings/dolphin_generalsettings.kcfg:42
 #, kde-format
 msgid ""
-"Should an externally called folder open in a new tab in an existing Dolphin "
+"Should an externally called folder open in a new tab in an existing Ecco "
 "instance"
 msgstr ""
-"უნდა გაიხსნას თუ არა გარედან გამოძახებული საქაღალდე Dolphin-ის არსებული "
-"გაშვებული ასლის ახალ ჩანართში"
+"უნდა გაიხსნას თუ არა გარედან გამოძახებული საქაღალდე Ecco-ს არსებული გაშვებული "
+"ასლის ახალ ჩანართში"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4650,13 +4654,13 @@ msgstr "ჩანართის სტილი"
 #: settings/dolphin_generalsettings.kcfg:66
 #, kde-format
 msgid ""
-"Internal config version of Dolphin, mainly Used to determine whether an "
-"updated version of Dolphin is running, so as to migrate config entries that "
-"were removed/renamed ...etc"
+"Internal config version of Ecco, mainly Used to determine whether an updated "
+"version of Ecco is running, so as to migrate config entries that were "
+"removed/renamed ...etc"
 msgstr ""
-"Dolphin-ის კონფიგურაციის შიდა ვერსია. ძირითადად გამოიყენება დასადგენად, "
-"განახლდა თუ არა Dolphin-ის ვერსია. თუ კი, მოხდება კონფიგურაციის მიგრაცია/"
-"წაშლა/შეცვლა... ა.შ"
+"Ecco-ს კონფიგურაციის შიდა ვერსია. ძირითადად გამოიყენება დასადგენად, განახლდა "
+"თუ არა Ecco-ს ვერსია. თუ კი, მოხდება კონფიგურაციის მიგრაცია/წაშლა/შეცვლა... "
+"ა.შ"
 
 #. i18n: ectx: label, entry (ModifiedStartupSettings), group (General)
 #: settings/dolphin_generalsettings.kcfg:70
@@ -4936,8 +4940,8 @@ msgstr "ფაილების და საქაღალდეების 
 #: settings/interface/confirmationssettingspage.cpp:57
 #, kde-format
 msgctxt "@title:group"
-msgid "Ask for confirmation in Dolphin when:"
-msgstr "Dolphin-ში კითხვა, როცა:"
+msgid "Ask for confirmation in Ecco when:"
+msgstr "Ecco-ში კითხვა, როცა:"
 
 #: settings/interface/confirmationssettingspage.cpp:60
 #, kde-format
@@ -5049,8 +5053,8 @@ msgstr "საქაღალდეების გახსნა:"
 #: settings/interface/folderstabssettingspage.cpp:111
 #, kde-format
 msgctxt "@option:check Opening Folders"
-msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "ერთი Dolphin-ის ფანჯრის დატოვება. ახალი ფანჯრები ჩანართებში გაიხსნება"
+msgid "Keep a single Ecco window, opening new folders in tabs"
+msgstr "ერთი Ecco-ს ფანჯრის დატოვება. ახალი ფანჯრები ჩანართებში გაიხსნება"
 
 #: settings/interface/folderstabssettingspage.cpp:115
 #, kde-format
@@ -5313,12 +5317,12 @@ msgctxt "@info"
 msgid ""
 "<para>Creating <emphasis>previews</emphasis> for remote folders is very "
 "intensive in terms of network resource usage.</para><para>Disable this if "
-"navigating remote folders in Dolphin is slow or when accessing storage over "
+"navigating remote folders in Ecco is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
 "<para><emphasis>მინიატურების</emphasis> შექმნა დაშორებული საქაღალდეებისთვის "
 "ძალიან ძვირია ქსელური რესურსების დახარჯვის მხრივ..</para><para>გამორთეთ, თუ "
-"Dolphin-ში დაშორებულ საქაღალდეებზე მუშაობა ნელია, ან როცა საცავს გაზომვადი "
+"Ecco-ში დაშორებულ საქაღალდეებზე მუშაობა ნელია, ან როცა საცავს გაზომვადი "
 "მიერთებით აკითხავთ.</para>"
 
 #: settings/interface/previewssettingspage.cpp:112
@@ -5568,12 +5572,12 @@ msgstr "თითოეული საქაღალდისთვის ც�
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Dolphin will add file system metadata to folders you change view properties "
-"for. If that is not possible, a hidden .directory file is created instead."
+"Ecco will add file system metadata to folders you change view properties for. "
+"If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"Dolphin საქაღალდეებს, რომლის ხედის თვისებებსაც თვლით, ფაილური სისტემის "
-"მეტამონაცემებს დაამატებს. თუ ეს შეუძლებელია, შეიქმნება დამალული ფაილი ."
-"directory."
+"Ecco საქაღალდეებს, რომლის ხედის თვისებებსაც თვლით, ფაილური სისტემის "
+"მეტამონაცემებს დაამატებს. თუ ეს შეუძლებელია, შეიქმნება დამალული ფაილი "
+".directory."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
@@ -5748,8 +5752,8 @@ msgstr "ჭდის ფონტი:"
 #: settings/viewmodes/viewsettingstab.cpp:72
 #, kde-format
 msgctxt "@info"
-msgid "Some font styles are reserved by Dolphin and may be overridden."
-msgstr "ზოგიერთი ფონტის სტილი დაცულია Dolphin-ის მიერ და შეიძლება, გადაიფაროს."
+msgid "Some font styles are reserved by Ecco and may be overridden."
+msgstr "ზოგიერთი ფონტის სტილი დაცულია Ecco-ს მიერ და შეიძლება, გადაიფაროს."
 
 #: settings/viewmodes/viewsettingstab.cpp:82
 #, kde-format
@@ -6212,8 +6216,8 @@ msgstr "მორგება"
 #: userfeedback/settingsdatasource.cpp:29
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
-msgid "A subset of Dolphin settings."
-msgstr "Dolphin-ის ქვეპარამეტრები."
+msgid "A subset of Ecco settings."
+msgstr "Ecco-ს ქვეპარამეტრები."
 
 #: views/dolphinremoteencoding.cpp:39
 #, kde-format
@@ -6758,23 +6762,23 @@ msgstr "დამალული ფაილების ჩვენება"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
-"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders "
-"are visible. They will be displayed semi-transparent.</para><para>Hidden "
-"items only differ from normal ones in that their name starts with a dot (\"."
-"\"). Typically, there is no need for users to access them, which is why they "
-"are hidden.</para><para>Items can also be hidden if their names are listed "
-"in a text file named \".hidden\". Files with the \"application/x-trash\" "
-"MIME type, such as backup files, can also be hidden by enabling that setting "
-"in Configure Dolphin > View > General.</para>"
+"<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are "
+"visible. They will be displayed semi-transparent.</para><para>Hidden items "
+"only differ from normal ones in that their name starts with a dot (\".\"). "
+"Typically, there is no need for users to access them, which is why they are "
+"hidden.</para><para>Items can also be hidden if their names are listed in a "
+"text file named \".hidden\". Files with the \"application/x-trash\" MIME "
+"type, such as backup files, can also be hidden by enabling that setting in "
+"Configure Ecco > View > General.</para>"
 msgstr ""
-"<para>როცა ეს ჩართულია, <emphasis>დამალული</emphasis> ფაილები და "
-"საქაღალდეები გამოჩნდება. ისინი ნახევრადგამჭვირვალედ გამოჩნდება.</"
-"para><para>დამალული ელემენტები, სხვებისგან, სახელის \".\"-ით დაწყებით "
-"განსხვავდებიან. ზოგადად, მომხმარებლებს, დამალულ ფაილებთან წვდომა არ "
-"სჭირდებათ.</para><para>ელემენტები ასევე დამალულია, თუ მათი სახელები "
-"ჩამოთვლილია ტექსტურ ფაილში, რომელსაც \".hidden\" ჰქვია, \"application/x-trash"
-"\" MIME ტიპის მქონე ფაილები. მაგ, მარქაფის ფაილებიც შეგიძლიათ, დამალოთ, თუ "
-"ამას ჩართავთ Dolphin-ის მორგება > ხედი > ზოგადი.</para>"
+"<para>როცა ეს ჩართულია, <emphasis>დამალული</emphasis> ფაილები და საქაღალდეები "
+"გამოჩნდება. ისინი ნახევრადგამჭვირვალედ გამოჩნდება.</para><para>დამალული "
+"ელემენტები, სხვებისგან, სახელის \".\"-ით დაწყებით განსხვავდებიან. ზოგადად, "
+"მომხმარებლებს, დამალულ ფაილებთან წვდომა არ სჭირდებათ.</para><para>ელემენტები "
+"ასევე დამალულია, თუ მათი სახელები ჩამოთვლილია ტექსტურ ფაილში, რომელსაც "
+"\".hidden\" ჰქვია, \"application/x-trash\" MIME ტიპის მქონე ფაილები. მაგ, "
+"მარქაფის ფაილებიც შეგიძლიათ, დამალოთ, თუ ამას ჩართავთ Ecco-ს მორგება > ხედი > "
+"ზოგადი.</para>"
 
 #: views/dolphinviewactionhandler.cpp:354
 #, kde-format

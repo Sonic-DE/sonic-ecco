@@ -96,9 +96,9 @@ int main(int argc, char **argv)
         QCoreApplication app(argc, argv); // Needed for the xi18ndc() call below.
         std::cout << qPrintable(
             xi18ndc(dolphinTranslationDomain,
-                    "@info:shell %1 is a terminal command",
-                    "Running <application>Dolphin</application> with <command>sudo</command> is discouraged. Please run <icode>%1</icode> instead.",
-                    QStringLiteral("dolphin --sudo")))
+                "@info:shell %1 is a terminal command",
+                "Running <application>Ecco</application> with <command>sudo</command> is discouraged. Please run <icode>%1</icode> instead.",
+                QStringLiteral("dolphin --sudo")))
                   << '\n';
         // We could perform a privilege de-escalation here and continue as normal. It is a bit safer though to simply let the user restart without sudo.
         return EXIT_FAILURE;
@@ -137,7 +137,9 @@ int main(int argc, char **argv)
         i18nc("@title", "File Manager"),
         KAboutLicense::GPL,
         i18nc("@info:credit", "© 2006–%1 SonicDE Development Team", QStringLiteral("2026"))); // years term not localized, pass as string, not int
-    aboutData.setHomepage(QStringLiteral("https://apps.kde.org/dolphin"));
+    aboutData.setHomepage(QStringLiteral("https://github.com/Sonic-DE/sonic-ecco"));
+    aboutData.setBugAddress(QByteArrayLiteral("https://github.com/Sonic-DE/sonic-ecco/issues"));
+    aboutData.setProductName(QByteArrayLiteral("Ecco"));
     aboutData.addAuthor(i18nc("@info:credit", "Felix Ernst"),
                         i18nc("@info:credit", "Maintainer (since 2021) and developer"),
                         QStringLiteral("felixernst@kde.org"));
@@ -177,12 +179,12 @@ int main(int argc, char **argv)
                                         i18nc("@info:shell",
                                               "The files and folders passed as arguments "
                                               "will be selected.")));
-    parser.addOption(QCommandLineOption(QStringList() << QStringLiteral("split"), i18nc("@info:shell", "Dolphin will get started with a split view.")));
-    parser.addOption(QCommandLineOption(QStringList() << QStringLiteral("new-window"), i18nc("@info:shell", "Dolphin will explicitly open in a new window.")));
+    parser.addOption(QCommandLineOption(QStringList() << QStringLiteral("split"), i18nc("@info:shell", "Ecco will get started with a split view.")));
+    parser.addOption(QCommandLineOption(QStringList() << QStringLiteral("new-window"), i18nc("@info:shell", "Ecco will explicitly open in a new window.")));
     parser.addOption(QCommandLineOption(QStringList() << QStringLiteral("sudo") << QStringLiteral("admin"),
-                                        i18nc("@info:shell", "Set up Dolphin for administrative tasks.")));
+        i18nc("@info:shell", "Set up Ecco for administrative tasks.")));
     parser.addOption(
-        QCommandLineOption(QStringList() << QStringLiteral("daemon"), i18nc("@info:shell", "Start Dolphin Daemon (only required for DBus Interface).")));
+        QCommandLineOption(QStringList() << QStringLiteral("daemon"), i18nc("@info:shell", "Start Ecco Daemon (only required for DBus Interface).")));
 #ifdef BUILD_TESTING
     {
         QCommandLineOption selfTestOption(QStringLiteral("self-test"));
