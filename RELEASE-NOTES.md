@@ -2,7 +2,7 @@
 
 Sonic Ecco is SonicDE's file manager, letting you browse, organize and manage files on your drives, USB sticks and more.
 
-## Unreleased
+## 26.12.0 (2026-12-29)
 
 - The file manager is called Ecco everywhere you see its name: in the application launcher, menus, settings, messages and handbook, in every language it is translated into. You still start it from a terminal with `dolphin`, and your settings stay as they are.
 - Links in the help texts, the handbook and the About window lead to SonicDE's documentation and Ecco's own page, and Report Bug takes you to Ecco's issue tracker.
